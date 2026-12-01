@@ -1,0 +1,3 @@
+# Anchored on purpose: muiux/ is the plugin and every one of its files is published, whatever its name.
+/.pytest_cache/
+/tests/__pycache__/

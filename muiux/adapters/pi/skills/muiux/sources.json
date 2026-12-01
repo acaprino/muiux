@@ -1,0 +1,656 @@
+{
+  "plugin": {
+    "slug": "muiux",
+    "name": "MUIUX",
+    "command": "muiux",
+    "version": "0.0.1",
+    "language": "it",
+    "description": "Use when designing UX flows, use cases, screen maps and Mermaid flow diagrams; building websites, landing or scrollytelling pages; UI/UX laws, layout, accessibility guidance, wireframing or prototyping app screens, design variations or tweak panels; defining brand voice, messaging, brand guidelines or multi-format social/ad/print banners; extracting tokens, auditing and polishing interfaces, colour critique, DESIGN.md (applied, inspected, exported or enforced in CI), Figma, FigCraft, motion, GSAP, CSS scroll or scroll QA.",
+    "replaces": [
+      "landing-page-design",
+      "figma-designer",
+      "motion-design",
+      "gsap-scrolltrigger",
+      "ui-ux-pro-max",
+      "discovery-questions",
+      "frontend-aesthetic-direction",
+      "wireframe",
+      "make-a-prototype",
+      "make-tweakable",
+      "generate-variations",
+      "design-system-extract",
+      "component-extract",
+      "accessibility-audit",
+      "ai-slop-check",
+      "hierarchy-rhythm-review",
+      "interaction-states-pass",
+      "polish-pass",
+      "zero-slop-design",
+      "define-design",
+      "create-design-md",
+      "extract-design",
+      "review-design-md",
+      "update-design-md",
+      "apply-design",
+      "review-design-drift",
+      "define-typography",
+      "define-color-system",
+      "define-responsive-layout",
+      "define-interaction-states",
+      "review-accessibility",
+      "export-design-tokens",
+      "enforce-design",
+      "better-layout",
+      "better-ui",
+      "charles-color-analysis",
+      "charles-polish",
+      "charles-design-laws",
+      "charles-design-tips",
+      "charles-ux-animation",
+      "scrolltide-ai-studio",
+      "ux-flow-designer",
+      "brand",
+      "banner-design"
+    ]
+  },
+  "stack": {
+    "detectors": [
+      {
+        "file": "package.json",
+        "json_keys": [
+          "dependencies",
+          "devDependencies",
+          "peerDependencies",
+          "optionalDependencies"
+        ],
+        "contains": "gsap",
+        "emits": "stack:gsap",
+        "unless": [
+          "stack:css-only"
+        ]
+      }
+    ],
+    "conflicts": [
+      [
+        "stack:gsap",
+        "stack:css-only"
+      ]
+    ]
+  },
+  "sources": [
+    {
+      "id": "motion-design",
+      "repo_url": "https://github.com/LottieFiles/motion-design-skill",
+      "commit": "d77a9fc8cb371cab1ba5420df5bfd232cd14c9bb",
+      "pin": "head",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2025 LottieFiles",
+      "selected_paths": [
+        "skills/motion-design/SKILL.md",
+        "skills/motion-design/director/**",
+        "skills/motion-design/patterns/**",
+        "skills/motion-design/reference/**"
+      ],
+      "excluded_paths": [
+        "assets/**",
+        "examples/**",
+        "scripts/**"
+      ],
+      "runtime_deps": [],
+      "intake": {
+        "goal": "Extract motion principles, timing, easing, choreography and accessibility constraints; do not include unrelated GSAP library implementation."
+      },
+      "intake_only_paths": [
+        "skills/motion-design/reference/troubleshooting.md"
+      ]
+    },
+    {
+      "id": "gsap-scrolltrigger",
+      "repo_url": "https://github.com/greensock/gsap-skills",
+      "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "pin": "head",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2026 GreenSock",
+      "selected_paths": [
+        "skills/gsap-scrolltrigger/SKILL.md"
+      ],
+      "excluded_paths": [
+        "skills/gsap-scrolltrigger/scripts/**",
+        "skills/gsap-scrolltrigger/assets/**",
+        "skills/gsap-scrolltrigger/examples/**"
+      ],
+      "runtime_deps": [
+        {
+          "name": "gsap",
+          "version": "3",
+          "license": "GSAP Standard License (target project dependency, not bundled by Muro)",
+          "bundled": false
+        }
+      ],
+      "intake": {
+        "goal": "Extract ScrollTrigger implementation and cleanup patterns, respecting reduced motion; do not misstate GSAP's runtime license."
+      }
+    },
+    {
+      "id": "ai-design-skills",
+      "repo_url": "https://github.com/elayadesign/ai-design-skills",
+      "commit": "456d9e0d3e2d84c748bb143c6ca3d90c45e16213",
+      "pin": "head",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2026 Elaya",
+      "selected_paths": [
+        "skills/landing-page-design/SKILL.md",
+        "skills/figma-designer/SKILL.md"
+      ],
+      "excluded_paths": [
+        "assets/**",
+        "scripts/**",
+        "tests/**",
+        ".github/**"
+      ],
+      "runtime_deps": [
+        {
+          "name": "A design tool integration of the host: Figma MCP with figma-use, FigCraft's MCP server, or another canvas editor's",
+          "license": "External host integration, not bundled by Muro",
+          "bundled": false
+        }
+      ],
+      "intake": {
+        "goal": "Understand conversion strategy, content states, the landing page visual system and the design tool token, component and responsive methods from the selected skills. Compare their functional responsibilities with the existing catalog and justify merges, separate stages or alternatives from source evidence; do not preassign the destination by name or source order. Owner decisions of 2026-11-19: taste-skill is no longer a source, so landing-page-design's visual system has no second owner beside it; the design tool step is generic, not bound to Figma. Do not simulate a design tool integration or include unrelated installation workflows."
+      }
+    },
+    {
+      "id": "ui-ux-pro-max",
+      "repo_url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "commit": "a45cc5703bdfaa7899fa09143892b563eb1c7ccc",
+      "pin": "head",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2024 Next Level Builder",
+      "selected_paths": [
+        ".claude/skills/ui-ux-pro-max/SKILL.md",
+        ".claude/skills/ui-ux-pro-max/references/pro-rules.md",
+        ".claude/skills/ui-ux-pro-max/references/quick-reference.md",
+        "src/ui-ux-pro-max/scripts/core.py",
+        "src/ui-ux-pro-max/scripts/design_system.py",
+        "src/ui-ux-pro-max/scripts/preview.py",
+        "src/ui-ux-pro-max/scripts/reasoning_contract.py",
+        "src/ui-ux-pro-max/scripts/search.py",
+        "src/ui-ux-pro-max/data/**",
+        ".claude/skills/banner-design/SKILL.md",
+        ".claude/skills/banner-design/references/banner-sizes-and-styles.md",
+        ".claude/skills/brand/SKILL.md",
+        ".claude/skills/brand/references/**",
+        ".claude/skills/brand/scripts/extract-colors.cjs",
+        ".claude/skills/brand/scripts/inject-brand-context.cjs",
+        ".claude/skills/brand/scripts/sync-brand-to-tokens.cjs",
+        ".claude/skills/brand/scripts/validate-asset.cjs",
+        ".claude/skills/brand/templates/brand-guidelines-starter.md",
+        ".claude/skills/design-system/scripts/generate-tokens.cjs"
+      ],
+      "excluded_paths": [
+        "assets/**",
+        "screenshots/**",
+        "cli/**",
+        "docs/**",
+        "gallery/**",
+        "preview/**",
+        "projects/**",
+        "scripts/**",
+        "stack/**",
+        ".agents/**",
+        ".claude-plugin/**",
+        ".claude/skills/brand/scripts/tests/**",
+        ".claude/skills/design/**",
+        ".claude/skills/slides/**",
+        ".claude/skills/ui-styling/**",
+        ".claude/skills/design-system/SKILL.md",
+        ".claude/skills/design-system/references/**",
+        ".claude/skills/design-system/templates/**",
+        "src/ui-ux-pro-max/scripts/tests/**",
+        "src/ui-ux-pro-max/templates/**",
+        ".github/**"
+      ],
+      "omissions": [
+        {
+          "paths": [
+            ".claude/skills/design-system/SKILL.md",
+            ".claude/skills/design-system/data/**",
+            ".claude/skills/design-system/references/**",
+            ".claude/skills/design-system/templates/**",
+            ".claude/skills/design-system/scripts/embed-tokens.cjs",
+            ".claude/skills/design-system/scripts/fetch-background.py",
+            ".claude/skills/design-system/scripts/generate-slide.py",
+            ".claude/skills/design-system/scripts/html-token-validator.py",
+            ".claude/skills/design-system/scripts/search-slides.py",
+            ".claude/skills/design-system/scripts/slide-token-validator.py",
+            ".claude/skills/design-system/scripts/slide_search_core.py",
+            ".claude/skills/design-system/scripts/tests/test_utf8_io.py",
+            ".claude/skills/design-system/scripts/tests/test_validate_tokens.py",
+            ".claude/skills/design-system/scripts/validate-tokens.cjs"
+          ],
+          "reason": "Another skill of the repository (token architecture and slides), not selected as a standalone skill because design-file and design-system-extract already cover UI tokens and slides belong to mxplain. Only its 5 KB scripts/generate-tokens.cjs helper is selected for brand/scripts/sync-brand-to-tokens.cjs."
+        },
+        {
+          "paths": [
+            ".claude/skills/brand/scripts/tests/**"
+          ],
+          "reason": "Upstream unit tests for sync-brand-to-tokens.cjs, not runtime files."
+        },
+        {
+          "paths": [
+            "cli/assets/skills/design-system/scripts/generate-tokens.cjs",
+            ".claude/skills/ui-ux-pro-max/data/app-interface.csv",
+            ".claude/skills/ui-ux-pro-max/data/ux-guidelines.csv",
+            ".claude/skills/ui-ux-pro-max/scripts/search.py"
+          ],
+          "reason": "Duplicate copies in the repository (installed/CLI layout) of files already selected from src/ui-ux-pro-max/ or .claude/skills/design-system/scripts/generate-tokens.cjs."
+        },
+        {
+          "paths": [
+            "src/ui-ux-pro-max/scripts/tests/**",
+            "src/ui-ux-pro-max/scripts/validate_data.py",
+            "src/ui-ux-pro-max/templates/**"
+          ],
+          "reason": "Coincidence of name: brand/SKILL.md names src/ as the user project directory, not the upstream repository tests, data validator or platform generator templates."
+        }
+      ],
+      "runtime_deps": [
+        {
+          "name": "Python 3.10+ (standard library)",
+          "license": "PSF runtime prerequisite, not bundled by Muro",
+          "bundled": false
+        },
+        {
+          "name": "Node.js 18+ (standard library) for optional brand helper scripts",
+          "license": "MIT runtime prerequisite, not bundled by Muro",
+          "bundled": false
+        }
+      ],
+      "intake": {
+        "goal": "Absorb local design-system search and stack UX/accessibility guidance (ui-ux-pro-max), brand identity/voice/messaging/asset validation (brand + generate-tokens.cjs helper) and multi-format campaign/social/ad/print banner design (banner-design) at head a45cc570 (where banner-design is self-contained and sync-brand-to-tokens.cjs guards existing CSS/Tailwind tokens). Leave out overlapping design/design-system/ui-styling skills, HTML slides (owned by hasegawa), CLI installers, previews/galleries and upstream tests."
+      },
+      "intake_only_paths": [
+        "src/ui-ux-pro-max/data/catalog-summary.json",
+        "src/ui-ux-pro-max/data/phosphor-icons-upstream.json"
+      ]
+    },
+    {
+      "id": "claude-design-system-prompt",
+      "repo_url": "https://github.com/Trystan-SA/claude-design-system-prompt",
+      "commit": "3c3ddb07d7aa3fef051d83608596470c95cfd8fe",
+      "pin": "release",
+      "release": "v1-design-prompt",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2026 Trystan Sarrade",
+      "selected_paths": [
+        "claude/system-prompt.md",
+        "claude/skills/**"
+      ],
+      "excluded_paths": [
+        "codex/**",
+        "README.md"
+      ],
+      "runtime_deps": [],
+      "intake": {
+        "goal": "Read the system prompt chapter by chapter and the fourteen procedural skills, and decide the delivery form of each part with the delivery protocol. Owner direction of 2026-11-12: this package spans many themes, contexts and intents, so the system prompt is not injected into every session; its content becomes capabilities found from context, harmonized and coordinated with the others. Compare its design rules, review passes and production procedures with the existing design, motion, deck and explainer capabilities and justify merges, separate stages or alternatives from source evidence; do not preassign the destination by name or source order. Leave out the Codex variant and the source's own list of when to invoke which skill. Record that the upstream describes itself as a reverse-engineered rendition of Anthropic's Claude Design system prompt, and carry its methods in the source's own words (owner rule of 2026-11-12, ADR-0017, which replaces the earlier instruction to restate them): the capabilities read the packaged skills and the chapters of the prompt they apply, and change wording only for a recorded collision."
+      },
+      "intake_only_paths": [
+        "claude/skills/make-a-deck.md"
+      ]
+    },
+    {
+      "id": "zero-slop-design",
+      "repo_url": "https://github.com/zero-slop-design/zero-slop-design-plugin",
+      "commit": "c5cdc7ce499846c23d90732e4958b44f92823756",
+      "pin": "release",
+      "release": "v0.2.1",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2026 zero-slop-design contributors (root LICENSE; the bundled tools/zsd.mjs also carries third-party code under MIT, ISC and Apache-2.0, listed in THIRD_PARTY_NOTICES.md)",
+      "notice_paths": [
+        "THIRD_PARTY_NOTICES.md"
+      ],
+      "selected_paths": [
+        "skills/define-design/SKILL.md",
+        "skills/create-design-md/SKILL.md",
+        "skills/extract-design/SKILL.md",
+        "skills/review-design-md/SKILL.md",
+        "skills/update-design-md/SKILL.md",
+        "skills/apply-design/SKILL.md",
+        "skills/review-design-drift/SKILL.md",
+        "skills/define-typography/SKILL.md",
+        "skills/define-color-system/SKILL.md",
+        "skills/define-responsive-layout/SKILL.md",
+        "skills/define-interaction-states/SKILL.md",
+        "skills/review-accessibility/SKILL.md",
+        "skills/export-design-tokens/SKILL.md",
+        "skills/enforce-design/SKILL.md",
+        "references/procedure.md",
+        "references/design-format.md",
+        "references/code-checks.md",
+        "references/observations.md",
+        "references/technical-terms.md",
+        "references/technical-terms.json",
+        "references/authoring.md",
+        "spec/zsd-design-md.md",
+        "templates/DESIGN.md",
+        "templates/ci/github-actions.yml",
+        "tools/zsd.mjs",
+        "tools/spec-config.yaml",
+        "tools/build-info.json",
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.md",
+        "README.md",
+        "catalog.json",
+        "docs/template-guide.md",
+        "docs/design-md-standard.md",
+        ".claude-plugin/plugin.json"
+      ],
+      "excluded_paths": [
+        "skills/*/agents/**",
+        "src/**",
+        "packages/**",
+        "scripts/**",
+        "examples/**",
+        "docs/language-review.md",
+        "package.json",
+        "package-lock.json",
+        "plugin.json",
+        "AGENTS.md",
+        ".gitignore",
+        ".github/**",
+        ".agents/**",
+        ".codex-plugin/**",
+        ".claude-plugin/marketplace.json"
+      ],
+      "omissions": [
+        {
+          "paths": [
+            "AGENTS.md"
+          ],
+          "reason": "A coincidence of name: the docs name AGENTS.md as one of the instruction files a harness reads in the user's project."
+        },
+        {
+          "paths": [
+            "docs/language-review.md"
+          ],
+          "reason": "The project's record of its own wording review, linked from README.md. No step reads it."
+        },
+        {
+          "paths": [
+            "package.json",
+            "package-lock.json",
+            "packages/zsd-lint/src/index.mjs",
+            "scripts/build.mjs",
+            "src/**"
+          ],
+          "reason": "The sources and build files of the prebuilt tool. The package carries the bundle tools/zsd.mjs that the skills run; tools/build-info.json lists the hashes of what it was built from."
+        },
+        {
+          "paths": [
+            "skills/*/agents/openai.yaml"
+          ],
+          "reason": "Per-skill interface metadata for a host's skill list. The package registers no absorbed original as a skill."
+        }
+      ],
+      "runtime_deps": [],
+      "intake": {
+        "goal": "Intake of 2026-11-17, owner decision after review. Absorb zero-slop-design whole: the fourteen skills that record a developer's design selections in a DESIGN.md file, apply them, compare an interface with them, export their tokens and enforce them in source code and continuous integration, with the bundled tool tools/zsd.mjs and the references, specification and template the skills open packaged unchanged. Everything is on demand: the source ships no hook and nothing here is session-wide. Compare with the catalog's look-producing and look-consuming capabilities and resolve competing design authority. Owner decisions of 2026-11-17: (1) a DESIGN.md of the project that is not a starter or a reference counts, minus its unresolved and proposed entries, as the user's explicit instruction for visual-direction; a step that builds never rewrites DESIGN.md, it asks and the change belongs to the capability that owns the file; (2) the source's ban on adding or doing tests stays in every one of its steps for interface checks, Ponytail's small test or self-check holds for new non-trivial logic, and TDD stays inside plan-execution; (3) pin the tag v0.2.1 and ship LICENSE and THIRD_PARTY_NOTICES.md beside the bundle. Keep the bundle inert during intake: it is read and hashed, not run. Leave out the upstream manifests and per-host agent files, the tool's sources and build scripts, the example exports and the language review record; the README, catalogue, template guide, format research and Claude manifest are read as evidence."
+      },
+      "intake_only_paths": [
+        "references/technical-terms.md",
+        "references/technical-terms.json",
+        "references/authoring.md",
+        "README.md",
+        "catalog.json",
+        "docs/design-md-standard.md",
+        ".claude-plugin/plugin.json"
+      ]
+    },
+    {
+      "id": "better-layout",
+      "repo_url": "https://github.com/jakubkrehel/skills",
+      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
+      "pin": "head",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2026 Jakub Krehel",
+      "selected_paths": [
+        "skills/better-layout/SKILL.md",
+        "skills/better-layout/grouping-and-alignment.md",
+        "skills/better-layout/spacing-and-adaptivity.md",
+        "skills/better-layout/reporting.md",
+        "LICENSE"
+      ],
+      "excluded_paths": [
+        "skills/better-layout/agents/**",
+        "skills/afk/**",
+        "skills/better-accessibility/**",
+        "skills/better-colors/**",
+        "skills/better-interface/**",
+        "skills/better-motion/**",
+        "skills/better-typography/**",
+        "skills/better-ui/**",
+        "skills/better-writing/**",
+        "skills/break/**",
+        "skills/build-design/**",
+        "skills/explain-interface/**",
+        "skills/interface-review/**",
+        "skills/state-machine/**",
+        "skills/upskill/**",
+        "skills/variant/**",
+        ".claude-plugin/**",
+        "opencode.json",
+        "AGENTS.md",
+        "CLAUDE.md"
+      ],
+      "runtime_deps": [],
+      "intake": {
+        "goal": "Understand the layout skill: grouping and alignment, reading order, progressive disclosure, content-driven breakpoints, container queries, safe areas, full-bleed content, RTL and logical properties, growth for translated text, and its review report. Identify every task outcome it supports (building or restructuring a layout, and reviewing code for layout problems) and compare with the existing catalog (responsive data in a DESIGN.md, design review, design guidance, visual direction): justify one owner per output, stages or alternatives from the source evidence; do not preassign the destination by name or source order. The upstream has no release or tag, so the pin follows its head. The skill defers hit areas, polish, line length and its orchestrated review to sibling skills of the same repository: read what those hand-offs need to be carried and decide from the evidence whether the siblings are covered by the existing catalog or must be selected, recording the reading in `dropped` decisions or `omissions`; never tell the host that part of the source is not packaged. A vendored, unmodified copy of these skills exists in boraoztunc/skills; the original upstream is the source of this pin."
+      }
+    },
+    {
+      "id": "charles-skills",
+      "repo_url": "https://github.com/LemonFace0309/charles-skills",
+      "commit": "a9c346011af525ebee56a6dc0e5e7d736577f7f2",
+      "pin": "head",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2026 Charles Liu",
+      "selected_paths": [
+        "skills/design/charles-color-analysis/SKILL.md",
+        "skills/design/charles-color-analysis/references/principles.md",
+        "skills/design/charles-color-analysis/scripts/color.py",
+        "skills/design/charles-color-analysis/scripts/dom_colors.js",
+        "skills/design/charles-color-analysis/scripts/ocr.swift",
+        "skills/design/charles-polish/SKILL.md",
+        "skills/design/charles-polish/scripts/web-frames.mjs",
+        "skills/design/charles-polish/scripts/frame-diff.mjs",
+        "skills/design/charles-polish/scripts/sheet.mjs",
+        "skills/design/charles-polish/scripts/edges.mjs",
+        "skills/design/charles-polish/scripts/lib.mjs",
+        "skills/design/charles-polish/scripts/sim.sh",
+        "skills/design/charles-polish/scripts/package.json",
+        "skills/design/charles-polish/scripts/package-lock.json",
+        "skills/drops/charles-design-laws/SKILL.md",
+        "skills/drops/charles-design-tips/SKILL.md",
+        "skills/design/charles-ux-animation/SKILL.md",
+        "skills/design/charles-ux-animation/references/recipes.md",
+        "skills/design/charles-ux-animation/references/techniques.md",
+        "LICENSE"
+      ],
+      "excluded_paths": [
+        "skills/design/charles-color-analysis/README.md",
+        "skills/design/charles-color-analysis/evals/**",
+        "skills/design/charles-color-analysis/examples/**",
+        "skills/design/charles-polish/README.md",
+        "skills/design/charles-polish/evals/**",
+        "skills/design/charles-store-screenshots/**",
+        "skills/design/charles-unreasonable-craft/**",
+        "skills/design/charles-unslop/**",
+        "skills/design/README.md",
+        "skills/drops/README.md",
+        "skills/drops/charles-design-laws/README.md",
+        "skills/drops/charles-design-laws/examples/**",
+        "skills/drops/charles-design-tips/README.md",
+        "skills/drops/charles-design-tips/examples/**",
+        "skills/design/charles-ux-animation/README.md",
+        "skills/design/charles-ux-animation/evals/**",
+        "skills/design/charles-ux-animation/examples/**",
+        "skills/drops/charles-create-posters/**",
+        "skills/drops/charles-hero-mockups/**",
+        "skills/editing/**",
+        "skills/qol/**",
+        "scripts/**",
+        "site/**",
+        "templates/**",
+        ".claude-plugin/**",
+        ".github/**",
+        "AGENTS.md",
+        "CLAUDE.md",
+        "README.md",
+        "skills/drops/charles-app-audit/**",
+        "skills/design/charles-print-design/**",
+        "skills/design/charles-create-graphics/**"
+      ],
+      "runtime_deps": [
+        {
+          "name": "Python 3 with numpy and Pillow, for charles-color-analysis's color.py",
+          "license": "PSF, BSD-3-Clause and MIT-CMU runtime prerequisites, not bundled by Muro",
+          "bundled": false
+        },
+        {
+          "name": "Node.js 18 or newer with playwright-core 1.63.0 and sharp 0.35.5 (npm install --prefix into the packaged charles-polish/scripts folder), for the capture and measuring scripts",
+          "license": "MIT (Node.js), Apache-2.0 (playwright-core, sharp; sharp's prebuilt libvips is LGPL-3.0-or-later); installed at run time, not bundled by Muro",
+          "bundled": false
+        },
+        {
+          "name": "Google Chrome or Chromium (color.py shot, web-frames.mjs); ffmpeg for recordings; Xcode's simctl and Swift with Vision on macOS",
+          "license": "External programs of the host, not bundled by Muro",
+          "bundled": false
+        }
+      ],
+      "intake": {
+        "goal": "Understand the five skills the owner took from this repository on 2026-11-25. First charles-color-analysis, a measured critique of the colour of a visual, page, app screen or palette with ranked OKLCH and hex fixes and before/after previews, and charles-polish, which takes a working interface from fine to finished (score anchors, the climb, the details table, the motion trees) and verifies motion frame by frame with its capture scripts. Then, from the drops shelf and on a recommendation the owner accepted, charles-design-laws (twenty laws of UX as one procedure for designing or reviewing a screen or a flow), charles-design-tips (twenty practical tips on type, spacing, colour, forms, copy and empty states, with a findings table) and charles-ux-animation (how an interface moves, responds and gets people through a task, with its recipes and techniques). Identify every outcome each supports, including each review-only mode and the check of someone else's colour critique, and compare with the existing catalog (design review and its polish pass, the motion specification and scroll code, layout structure, design guidance, the palette owners, design file authoring and inspection) and with each other: over a dozen laws are stated in both charles-design-laws and charles-ux-animation, and the five skills give different numbers for some of the same things. Justify one owner per output, stages or alternatives from the source evidence; do not preassign the destination by name or source order. Read the scripts' code for what each writes, what it starts and what leaves the machine. The upstream has no release or tag, so the pin follows its head. charles-polish hands a screen that still looks generated to charles-unslop, which is under CC BY 4.0 and outside the license gate, and charles-design-laws hands motion, targets and choices to charles-ux-animation, which is now a source: record what each hand-off needs; never tell the host that part of the source is not packaged. The other skills and shelves of the repository, the READMEs, the evals and the example pictures are not sources of this package."
+      }
+    },
+    {
+      "id": "scrolltide-ai-studio",
+      "repo_url": "https://github.com/scrolltide/ai-studio-skill",
+      "commit": "5662f4f20de1398b1b2c6818b4a64d407662d9e2",
+      "pin": "release",
+      "release": "v1.0.0",
+      "license": "MIT",
+      "license_section": {
+        "start": "MIT License",
+        "end": "SOFTWARE.",
+        "reason": "Root LICENSE is dual-licensed: section 1 (MIT) covers the skill instructions, house style, patterns, checks, handoff and scripts; section 2 (proprietary, non-redistributable) covers library/*.md, which are excluded."
+      },
+      "copyright": "Copyright (c) 2026 Scrolltide",
+      "selected_paths": [
+        "plugins/ai-studio/skills/scrolltide-ai-studio/SKILL.md",
+        "plugins/ai-studio/skills/scrolltide-ai-studio/house-style.md",
+        "plugins/ai-studio/skills/scrolltide-ai-studio/checks.md",
+        "plugins/ai-studio/skills/scrolltide-ai-studio/handoff.md",
+        "plugins/ai-studio/skills/scrolltide-ai-studio/patterns/**",
+        "plugins/ai-studio/skills/scrolltide-ai-studio/scripts/scrollshot.mjs"
+      ],
+      "excluded_paths": [
+        "plugins/ai-studio/skills/scrolltide-ai-studio/library/**",
+        "plugins/ai-studio/.claude-plugin/**",
+        ".claude-plugin/**",
+        "docs/**",
+        "tools/**",
+        "README.md",
+        ".gitignore",
+        ".gitattributes"
+      ],
+      "omissions": [
+        {
+          "paths": [
+            "plugins/ai-studio/skills/scrolltide-ai-studio/library/**"
+          ],
+          "reason": "Section 2 of the upstream LICENSE reserves all rights on library/*.md and forbids redistributing them as templates, prompts, kits or part of another library. library/INDEX.md is also omitted because it exists only to index those non-redistributable builds; the MIT patterns, house style, checkpoint script and optional Scrolltide MCP remain the packaged runtime method (owner decision of 2026-11-28)."
+        }
+      ],
+      "runtime_deps": [
+        {
+          "name": "Node.js 18+ with Playwright (or playwright-core + installed Chrome/Edge) for scripts/scrollshot.mjs",
+          "license": "MIT (Node.js), Apache-2.0 (Playwright); installed at run time in the target project when missing, not bundled by Muro",
+          "bundled": false
+        },
+        {
+          "name": "Scrolltide MCP (optional remote MCP server for searching and pulling full builds on Scrolltide Yearly/Lifetime plans)",
+          "license": "External remote service, not bundled by Muro; used only when the user has connected it",
+          "bundled": false
+        }
+      ],
+      "intake": {
+        "goal": "Owner decision of 2026-11-28: absorb the MIT-licensed part of scrolltide/ai-studio-skill v1.0.0 (SKILL.md, house-style.md, checks.md, handoff.md, patterns/**, scripts/scrollshot.mjs) while excluding the proprietary non-redistributable library/*.md builds. Classify all supported outcomes (scroll-driven storytelling pages/heroes/sections from patterns + house style or connected Scrolltide MCP, full-source builder handoff prompts, and multi-checkpoint Playwright scroll QA with scrollshot.mjs) and harmonize relations with visual-direction, gsap-scrolltrigger, css-scroll, motion-principles, design-review, interface-polish and design-file."
+      }
+    },
+    {
+      "id": "ux-flow-designer",
+      "repo_url": "https://github.com/thomaspraun/ux-flow-designer",
+      "commit": "4d2052b3cb69884758a8f1f823ed9ecbb571c60a",
+      "pin": "head",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2026 Thomas Praun",
+      "selected_paths": [
+        "SKILL.md",
+        "references/mermaid-patterns.md",
+        "references/figma-integration.md",
+        "assets/wireframe-template.html",
+        "references/install-commands.md"
+      ],
+      "intake_only_paths": [
+        "references/install-commands.md"
+      ],
+      "excluded_paths": [
+        "README.md"
+      ],
+      "runtime_deps": [],
+      "intake": {
+        "goal": "Owner decision of 2026-11-30: absorb thomaspraun/ux-flow-designer (MIT, head 4d2052b3) as ux-flows under dreamdiver-ux to fill the UX flow architecture gap: use case extraction (UC-001 with actors, pre/postconditions, main/alternative/error flows), master screen map and per-UC Mermaid flow/state/sequence diagrams, linked pure-HTML multi-screen clickable flow wireframes, consolidated handoff (docs/ux-flows/UX-FLOWS.md) and optional explicit-request Figma Code-to-Canvas export. Drop competing skill install checks and references/install-commands.md (intake-only) because Dreamdiver already carries design-guidance and canvas-design."
+      }
+    },
+    {
+      "id": "better-ui",
+      "repo_url": "https://github.com/jakubkrehel/skills",
+      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
+      "pin": "head",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2026 Jakub Krehel",
+      "selected_paths": [
+        "skills/better-ui/SKILL.md",
+        "skills/better-ui/surfaces.md",
+        "skills/better-ui/icons.md",
+        "skills/better-ui/reporting.md",
+        "LICENSE"
+      ],
+      "excluded_paths": [
+        "skills/better-ui/agents/**",
+        "skills/afk/**",
+        "skills/better-accessibility/**",
+        "skills/better-colors/**",
+        "skills/better-interface/**",
+        "skills/better-layout/**",
+        "skills/better-motion/**",
+        "skills/better-typography/**",
+        "skills/better-writing/**",
+        "skills/break/**",
+        "skills/build-design/**",
+        "skills/explain-interface/**",
+        "skills/interface-review/**",
+        "skills/state-machine/**",
+        "skills/upskill/**",
+        "skills/variant/**",
+        ".claude-plugin/**",
+        "opencode.json",
+        "AGENTS.md",
+        "CLAUDE.md"
+      ],
+      "runtime_deps": [],
+      "intake": {
+        "goal": "Owner decision of 2026-11-30: absorb Jakub Krehel's better-ui skill (jakubkrehel/skills, MIT, head 672ae44a, same commit as better-layout) for surface and icon craft in code: concentric border radius (outer = inner + padding + borderWidth, 24px/asymmetric cutoff), optical alignment (buttons, play triangles, asymmetric SVGs), layered elevation shadows vs structural borders with forced-colors transparent border, pure black/white inset image outlines, touch hover gating and tap highlight, overlay scroll containment (overscroll-behavior: contain), icon stroke weight matched to text weight, single-SVG currentColor state recoloring, outline/fill active pairs, render-size SVG grids and directional RTL icon mirroring, plus its standalone severity/Block-Approve review report. Harmonize with better-layout (now both present in the package), interface-polish, design-tips, design-review, design-file, visual-direction, canvas-design, scroll-storytelling, interaction-motion and motion-principles."
+      }
+    }
+  ]
+}

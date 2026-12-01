@@ -1,0 +1,71 @@
+# MUIUX AI routing catalog
+
+Intake and harmonization AI derive and normalize intents from sources; the host AI interprets requests using capability descriptions and exclusions. IDs are data, not a Python taxonomy. `when` holds stack constraints; `-` is not activation.
+Tool/hook metadata grants no permissions; native registration is declared in delivery.json.
+Merges and edges need source-grounded reasons. GUIDE.html illustrates, never classifies.
+
+| id | role | when | after | outputs | intents |
+|---|---|---|---|---|---|
+| visual-direction | art-direction | — | — | offer, page_outline, palette, typography, layout, constraints, page | ui.visual-direction, ui.landing-strategy |
+| scroll-storytelling | scroll-storytelling | — | — | scroll_moment, scroll_page, handoff_prompt | ui.scroll-page, ui.scroll-handoff |
+| design-guidance | design-guidance | — | — | design_candidates, stack_guidance | ui.design-guidance |
+| canvas-design | canvas-design | — | — | foundations, component_map, screen_plan | ui.canvas-design |
+| aesthetic-direction | aesthetic-direction | — | — | aesthetic_direction, direction_sample | ui.aesthetic-direction |
+| wireframe | lofi-exploration | — | — | wireframe_file, wireframe_decision | ui.wireframe-exploration |
+| ui-prototype | prototype-authoring | — | — | prototype_plan, prototype_file, prototype_verification | ui.interactive-prototype |
+| design-options | design-options | — | — | options_file, options_summary | ui.design-variations, ui.tweak-controls |
+| design-system-extract | design-system-extraction | — | — | design_tokens, component_inventory | ui.token-extraction, ui.component-inventory |
+| design-review | design-review | — | — | review_findings, review_fixes | ui.accessibility-audit, ui.generic-look-check, ui.hierarchy-rhythm-review, ui.interaction-states, ui.polish-pass |
+| layout-structure | layout-structure | — | — | layout_changes, layout_report | ui.layout-structure, ui.layout-review |
+| surface-polish | surface-polish | — | — | surface_changes, surface_report | ui.surface-polish, ui.surface-review |
+| interface-polish | interface-polish | — | — | polish_changes, polish_report | ui.craft-polish, ui.craft-review |
+| color-critique | color-critique | — | — | color_critique, color_previews | ui.color-critique |
+| ux-flows | ux-flow-architecture | — | — | use_cases, screen_map, flow_diagrams, ux_wireframes, ux_handoff | ui.ux-flows |
+| ux-laws | ux-laws | — | — | ux_changes, ux_report | ui.ux-laws, ui.ux-laws-review |
+| design-tips | design-tips | — | — | tips_changes, tips_report | ui.design-tips, ui.design-tips-review |
+| interaction-motion | interaction-motion | — | — | interaction_changes, interaction_report | ui.interaction-motion, ui.interaction-review |
+| motion-principles | motion-spec | — | — | motion-spec, reduced-motion | ui.motion-design |
+| gsap-scrolltrigger | scroll-code | stack:gsap | — | code-patch, scroll-verified | ui.scroll-animation |
+| css-scroll | scroll-code | stack:css-only | — | code-patch, scroll-verified | ui.scroll-animation |
+| scroll-checkpoint-audit | scroll-verification | — | — | scroll_checkpoints, scroll_audit_report | ui.scroll-checkpoint-audit |
+| design-file | design-file-authoring | — | — | design_brief, design_file | design-file.brief, design-file.create, design-file.extract, design-file.update |
+| design-file-apply | design-file-implementation | — | — | design_application | design-file.apply |
+| design-file-inspection | design-file-inspection | — | — | design_inspection_report | design-file.document-review, design-file.interface-drift, design-file.accessibility-inspection |
+| design-file-integration | design-file-integration | — | — | token_export, design_code_checks | design-file.token-export, design-file.code-checks |
+| brand-identity | brand-identity | — | — | brand_guidelines, brand_tokens, brand_audit | ui.brand-guidelines, ui.brand-audit |
+| banner-design | banner-design | — | — | banner_directions, banner_assets | ui.banner-design |
+
+## Runtime contract
+
+1. `plan` returns `classification-required`, the compact catalog and
+   `prompts/classify.md`. The host AI supplies a reasoned classification.
+2. The AI selects capability/intent pairs in execution order, or returns
+   `no_match` or `needs_clarification`; Python never infers intent or falls back.
+3. Python validates the decision against the task, catalog digest and stack,
+   rejects incompatible/conflicting variants and orders explicit prerequisites.
+4. Run one capability per step, skip prerequisites only when all their outputs
+   are recorded, and execute the used capabilities' checks with real evidence.
+5. Outputs and check results are submitted with the step's `map_id` and
+   `capability`; Python rejects evidence for a replaced map or another step.
+   Only the coordinator writes the map; helpers resolve under `<package_root>`.
+
+## Harmonization record (re-harmonized 2026-11-10 against the pinned sources)
+
+- No row has a mandatory prerequisite. Consumers start from existing work or stated behavior, reading earlier outputs when recorded; the AI orders selected producers and consumers. Forced edges had made hover timing run a website direction.
+- 2026-11-19, owner decision: taste-skill is removed ("troppo prescrittiva e costrittiva"). visual-direction, which had merged it with landing-page-design and let it own the look, now follows landing-page-design alone: Part A is the strategy and copy, Part B the visual system. Its font list, hero gradient, Tailwind scale and tagline reveal had been scoped out only because the two sources contradicted each other; with no collision left they apply as written (ADR-0017). The user's explicit prompt wins over a rule and is recorded. Gone with it: the kit, the dealers, the browser checks, the finish gate and its Stop hook, the package's only active hook. Id, intents and outputs are kept.
+- 2026-11-17: motion-design re-pinned to head 2e1f3c05: a request for a rendered animation file is handed to Creator MCP by the source's rules, inside motion-principles; no new role, output or edge.
+- 2026-11-19: motion-design re-pinned to head d77a9fc8; `reference/export-and-render.md` now gives install commands per client and a per-client handoff. No role, output, edge or delivery decision changes.
+- design-guidance (ui-ux-pro-max) is split out: guidance for any interface, app screens included; beside a recorded visual system its results are candidates.
+- canvas-design (figma-design until 2026-11-19, owner decision: generic, not bound to Figma) serves Figma, FigCraft or another canvas editor through the host's integration; the source's design rules are unchanged. It keeps a recorded pairing and palette as the user's choice. One conditional prerequisite in `needs`: visual-direction, only for a new landing page with no outline; the runtime AI judges it per task.
+- motion-principles follows the source tables; a recorded motion budget overrides its three-layer rule. GSAP and CSS scroll are variants of one outcome; only the stack differs. css-scroll has no upstream source (Muro-authored).
+- visual-direction is `resumable`: a site built section by section gets a map even as the only step (2026-11-11, ADR-0015).
+- claude-design-system-prompt (2026-11-12, head 3c3ddb07; since 2026-11-22 release v1-design-prompt, same commit; 2026-11-30: `make-a-deck` dropped because HTML decks move to `mxplain`): a system prompt of twenty chapters and thirteen active skills become six roles loaded on demand. No text or hook from this source is session-wide (`delivery.json`): its persona, non-disclosure and chat-conduct lines and its own skill routing are dropped. Merged: the five review skills into design-review; variations/tweak panel into design-options; both extracts into design-system-extract; questions into briefs. aesthetic-direction conflicts with visual-direction (two owners of palette and type) and is a `needs` of ui-prototype only when nothing gives a look. A motion-spec overrides the transition band; design-guidance stays lookup/report.
+- zero-slop-design v0.2.1 (2026-11-17): fourteen skills, four on-demand roles, nothing session-wide. design-file is the only writer of the brief and `DESIGN.md`; apply, inspection (report-only; its drift output is not `drift_report`) and integration (token export, code checks in CI) read it; no forced chain. Look authority, owner decision: the user's request in the turn, then a project `DESIGN.md` that is not a starter or a reference (minus `unresolved` and `proposed`), then tokens or a Master in the repository, then a direction recorded in the plan; candidates stay proposals. For visual-direction such a file is the user's explicit instruction; no building or reviewing step rewrites it. Its ban on unrequested tests governs interface checks in its steps.
+- better-layout (2026-11-23, jakubkrehel/skills head 672ae44a: no release upstream): one on-demand role, layout-structure, a build and a review intent; nothing session-wide. Its hand-offs to sibling skills are not carried (owner took only better-layout); responsive limits as data stay design-file, accessibility stays design-review.
+- charles-skills (2026-11-25, LemonFace0309/charles-skills head 9b79956b: no release upstream; the owner took five skills): five on-demand roles, nothing session-wide. interface-polish (charles-polish) scores a working interface, climbs it and verifies motion frame by frame, or reviews without edits; it is not a sixth pass of design-review, whose generic-look pass takes the hand-off the source gives to charles-unslop, and a recorded motion-spec or design file wins over its timings. color-critique (charles-color-analysis) measures, reports and previews; it writes no palette and no file of the project. ux-laws (charles-design-laws), design-tips (charles-design-tips) and interaction-motion (charles-ux-animation) each build or review a screen by their own procedure, with a findings table; design-guidance stays the lookup and its results stay proposals. Where sources give different numbers none is rewritten: a recorded design file, Master or motion-spec wins, then the step's own source, and a body names the value that satisfies both or reports the difference.
+- scrolltide-ai-studio v1.0.0 (2026-11-28, MIT section via `license_section`; proprietary `library/**` excluded): two on-demand roles, `scroll-storytelling` (patterns + house style + handoff + optional remote Scrolltide MCP; conflicts with `aesthetic-direction`, `gsap-scrolltrigger`, `css-scroll`; reads `offer`, `page_outline`, `design_file`, `motion-spec`) and `scroll-checkpoint-audit` (standalone `scrollshot.mjs` Playwright scroll QA, no conflicts, works downstream of GSAP, CSS scroll and `visual-direction` while respecting recorded systems). Nothing session-wide.
+- 2026-11-29: Antigravity CLI (`agy`) is a host of the release (factory ADR-0039), with no package wiring. Details in motion-principles.
+- 2026-11-30, owner decision: MUIUX is created as a standalone Design/UX/UI Muro plugin split out from MPilot (9 sources, 7 entries, 24 capabilities, zero session policy). `html-deck` (`make-a-deck.md`) is excluded because HTML slide decks move to `mxplain`.
+- 2026-11-30, owner decision: MUIUX absorbs `ux-flow-designer` (MIT, head `4d2052b3`) as `ux-flows` (resumable, under `muiux-ux`), and re-pins `ui-ux-pro-max` from `v2.15.0` to head `a45cc570` to absorb `brand` (`brand-identity`, with `generate-tokens.cjs`) and self-contained `banner-design` (`banner-design`) under a new `muiux-brand` entry (plus upgraded `preview.py` / `--rtl` / 141 UX rules in `design-guidance`). Nothing session-wide.
+- 2026-11-30, owner decision: MUIUX absorbs `better-ui` (`jakubkrehel/skills`, MIT, head `672ae44a`, same commit as `better-layout`) as `surface-polish` (`ui.surface-polish`, `ui.surface-review`, under `muiux-polish`): concentric border radius (`outer = inner + padding + borderWidth`), optical alignment, layered shadow rings with `forced-colors` fallback border, pure black/white inset image outlines, touch hover gating, overlay `overscroll-behavior: contain`, icon stroke-to-text weight, `currentColor` states, outline/fill pairs and RTL icon mirroring. `layout-structure` now hands radius, shadows and directional icon mirroring here; `interface-polish` keeps scored climb and frame-by-frame motion proof; `design-review` keeps accessibility; `interaction-motion` keeps icon-swap cross-fade animation. Nothing session-wide.
+<!-- Dependencies are judged at runtime (ADR-0007). Open gaps: no maintained source for CSS scroll-driven animation; the host starters and tools named by claude-design-system-prompt are not packaged. -->
