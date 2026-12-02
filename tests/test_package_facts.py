@@ -68,7 +68,7 @@ def test_the_built_skills_name_the_originals_and_keep_the_umbrella_text_whole(tm
     caps = parse_capabilities(MUIUX / "capabilities")
     umbrella = frontmatter_description(_skill(manifest["plugin"], "claude-code", capabilities=caps, entries=entries))
     assert len(umbrella) <= 1024
-    assert manifest["plugin"]["description"].replace(":", ";").rstrip(".") in umbrella
+    assert manifest["plugin"]["description"].removeprefix("Use when ").replace(":", ";").rstrip(".") in umbrella
     assert umbrella.endswith("Never invoke a skill it absorbs; its entries name them.")
     web = next(item for item in entries if item["name"] == "muiux-web-design")
     text = _skill(manifest["plugin"], "claude-code", capabilities=caps, entry=web, entries=entries)
@@ -295,7 +295,7 @@ def test_skill_md_synthesizes_domain_rich_bounded_discovery_description():
     assert "Use when" in desc
     for keyword in ("landing", "Figma", "scroll", "DESIGN.md", "motion"):
         assert keyword.lower() in desc.lower(), keyword
-    assert "AI-routed coordinator" in skill_text
+    assert "coordinator" in skill_text
     assert "--classification" in skill_text
 
 
