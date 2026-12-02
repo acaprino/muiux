@@ -12,7 +12,7 @@ from muro.runtime import Coordinator
 from routing_helpers import ROOT, decision
 
 from project_dir import PACKAGE  # the project file, unpacked
-COMMIT = "a45cc5703bdfaa7899fa09143892b563eb1c7ccc"
+COMMIT = "1edeab8d34078fe4d785c80889de447ed1c9fa86"
 
 
 @pytest.fixture
