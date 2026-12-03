@@ -21,7 +21,7 @@ from routing_helpers import ROOT, decision
 
 from project_dir import PACKAGE  # the project file, unpacked
 SOURCE = "charles-skills"
-COMMIT = "a9c346011af525ebee56a6dc0e5e7d736577f7f2"
+COMMIT = "575d72bf6d84f8fee4d26adf6e2014a6f2b43b5f"
 DROPS = "skills/drops"
 DESIGN = "skills/design"
 FILES = [f"{DROPS}/charles-design-laws/SKILL.md", f"{DROPS}/charles-design-tips/SKILL.md",
@@ -63,7 +63,7 @@ def test_the_same_source_selects_the_three_skills_and_leaves_the_rest_of_the_she
     manifest = read_json("sources.json")
     src = next(source for source in manifest["sources"] if source["id"] == SOURCE)
     assert (src["pin"], src["commit"]) == ("head", COMMIT)
-    assert set(FILES) <= set(src["selected_paths"]) and len(src["selected_paths"]) == 20
+    assert set(FILES) <= set(src["selected_paths"]) and len(src["selected_paths"]) == 22
     # No blanket exclusion covers a selected file any more; the two image-generating drops stay out.
     assert f"{DROPS}/**" not in src["excluded_paths"]
     for left_out in (f"{DROPS}/charles-create-posters/**", f"{DROPS}/charles-hero-mockups/**",
@@ -159,7 +159,7 @@ def test_interaction_motion_carries_the_source_numbers_and_yields_to_a_recorded_
     assert "then a recorded `motion-spec` and `reduced-motion`" in specifics
     assert "48dp on Android satisfies both" in specifics and "name the difference in the report" in specifics
     sources = body.split("## Sources", 1)[1]
-    for fact in ("80–120ms", "Opacity fade only", "~60–70% of enter duration", "44×44pt (Apple) / 48×48dp (Material)",
+    for fact in ("80–120ms", "both sources preserve opacity fades", "~60–70% of enter duration", "44×44pt (Apple) / 48×48dp (Material)",
                  "`motion-principles` owns timing"):
         assert fact in sources, fact
 
