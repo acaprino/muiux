@@ -1,6 +1,6 @@
 ---
 name: muiux
-description: "Use when designing UX flows, use cases, screen maps and Mermaid flow diagrams; building websites, landing or scrollytelling pages; UI/UX laws, layout, accessibility guidance, wireframing or prototyping app screens, design variations or tweak panels; defining brand voice, messaging, brand guidelines or multi-format social/ad/print banners; extracting tokens, auditing and polishing interfaces, colour critique, DESIGN.md (applied, inspected, exported or enforced in CI), Figma, FigCraft, motion, GSAP, CSS scroll or scroll QA. MUIUX AI-routed coordinator: use it also when this work comes up inside a larger task. Never invoke a skill it absorbs; its entries name them."
+description: Use when work spans multiple MUIUX areas (designing UX flows, screen maps, and wireframes; building websites, landing or scrollytelling pages; UI/UX laws, layout, accessibility, prototypes, or design options; brand guidelines or banners; auditing, polishing, colour critique, DESIGN.md, Figma/FigCraft, motion, GSAP, CSS scroll, or scroll QA) or fits no single muiux-* skill. MUIUX multi-area coordinator; for one area invoke that muiux-* skill instead. Never invoke a skill it absorbs; its entries name them.
 ---
 
 # MUIUX coordinator
@@ -208,6 +208,9 @@ and `catalog_digest`. Add exactly `status`, `selections`, `reason`, `questions`:
   Select complementary capabilities explicitly when the result needs both, in
   execution order: a capability that consumes another's outputs comes after it.
   The catalog's `reads` lists the outputs each capability uses when recorded.
+  Brief entries also list `outputs` and `reads` per capability so you can spot
+  upstream producers and downstream consumers outside the current focus and
+  include those capability IDs in a focused rerun before selecting them.
   The coordinator keeps this order and adds only declared `after` prerequisites.
   A catalog entry may declare `needs`: prerequisites that hold only when their
   `when` condition is true. For every selected capability with `needs`, judge

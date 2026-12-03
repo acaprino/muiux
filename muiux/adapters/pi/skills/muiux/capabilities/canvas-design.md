@@ -7,7 +7,7 @@ conflicts: []
 reads: ["palette", "typography", "layout", "constraints", "offer", "page_outline", "aesthetic_direction", "design_tokens", "design_file"]
 needs: [{"capability": "visual-direction", "label": "only landing without outline", "when": "The work in the design tool's file is a new landing page (or its sections) and no page outline and offer are recorded or supplied by the user. Not for components, app screens, design-system work or edits to an existing page.", "reason": "Landing sections are planned from the offer and page outline that visual-direction's landing strategy produces; without them this step would have to stop."}]
 when: —
-intents: [{"id":"ui.canvas-design","description":"Create or update a design inside a design tool's file (Figma, FigCraft or another canvas editor that has variables, styles, auto layout and components) using real variables, text styles, auto layout, reusable components, interaction states and responsive frames, reusing what the file already has. A new landing page in such a file with no recorded or supplied outline has visual-direction as a conditional prerequisite (see `needs`).","excludes":["Mentioning a design tool or one of its files as a reference does not request editing that file.","Do not claim execution without an available integration for that tool."]}]
+intents: [{"id": "ui.canvas-design", "description": "Create or update a design inside Figma, FigCraft, or another canvas editor using real variables, text styles, auto layout, reusable components, states, and responsive frames. New landing pages without an outline need visual-direction.", "excludes": ["Mentioning a design tool or one of its files as a reference does not request editing that file.", "Do not claim execution without an available integration for that tool."]}]
 after: []
 outputs: ["foundations", "component_map", "screen_plan"]
 checks: ["foundations_bound", "states_complete", "contrast_checked", "responsive_checked"]
@@ -34,6 +34,8 @@ Builds or updates a design inside a design tool's file with real variables, text
 ## Output handoff
 
 Return `foundations`, `component_map` and `screen_plan` as JSON strings. For a mapped step, submit them through the coordinator's `record` command with the step's `map_id` and `capability`. Read earlier outputs from the step's `recorded_outputs` or `<state_dir>/map.md` only. Do not edit `<state_dir>/map.md` or `<state_dir>/state.json`; the coordinator is their only writer.
+
+Expected JSON shapes: `foundations` `{"variables": [], "text_styles": []}`, `component_map` `{"components": []}`, `screen_plan` `{"frames": [], "tool": "figma|figcraft"}`.
 
 ## Specifics
 

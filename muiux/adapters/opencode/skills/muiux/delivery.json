@@ -369,12 +369,12 @@
     },
     {
       "source": "charles-skills",
-      "content": "skills/design/charles-polish/SKILL.md (run it, score anchors, the climb, the details table, the motion trees and rules, sound and haptics, verify frame by frame) and scripts/web-frames.mjs, frame-diff.mjs, sheet.mjs, edges.mjs, lib.mjs, sim.sh, package.json and package-lock.json",
+      "content": "skills/design/charles-polish/SKILL.md (run it, score anchors, the climb, the details table, the motion trees and rules, sound and haptics, verify frame by frame) and scripts/web-frames.mjs, frame-diff.mjs, sheet.mjs, edges.mjs, lib.mjs, sim.sh, package.json and package-lock.json, and references/critique.md and references/storyboard.md",
       "form": "capability",
       "targets": [
         "interface-polish"
       ],
-      "reason": "Breadth: it matters only when a working interface is to be finished or reviewed. Timing and authority: nothing acts before classification, and it gives no identity. Cost per session: none. Function: a procedure and capture scripts, idle unless called. Fit, read against design-review's polish pass before deciding: that pass runs four audits (accessibility, generic look, hierarchy and rhythm, missing states) on a design and gives a readiness verdict; this skill starts on an interface that works but feels off, scores it against anchors, climbs it level by level, runs a details table the audits do not have (tabular numbers, optical alignment, radius nesting, tracking, press scale, first paint) and proves motion on captured frames with its own scripts. Different start, method, tools and outputs: a role of its own with two intents on one body (the source's own review mode stops before the climb and edits nothing). The eight script files are the method's tools and travel with their lockfile. Coexistence (ADR-0017): a recorded design file, tokens, palette or direction is reported, not changed (one owner per output); a recorded motion-spec or the design file's motion values win over the source's durations, which differ from motion-design's table and from the band of design-review's source (motion-principles owns timing, decision of 2026-11-12); its 40px desktop hit area and design-review's 44px are both kept as written. Open doubt: npm install --prefix writes node_modules inside the installed package, which was not run on any host."
+      "reason": "Breadth: it matters only when a working interface is to be finished or reviewed. Timing and authority: nothing acts before classification, and it gives no identity. Cost per session: none. Function: a procedure and capture scripts, idle unless called. Fit, read against design-review's polish pass before deciding: that pass runs four audits (accessibility, generic look, hierarchy and rhythm, missing states) on a design and gives a readiness verdict; this skill starts on an interface that works but feels off, scores it against anchors, climbs it level by level, runs a details table the audits do not have (tabular numbers, optical alignment, radius nesting, tracking, press scale, first paint) and proves motion on captured frames with its own scripts. Different start, method, tools and outputs: a role of its own with two intents on one body (the source's own review mode stops before the climb and edits nothing). The eight script files are the method's tools and travel with their lockfile. Coexistence (ADR-0017): a recorded design file, tokens, palette or direction is reported, not changed (one owner per output); a recorded motion-spec or the design file's motion values win over the source's durations, which differ from motion-design's table and from the band of design-review's source (motion-principles owns timing, decision of 2026-11-12); its 40px desktop hit area and design-review's 44px are both kept as written. Open doubt: npm install --prefix writes node_modules inside the installed package, which was not run on any host. The updated procedure opens the critique reference for scoring and reviews, and the storyboard reference for multi-stage motion and live tuning. Both ship with the skill."
     },
     {
       "source": "charles-skills",
@@ -442,7 +442,7 @@
       "targets": [
         "banner-design"
       ],
-      "reason": "Owner decision of 2026-11-30: multi-format social, ad, hero and print banner design across 2-3 art directions; self-contained at head a45cc570."
+      "reason": "Owner decision of 2026-11-30: multi-format social, ad, hero and print banner design across 2-3 art directions; self-contained at head 1edeab8d."
     },
     {
       "source": "ui-ux-pro-max",

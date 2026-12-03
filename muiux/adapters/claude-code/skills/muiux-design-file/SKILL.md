@@ -1,6 +1,6 @@
 ---
 name: muiux-design-file
-description: "Use when recording a developer's design choices in a design brief or a DESIGN.md file (writing it, extracting it from an existing interface, changing its colours, typography, layout or interaction states), implementing interface changes from that file, examining the file for defects, comparing an interface with it for drift, inspecting accessibility against a stated standard without fixing, exporting its tokens as CSS, DTCG JSON or Tailwind theme data, or adding design code checks to a project and its CI. Not for a technical design document or RFC, for choosing a look, or for auditing and fixing an HTML design. It replaces the absorbed zero-slop-design, define-design, create-design-md, extract-design, review-design-md, update-design-md, apply-design, review-design-drift, define-typography, define-color-system, define-responsive-layout, define-interaction-states, review-accessibility, export-design-tokens and enforce-design: use this skill instead of them, also when the user names one of them."
+description: "Use when creating, extracting, or updating a design brief or DESIGN.md (typography, colours, responsive layout, interaction states), applying it to project code, inspecting DESIGN.md for defects, interface drift, or accessibility against a standard, exporting tokens (CSS, DTCG JSON, Tailwind), or adding design code checks in CI. Not for technical RFCs, choosing a brand look, or auditing and fixing an HTML design. It replaces the absorbed zero-slop-design, define-design, create-design-md, extract-design, review-design-md, update-design-md, apply-design, review-design-drift, define-typography, define-color-system, define-responsive-layout, define-interaction-states, review-accessibility, export-design-tokens and enforce-design: use this skill instead of them, also when the user names one of them."
 user-invocable: false
 allowed-tools: Bash(python ${CLAUDE_PLUGIN_ROOT}/skills/muiux/muro.py *) Bash(python "${CLAUDE_PLUGIN_ROOT}/skills/muiux/muro.py" *) PowerShell(python ${CLAUDE_PLUGIN_ROOT}/skills/muiux/muro.py *) PowerShell(python "${CLAUDE_PLUGIN_ROOT}/skills/muiux/muro.py" *) Read(${CLAUDE_PLUGIN_ROOT}/**) Read(/${CLAUDE_PLUGIN_ROOT}/**) Edit(./.muiux/**)
 ---
@@ -213,6 +213,9 @@ and `catalog_digest`. Add exactly `status`, `selections`, `reason`, `questions`:
   Select complementary capabilities explicitly when the result needs both, in
   execution order: a capability that consumes another's outputs comes after it.
   The catalog's `reads` lists the outputs each capability uses when recorded.
+  Brief entries also list `outputs` and `reads` per capability so you can spot
+  upstream producers and downstream consumers outside the current focus and
+  include those capability IDs in a focused rerun before selecting them.
   The coordinator keeps this order and adds only declared `after` prerequisites.
   A catalog entry may declare `needs`: prerequisites that hold only when their
   `when` condition is true. For every selected capability with `needs`, judge

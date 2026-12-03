@@ -35,6 +35,8 @@ Gives the user alternatives inside one file: several distinct takes on a design,
 
 Resolve `<package_root>` with the `package_root` returned beside these instructions, never against the consumer project. Return both output keys as JSON strings. For a mapped step, submit them through the coordinator's `record` command with the step's `map_id` and `capability`. Read earlier outputs from the step's `recorded_outputs` or `<state_dir>/map.md` only. Do not edit `<state_dir>/map.md` or `<state_dir>/state.json`; the coordinator is their only writer.
 
+Expected JSON shapes: `options_file` `{"path": "...", "variants": []}`, `options_summary` `{"recommendation": "...", "tweak_controls": []}`.
+
 ## Specifics
 
 - **A project design file comes first.** A `DESIGN.md` of the project that is not a starter or a reference (the recorded `design_file`, or the file found in the project) is the first look to match: its confirmed values win where a recorded direction, tokens or a `MASTER.md` differ, its `unresolved` entries and `proposed` values are not decisions, and this step never rewrites it (`design-file` owns it; a value it lacks is asked of the user). Where the project runs design code checks (`design-check.config.json`), source code in the checked paths with a colour value, a colour function such as `rgb()` or `oklch()`, a utility palette class, a font family or a `must-avoid` effect the file does not permit fails them: use the project's tokens there, or say that the check will fail.
