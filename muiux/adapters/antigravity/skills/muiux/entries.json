@@ -99,7 +99,7 @@
     },
     {
       "name": "muiux-design-file",
-      "description": "Use when recording a developer's design choices in a design brief or a DESIGN.md file (writing it, extracting it from an existing interface, changing its colours, typography, layout or interaction states), implementing interface changes from that file, examining the file for defects, comparing an interface with it for drift, inspecting accessibility against a stated standard without fixing, exporting its tokens as CSS, DTCG JSON or Tailwind theme data, or adding design code checks to a project and its CI. Not for a technical design document or RFC, for choosing a look, or for auditing and fixing an HTML design.",
+      "description": "Use when creating, extracting, or updating a design brief or DESIGN.md (typography, colours, responsive layout, interaction states), applying it to project code, inspecting DESIGN.md for defects, interface drift, or accessibility against a standard, exporting tokens (CSS, DTCG JSON, Tailwind), or adding design code checks in CI. Not for technical RFCs, choosing a brand look, or auditing and fixing an HTML design.",
       "capabilities": [
         "design-file",
         "design-file-apply",

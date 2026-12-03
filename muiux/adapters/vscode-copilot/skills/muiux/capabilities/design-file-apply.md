@@ -6,7 +6,7 @@ when: —
 after: []
 outputs: ["design_application"]
 checks: ["tokens_and_components_identified", "inspection_area_given", "no_unmeasured_behavior_claimed", "other_selections_kept", "design_file_not_rewritten"]
-intents: [{"id":"design-file.apply","description":"Change an interface in the project's code from its DESIGN.md: build or modify components, layouts or styles with the recorded tokens, the project's own token source and component system, the applicable interaction states and the responsive, keyboard and reduced-motion behaviour, and report how each change maps to the file.","excludes":["Designing and building a new company website or landing page, with its sections and copy planned, is visual direction; it follows a project DESIGN.md where one exists.","A clickable HTML prototype made to try a flow before it is engineered.","A software change that touches no interface, or interface work the user wants done without a design file.","Changing the design file itself, or only reporting where the interface differs from it."]}]
+intents: [{"id": "design-file.apply", "description": "Implement or modify interface components, layouts, and styles in project code from its DESIGN.md tokens, component system, interaction states, responsive rules, keyboard access, and reduced motion, mapping each change to the file.", "excludes": ["Designing and building a new company website or landing page, with its sections and copy planned, is visual direction; it follows a project DESIGN.md where one exists.", "A clickable HTML prototype made to try a flow before it is engineered.", "A software change that touches no interface, or interface work the user wants done without a design file.", "Changing the design file itself, or only reporting where the interface differs from it."]}]
 tools: [{"name":"file-access","purpose":"Read DESIGN.md, the project instructions, components, assets and style sources, and change the target interface files.","required":true},{"name":"shell","purpose":"Run the project's own commands for an interface check the developer approved.","required":false},{"name":"browser","purpose":"Look at the changed interface for an interface check the developer approved.","required":false}]
 hooks: []
 conflicts: []
@@ -30,6 +30,8 @@ Makes the interface changes a developer specified, from the selections their `DE
 ## Output handoff
 
 Resolve `<package_root>` with the `package_root` returned beside these instructions, never against the consumer project. Return `design_application` as a JSON string. For a mapped step, submit it through the coordinator's `record` command with the step's `map_id` and `capability`. Read earlier outputs from the step's `recorded_outputs` or `<state_dir>/map.md` only. Do not edit `<state_dir>/map.md` or `<state_dir>/state.json`; the coordinator is their only writer.
+
+Expected JSON shapes: `design_application` `{"design_md": "...", "files_changed": ["..."], "token_mappings": []}`.
 
 ## Specifics
 

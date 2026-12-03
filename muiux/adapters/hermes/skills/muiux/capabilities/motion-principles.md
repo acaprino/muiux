@@ -6,7 +6,7 @@ hooks: []
 conflicts: []
 reads: ["palette", "typography", "layout", "constraints", "aesthetic_direction", "design_file"]
 when: —
-intents: [{"id":"ui.motion-design","description":"Decide what moves in a UI and how: motion personality, durations, directional easing, choreography and reduced-motion alternatives, as a specification for later implementation or on its own. Needed before scroll or transition code when the request leaves the motion open. Also the request for a rendered animation file (MP4, GIF, WebM, dotLottie, Lottie JSON): its motion is specified here and the file is handed to Creator MCP.","excludes":["A static hero or page does not imply animation.","A motion specification or hover request does not imply scroll implementation.","A request that already states the exact behavior (for example pin this section and scrub this image) needs no separate specification step.","Animation inside an interactive explainer is part of its own canvas figures.","Writing or correcting, in the project's code, the animation and feedback people trigger is interaction motion; checking existing motion on captured frames is interface polish."]}]
+intents: [{"id": "ui.motion-design", "description": "Specify UI motion (personality, durations, directional easing, choreography, reduced motion) on its own or before scroll/transition code, and handle rendered animation file requests (MP4, GIF, WebM, Lottie) via Creator MCP.", "excludes": ["A static hero or page does not imply animation.", "A motion specification or hover request does not imply scroll implementation.", "A request that already states the exact behavior (for example pin this section and scrub this image) needs no separate specification step.", "Animation inside an interactive explainer is part of its own canvas figures.", "Writing or correcting, in the project's code, the animation and feedback people trigger is interaction motion; checking existing motion on captured frames is interface polish."]}]
 after: []
 outputs: ["motion-spec", "reduced-motion"]
 checks: ["purpose_per_animation", "durations_in_source_ranges", "easing_directional", "choreography_within_budget", "reduced_motion_respected", "no_orphan_animations"]
@@ -35,6 +35,8 @@ The files under `<MD>/` are the full version of this method. Open the file and s
 ## Output handoff
 
 Return every required output key as a JSON string. For a mapped step, submit them through the coordinator's `record` command with the step's `map_id` and `capability`. Read earlier outputs from the step's `recorded_outputs` or `<state_dir>/map.md` only. Do not edit `<state_dir>/map.md` or `<state_dir>/state.json`; the coordinator is their only writer.
+
+Expected JSON shapes: `motion-spec` `{"personality": "...", "durations_ms": {}, "easing": {}, "export_handoff": null}`, `reduced-motion` `{"strategy": "..."}`.
 
 ## Specifics
 

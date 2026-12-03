@@ -3,9 +3,9 @@
     "slug": "muiux",
     "name": "MUIUX",
     "command": "muiux",
-    "version": "0.0.1",
+    "version": "0.1.1",
     "language": "it",
-    "description": "Use when designing UX flows, use cases, screen maps and Mermaid flow diagrams; building websites, landing or scrollytelling pages; UI/UX laws, layout, accessibility guidance, wireframing or prototyping app screens, design variations or tweak panels; defining brand voice, messaging, brand guidelines or multi-format social/ad/print banners; extracting tokens, auditing and polishing interfaces, colour critique, DESIGN.md (applied, inspected, exported or enforced in CI), Figma, FigCraft, motion, GSAP, CSS scroll or scroll QA.",
+    "description": "Use when designing UX flows, screen maps, and wireframes; building websites, landing or scrollytelling pages; UI/UX laws, layout, accessibility, prototypes, or design options; brand guidelines or banners; auditing, polishing, colour critique, DESIGN.md, Figma/FigCraft, motion, GSAP, CSS scroll, or scroll QA.",
     "replaces": [
       "landing-page-design",
       "figma-designer",
@@ -162,7 +162,7 @@
     {
       "id": "ui-ux-pro-max",
       "repo_url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
-      "commit": "a45cc5703bdfaa7899fa09143892b563eb1c7ccc",
+      "commit": "1edeab8d34078fe4d785c80889de447ed1c9fa86",
       "pin": "head",
       "license": "MIT",
       "copyright": "Copyright (c) 2024 Next Level Builder",
@@ -224,8 +224,7 @@
             ".claude/skills/design-system/scripts/search-slides.py",
             ".claude/skills/design-system/scripts/slide-token-validator.py",
             ".claude/skills/design-system/scripts/slide_search_core.py",
-            ".claude/skills/design-system/scripts/tests/test_utf8_io.py",
-            ".claude/skills/design-system/scripts/tests/test_validate_tokens.py",
+            ".claude/skills/design-system/scripts/tests/**",
             ".claude/skills/design-system/scripts/validate-tokens.cjs"
           ],
           "reason": "Another skill of the repository (token architecture and slides), not selected as a standalone skill because design-file and design-system-extract already cover UI tokens and slides belong to mxplain. Only its 5 KB scripts/generate-tokens.cjs helper is selected for brand/scripts/sync-brand-to-tokens.cjs."
@@ -267,7 +266,7 @@
         }
       ],
       "intake": {
-        "goal": "Absorb local design-system search and stack UX/accessibility guidance (ui-ux-pro-max), brand identity/voice/messaging/asset validation (brand + generate-tokens.cjs helper) and multi-format campaign/social/ad/print banner design (banner-design) at head a45cc570 (where banner-design is self-contained and sync-brand-to-tokens.cjs guards existing CSS/Tailwind tokens). Leave out overlapping design/design-system/ui-styling skills, HTML slides (owned by hasegawa), CLI installers, previews/galleries and upstream tests."
+        "goal": "Absorb local design-system search and stack UX/accessibility guidance (ui-ux-pro-max), brand identity/voice/messaging/asset validation (brand + generate-tokens.cjs helper) and multi-format campaign/social/ad/print banner design (banner-design) at head 1edeab8d (where banner-design is self-contained and sync-brand-to-tokens.cjs guards existing CSS/Tailwind tokens). Leave out overlapping design/design-system/ui-styling skills, HTML slides (owned by hasegawa), CLI installers, previews/galleries and upstream tests."
       },
       "intake_only_paths": [
         "src/ui-ux-pro-max/data/catalog-summary.json",
@@ -450,7 +449,7 @@
     {
       "id": "charles-skills",
       "repo_url": "https://github.com/LemonFace0309/charles-skills",
-      "commit": "a9c346011af525ebee56a6dc0e5e7d736577f7f2",
+      "commit": "99d3ed50359764f47ded3e34d5416bc88068ce5f",
       "pin": "head",
       "license": "MIT",
       "copyright": "Copyright (c) 2026 Charles Liu",

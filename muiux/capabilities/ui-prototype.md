@@ -6,7 +6,7 @@ when: —
 after: []
 outputs: ["prototype_plan", "prototype_file", "prototype_verification"]
 checks: ["flow_and_state_mapped_first", "design_context_matched", "every_interaction_wired", "state_survives_reload", "no_filler_or_invented_content", "unverified_behavior_disclosed"]
-intents: [{"id":"ui.interactive-prototype","description":"Build a screen or a flow of an app or product as a hi-fi working prototype in HTML: clickable, with real state, navigation, form validation, loading, success and error feedback, and a device frame when useful, rooted in the product's existing design system or a recorded direction, to try the experience before it is engineered.","excludes":["A company website or landing page is built by visual direction.","Shipping the screen as production code inside the product's codebase is an engineering change; a prototype is a design artifact.","Low-fidelity exploration of structure is the wireframe step.","A design inside a design tool's file (Figma, FigCraft) is canvas design.","Advice about a screen, with nothing to build, is design guidance.","Designing or repairing a flow that is already in the product's code, by the laws of UX, is the UX laws step."]}]
+intents: [{"id": "ui.interactive-prototype", "description": "Build a clickable hi-fi HTML prototype of an app screen or flow with real state, navigation, form validation, loading/error/success feedback, and optional device frame, grounded in an existing system or recorded direction.", "excludes": ["A company website or landing page is built by visual direction.", "Shipping the screen as production code inside the product's codebase is an engineering change; a prototype is a design artifact.", "Low-fidelity exploration of structure is the wireframe step.", "A design inside a design tool's file (Figma, FigCraft) is canvas design.", "Advice about a screen, with nothing to build, is design guidance.", "Designing or repairing a flow that is already in the product's code, by the laws of UX, is the UX laws step."]}]
 tools: [{"name":"file-access","purpose":"Read the product's theme, tokens and components and write the prototype as one HTML file.","required":true},{"name":"browser","purpose":"Walk the flow, the keyboard path and a reload in the rendered prototype.","required":false},{"name":"subagents","purpose":"Hand the rendered check to a separate verifying agent when the host has one, so its screenshots stay out of the conversation.","required":false},{"name":"question-form","purpose":"Ask the opening questions as a structured form when the host has one; otherwise in plain text, once.","required":false}]
 hooks: []
 conflicts: []
@@ -32,6 +32,8 @@ Builds a prototype that behaves: static screens strung together with links do no
 ## Output handoff
 
 Resolve `<package_root>` with the `package_root` returned beside these instructions, never against the consumer project. Return every output key as a JSON string. For a mapped step, submit them through the coordinator's `record` command with the step's `map_id` and `capability`. Read earlier outputs from the step's `recorded_outputs` or `<state_dir>/map.md` only. Do not edit `<state_dir>/map.md` or `<state_dir>/state.json`; the coordinator is their only writer.
+
+Expected JSON shapes: `prototype_plan` `{"screens": [], "flows": []}`, `prototype_file` `{"path": "..."}`, `prototype_verification` `{"states_tested": [], "issues": []}`.
 
 ## Specifics
 

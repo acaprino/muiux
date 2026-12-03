@@ -6,7 +6,7 @@ after: []
 outputs: ["aesthetic_direction", "direction_sample"]
 checks: ["no_existing_context_confirmed", "directions_distinct", "direction_committed_per_axis", "default_look_justified", "sample_reviewed_with_user"]
 check_conditions: {"directions_distinct": "Directions are proposed: the user did not state the direction."}
-intents: [{"id":"ui.aesthetic-direction","description":"Commit an app, product, prototype or HTML deck that has no brand and no design system to one stated look before any hi-fi work: propose distinct directions when the user is unsure, then fix typefaces, colour tone and palette, density, radius and shadow, component style, imagery and motion mode as concrete values written into the design file and tried on one small surface.","excludes":["A company website or landing page gets its typeface, scale and backgrounds from the visual system of visual direction, not chosen here.","A product that already has a brand, a design system, a codebase theme or a recorded direction is matched, not given a new look.","Looking up rules or candidate systems without committing to one is design guidance.","Durations, easing and choreography are the motion specification; this step records only the motion mode.","Judging colours that already exist, with measurements and exact corrections, is the colour critique."]}]
+intents: [{"id": "ui.aesthetic-direction", "description": "Commit an unbranded app, product, or prototype to one stated look before hi-fi work: propose distinct directions if unsure, then fix type, palette, density, radius, shadow, imagery, and motion as concrete values tested on a sample.", "excludes": ["A company website or landing page gets its typeface, scale and backgrounds from the visual system of visual direction, not chosen here.", "A product that already has a brand, a design system, a codebase theme or a recorded direction is matched, not given a new look.", "Looking up rules or candidate systems without committing to one is design guidance.", "Durations, easing and choreography are the motion specification; this step records only the motion mode.", "Judging colours that already exist, with measurements and exact corrections, is the colour critique."]}]
 tools: [{"name":"file-access","purpose":"Search the project for an existing brand, theme or tokens, and write the direction block and the sample surface into the design file.","required":true},{"name":"browser","purpose":"Look at the sample surface as rendered.","required":false},{"name":"question-form","purpose":"Show the choices as a structured form when the host has one; otherwise ask once in plain text.","required":false}]
 hooks: []
 conflicts: ["visual-direction"]
@@ -30,6 +30,8 @@ Fixes the look of a design that starts with nothing to match, so that the hi-fi 
 ## Output handoff
 
 Resolve `<package_root>` with the `package_root` returned beside these instructions, never against the consumer project. Return both output keys as JSON strings. For a mapped step, submit them through the coordinator's `record` command with the step's `map_id` and `capability`. Read earlier outputs from the step's `recorded_outputs` or `<state_dir>/map.md` only. Do not edit `<state_dir>/map.md` or `<state_dir>/state.json`; the coordinator is their only writer.
+
+Expected JSON shapes: `aesthetic_direction` `{"palette": {}, "typography": {}, "density": "...", "radius": "...", "motion_mode": "..."}`, `direction_sample` `{"path": "..."}`.
 
 ## Specifics
 

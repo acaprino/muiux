@@ -36,6 +36,8 @@ Sketches several structures of the same screen or flow quickly, so the user comp
 
 Resolve `<package_root>` with the `package_root` returned beside these instructions, never against the consumer project. Return both output keys as JSON strings. For a mapped step, submit them through the coordinator's `record` command with the step's `map_id` and `capability`. Read earlier outputs from the step's `recorded_outputs` or `<state_dir>/map.md` only. Do not edit `<state_dir>/map.md` or `<state_dir>/state.json`; the coordinator is their only writer.
 
+Expected JSON shapes: `wireframe_file` `{"path": "...", "variants": []}`, `wireframe_decision` `{"chosen_layout": "...", "open_questions": []}`.
+
 ## Specifics
 
 - Hand-drawn-feeling SVG (rectangles, lines, simple icons) is acceptable here and only here, because everything is at the same low fidelity.

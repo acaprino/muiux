@@ -45,6 +45,8 @@ Implements scroll-driven animation with GSAP ScrollTrigger in a project that use
 
 Return every required output key as a JSON string. For a mapped step, submit them through the coordinator's `record` command with the step's `map_id` and `capability`. Read earlier outputs from the step's `recorded_outputs` or `<state_dir>/map.md` only. Do not edit `<state_dir>/map.md` or `<state_dir>/state.json`; the coordinator is their only writer.
 
+Expected JSON shapes: `code-patch` `{"files_changed": ["..."], "triggers": []}`, `scroll-verified` `{"reduced_motion": true, "cleanup": "gsap.context"}`.
+
 ## Specifics
 
 - **GSAP in the project.** This variant runs with `stack:gsap`: the project already uses GSAP, or GSAP is adopted for this task because the request names no other library and nothing rules a JavaScript library out. If `gsap` is missing, install it before step 2 (`npm install gsap`, or the same add command of the package manager whose lockfile the project has): say in one line what is installed, from npm into the project's dependencies, then check `node_modules/gsap/package.json` reports 3.x. Add `@gsap/react` only in a React project that adopts `useGSAP()`. Never install it against a CSS-only constraint; a failed install stops only this step.

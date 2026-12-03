@@ -39,6 +39,8 @@ The CSS method is this package's own and has no packaged original. Only the moti
 
 Return every required output key as a JSON string. For a mapped step, submit them through the coordinator's `record` command with the step's `map_id` and `capability`. Read earlier outputs from the step's `recorded_outputs` or `<state_dir>/map.md` only. Do not edit `<state_dir>/map.md` or `<state_dir>/state.json`; the coordinator is their only writer.
 
+Expected JSON shapes: `code-patch` `{"files_changed": ["..."], "timelines": ["..."]}`, `scroll-verified` `{"reduced_motion": true, "fallbacks": "..."}`.
+
 ## Specifics
 
 - The host AI selects this variant only for an explicit CSS-only constraint (`stack:css-only`), even when GSAP is installed; Python never substitutes another variant.

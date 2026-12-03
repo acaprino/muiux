@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "muiux-coordinator": {
+      "command": "python",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/skills/muiux/muro.py",
+        "coordinator-server"
+      ],
+      "env": {}
+    }
+  }
+}
