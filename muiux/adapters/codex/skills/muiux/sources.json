@@ -449,7 +449,7 @@
     {
       "id": "charles-skills",
       "repo_url": "https://github.com/LemonFace0309/charles-skills",
-      "commit": "575d72bf6d84f8fee4d26adf6e2014a6f2b43b5f",
+      "commit": "34539c412650bfd7a8d20d2f64f4d8d8a1367cf5",
       "pin": "head",
       "license": "MIT",
       "copyright": "Copyright (c) 2026 Charles Liu",
