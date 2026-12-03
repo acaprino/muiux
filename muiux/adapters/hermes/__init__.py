@@ -50,14 +50,17 @@ def register(ctx):
                 ctx.register_hook("pre_llm_call", deliver(piece))
 
     reminder = (root / "reminder.md").read_text(encoding="utf-8").strip()
-    _state_folder = '.muiux'
+    _slug = 'muiux'
     _plugin_name = 'MUIUX'
 
     def active_anchor():
         import json as _json
         import re as _re
         try:
-            state = _json.loads((Path.cwd() / _state_folder / "state.json").read_text(encoding="utf-8"))
+            import runpy
+            location = runpy.run_path(str(root / "skills" / 'muiux' / "muro" / "state_location.py"))
+            state_dir = location["state_directory"](Path.cwd(), _slug)
+            state = _json.loads((state_dir / "state.json").read_text(encoding="utf-8"))
         except (OSError, ValueError):
             return ""
         if not isinstance(state, dict) or state.get("schema_version") != 2 or state.get("map_status") != "active":

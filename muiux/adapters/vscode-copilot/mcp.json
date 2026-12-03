@@ -1,0 +1,13 @@
+{
+  "servers": {
+    "muiux-coordinator": {
+      "type": "stdio",
+      "command": "python",
+      "args": [
+        "<path of this folder>/skills/muiux/muro.py",
+        "coordinator-server"
+      ],
+      "env": {}
+    }
+  }
+}

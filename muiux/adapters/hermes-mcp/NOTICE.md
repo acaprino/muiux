@@ -1,0 +1,59 @@
+MUIUX v0.1.2 — Aggregated NOTICE
+
+The following upstream works are adapted and merged into MUIUX:
+
+- motion-design — MIT (see LICENSES/motion-design.txt)
+  Copyright (c) 2025 LottieFiles
+  Modified and merged into MUIUX.
+
+- gsap-scrolltrigger — MIT (see LICENSES/gsap-scrolltrigger.txt)
+  Copyright (c) 2026 GreenSock
+  Modified and merged into MUIUX.
+
+- ai-design-skills — MIT (see LICENSES/ai-design-skills.txt)
+  Copyright (c) 2026 Elaya
+  Modified and merged into MUIUX.
+
+- ui-ux-pro-max — MIT (see LICENSES/ui-ux-pro-max.txt)
+  Copyright (c) 2024 Next Level Builder
+  Modified and merged into MUIUX.
+
+- claude-design-system-prompt — MIT (see LICENSES/claude-design-system-prompt.txt)
+  Copyright (c) 2026 Trystan Sarrade
+  Modified and merged into MUIUX.
+
+- zero-slop-design — MIT (see LICENSES/zero-slop-design.txt)
+  Copyright (c) 2026 zero-slop-design contributors
+  Modified and merged into MUIUX.
+  Third-party notices for material included in this source: scripts/zero-slop-design/THIRD_PARTY_NOTICES.md
+
+- better-layout — MIT (see LICENSES/better-layout.txt)
+  Copyright (c) 2026 Jakub Krehel
+  Modified and merged into MUIUX.
+
+- charles-skills — MIT (see LICENSES/charles-skills.txt)
+  Copyright (c) 2026 Charles Liu
+  Modified and merged into MUIUX.
+
+- scrolltide-ai-studio — MIT (see LICENSES/scrolltide-ai-studio.txt)
+  Copyright (c) 2026 Scrolltide
+  Modified and merged into MUIUX.
+
+- ux-flow-designer — MIT (see LICENSES/ux-flow-designer.txt)
+  Copyright (c) 2026 Thomas Praun
+  Modified and merged into MUIUX.
+
+- better-ui — MIT (see LICENSES/better-ui.txt)
+  Copyright (c) 2026 Jakub Krehel
+  Modified and merged into MUIUX.
+
+Runtime Dependencies (Not Bundled):
+  - gsap (3): GSAP Standard License (target project dependency, not bundled by Muro)
+  - A design tool integration of the host: Figma MCP with figma-use, FigCraft's MCP server, or another canvas editor's (): External host integration, not bundled by Muro
+  - Python 3.10+ (standard library) (): PSF runtime prerequisite, not bundled by Muro
+  - Node.js 18+ (standard library) for optional brand helper scripts (): MIT runtime prerequisite, not bundled by Muro
+  - Python 3 with numpy and Pillow, for charles-color-analysis's color.py (): PSF, BSD-3-Clause and MIT-CMU runtime prerequisites, not bundled by Muro
+  - Node.js 18 or newer with playwright-core 1.63.0 and sharp 0.35.5 (npm install --prefix into the packaged charles-polish/scripts folder), for the capture and measuring scripts (): MIT (Node.js), Apache-2.0 (playwright-core, sharp; sharp's prebuilt libvips is LGPL-3.0-or-later); installed at run time, not bundled by Muro
+  - Google Chrome or Chromium (color.py shot, web-frames.mjs); ffmpeg for recordings; Xcode's simctl and Swift with Vision on macOS (): External programs of the host, not bundled by Muro
+  - Node.js 18+ with Playwright (or playwright-core + installed Chrome/Edge) for scripts/scrollshot.mjs (): MIT (Node.js), Apache-2.0 (Playwright); installed at run time in the target project when missing, not bundled by Muro
+  - Scrolltide MCP (optional remote MCP server for searching and pulling full builds on Scrolltide Yearly/Lifetime plans) (): External remote service, not bundled by Muro; used only when the user has connected it

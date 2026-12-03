@@ -12,7 +12,7 @@ from muro.delivery import validate_delivery
 from muro.entries import validate_entries
 from muro.runtime import Coordinator
 from routing_helpers import ROOT, copy_delivery, copy_prompts, proposed
-from test_audit_host import INLINE_LIMIT, packaged, run
+from test_audit_host import INLINE_LIMIT, run
 
 from project_dir import PACKAGE as MUIUX  # the project file, unpacked
 PACKAGE = MUIUX
@@ -300,7 +300,7 @@ def test_skill_md_synthesizes_domain_rich_bounded_discovery_description():
 
 
 def test_the_focused_plan_of_the_whole_catalog_fits_inline_on_the_host(tmp_path):
-    pkg = packaged(tmp_path, MUIUX)
+    pkg = PACKAGE / "release" / "muiux" / "adapters" / "codex" / "skills" / "muiux"
     consumer = tmp_path / "consumer"
     consumer.mkdir()
     task = "Disegna in Figma la landing page di Lumo. Non abbiamo ancora una struttura dei contenuti."
@@ -310,7 +310,8 @@ def test_the_focused_plan_of_the_whole_catalog_fits_inline_on_the_host(tmp_path)
     brief_all = run(pkg, consumer, "plan", "--compact", "--brief", "--task", task)
     assert len(brief_all.encode("utf-8")) < len(out.encode("utf-8")) < len(full.encode("utf-8"))
     data = json.loads(out)
-    assert data["classification_path"].endswith(str(Path(".muiux") / "classification.json"))
+    assert "classification_path" not in data
+    assert not Path(data["state_dir"]).resolve().is_relative_to(consumer.resolve())
     entries = {e["id"]: e for e in json.loads(full)["catalog"]}
     assert len(entries) == 28
     authored = json.loads((MUIUX / "entries.json").read_text(encoding="utf-8"))["entries"]
