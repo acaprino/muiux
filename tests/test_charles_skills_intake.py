@@ -21,13 +21,14 @@ from routing_helpers import ROOT, decision
 
 from project_dir import PACKAGE  # the project file, unpacked
 SOURCE = "charles-skills"
-COMMIT = "99d3ed50359764f47ded3e34d5416bc88068ce5f"
+COMMIT = "575d72bf6d84f8fee4d26adf6e2014a6f2b43b5f"
 COLOR, POLISH = "color-critique", "interface-polish"
 COLOR_DIR = "skills/design/charles-color-analysis"
 POLISH_DIR = "skills/design/charles-polish"
 COLOR_FILES = [f"{COLOR_DIR}/SKILL.md", f"{COLOR_DIR}/references/principles.md", f"{COLOR_DIR}/scripts/color.py",
                f"{COLOR_DIR}/scripts/dom_colors.js", f"{COLOR_DIR}/scripts/ocr.swift"]
-POLISH_FILES = [f"{POLISH_DIR}/SKILL.md"] + [f"{POLISH_DIR}/scripts/{name}" for name in (
+POLISH_FILES = [f"{POLISH_DIR}/SKILL.md", f"{POLISH_DIR}/references/critique.md",
+                f"{POLISH_DIR}/references/storyboard.md"] + [f"{POLISH_DIR}/scripts/{name}" for name in (
     "web-frames.mjs", "frame-diff.mjs", "sheet.mjs", "edges.mjs", "lib.mjs", "sim.sh", "package.json",
     "package-lock.json")]
 POLISH_INTENTS = ["ui.craft-polish", "ui.craft-review"]
@@ -134,11 +135,11 @@ def test_the_polish_carries_the_source_numbers_and_yields_to_a_recorded_system()
     body = cap.body
     for phrase in ("smallest size it will be seen", "a 42 px button may be 37 px on screen",
                    "10 is never awarded to your own work", "`tabular-nums`", "never change `font-weight` on hover",
-                   "at most 5 type sizes", "≥4.5:1", "≥3:1", "under 12 px", "`scale(0.96)`, never below 0.95",
-                   "about 150ms", "`(hover: hover)`", "a 2px ring at 3:1 or more",
+                   "at most 5 type sizes", "≥4.5:1", "≥3:1", "under 12 px", "`scale(0.97)`, never below 0.95",
+                   "about 150ms", "`(hover: hover) and (pointer: fine)`", "a 2px ring at 3:1 or more",
                    "≥44×44pt on iOS, ≥48×48dp on Android and ≥40×40px on desktop", "16px inputs",
-                   "100+ times a day", "under 300ms", "about 2.5s", "exits run 20–30% faster",
-                   "enter at `scale(0.95)` and `opacity: 0`, never `scale(0)`", "`prefers-reduced-motion`",
+                   "100+ times a day", "component's timing range", "about 2.5s", "exits run 20–30% faster",
+                   "tooltips and modals at `scale(0.97)`, all from `opacity: 0`", "`prefers-reduced-motion`",
                    "`npm install --prefix <PL>/scripts`", "--motion 1200 --trigger click:<selector> --widths 390,1440",
                    "`console.txt`, which must be empty", "Run one capture at a time", "twelve-item checklist",
                    "two passes in a row find nothing that changes the score",
