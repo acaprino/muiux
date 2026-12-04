@@ -57,7 +57,7 @@ def test_manifest_pins_the_original_upstream_head_matching_better_layout():
     src = next(source for source in manifest["sources"] if source["id"] == SOURCE)
     layout = next(source for source in manifest["sources"] if source["id"] == "better-layout")
     assert src["repo_url"] == "https://github.com/jakubkrehel/skills" == layout["repo_url"]
-    assert (src["pin"], src["commit"]) == ("head", COMMIT) == (layout["pin"], layout["commit"])
+    assert (src["pin"], src["commit"]) == ("static", COMMIT) == (layout["pin"], layout["commit"])
     assert "release" not in src
     assert src["license"] == "MIT" and "Jakub Krehel" in src["copyright"]
     assert set(FILES + ["LICENSE"]) == set(src["selected_paths"])
@@ -84,7 +84,7 @@ def test_the_procedure_matches_the_router_and_keeps_source_provenance():
     assert "report_in_source_format" not in cap.intent_checks["ui.surface-polish"]
     assert set(cap.check_conditions) == {"project_conventions_respected"}
     sources = cap.body.split("## Sources", 1)[1]
-    assert SOURCE in sources and COMMIT in sources and "pin `head`" in sources and "MIT" in sources
+    assert SOURCE in sources and COMMIT in sources and "pin `static`" in sources and "MIT" in sources
     assert all(intent in cap.body for intent in INTENTS) and "Changes for coexistence (ADR-0017)" in sources
     body = before_sources(cap)
     assert "<package_root>/scripts/better-ui/SKILL.source.md" in body and "skills/better-ui/SKILL.md" not in body

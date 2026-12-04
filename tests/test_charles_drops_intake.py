@@ -62,7 +62,7 @@ def coordinator(tmp_path):
 def test_the_same_source_selects_the_three_skills_and_leaves_the_rest_of_the_shelf_out():
     manifest = read_json("sources.json")
     src = next(source for source in manifest["sources"] if source["id"] == SOURCE)
-    assert (src["pin"], src["commit"]) == ("head", COMMIT)
+    assert (src["pin"], src["commit"]) == ("static", COMMIT)
     assert set(FILES) <= set(src["selected_paths"]) and len(src["selected_paths"]) == 22
     # No blanket exclusion covers a selected file any more; the two image-generating drops stay out.
     assert f"{DROPS}/**" not in src["excluded_paths"]
@@ -95,7 +95,7 @@ def test_each_procedure_matches_the_router_and_keeps_source_provenance(capabilit
     # What another capability or the project recorded is read, never required.
     assert RECORDED <= set(cap.reads)
     sources = cap.body.split("## Sources", 1)[1]
-    assert skill in sources and COMMIT in sources and "pin `head`" in sources and "MIT" in sources
+    assert skill in sources and COMMIT in sources and "pin `static`" in sources and "MIT" in sources
     assert "Changes for coexistence (ADR-0017)" in sources
     for check in cap.checks:
         assert f"**{check}**" in cap.body

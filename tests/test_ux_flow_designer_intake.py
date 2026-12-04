@@ -30,7 +30,7 @@ def test_manifest_pins_head_and_keeps_install_commands_intake_only():
     manifest = json.loads((PACKAGE / "sources.json").read_text(encoding="utf-8"))
     src = next(s for s in manifest["sources"] if s["id"] == SOURCE)
     assert src["repo_url"] == "https://github.com/thomaspraun/ux-flow-designer"
-    assert (src["pin"], src["commit"]) == ("head", COMMIT) and "release" not in src
+    assert (src["pin"], src["commit"]) == ("static", COMMIT) and "release" not in src
     assert src["license"] == "MIT" and "Thomas Praun" in src["copyright"]
     assert src["intake_only_paths"] == ["references/install-commands.md"]
     assert "README.md" in src["excluded_paths"]

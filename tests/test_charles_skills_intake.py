@@ -62,7 +62,7 @@ def test_manifest_pins_the_head_and_selects_every_file_the_two_methods_use():
     src = next(source for source in manifest["sources"] if source["id"] == SOURCE)
     assert src["repo_url"] == "https://github.com/LemonFace0309/charles-skills"
     # No release or tag upstream: the pin follows the head (ADR-0009).
-    assert (src["pin"], src["commit"]) == ("head", COMMIT) and "release" not in src
+    assert (src["pin"], src["commit"]) == ("static", COMMIT) and "release" not in src
     assert src["license"] == "MIT" and "Charles Liu" in src["copyright"]
     # The scripts each method runs travel with it, the file color.py itself starts included (ADR-0026).
     # The three skills of the drops shelf, taken later the same day, are in test_charles_drops_intake.py.
@@ -91,7 +91,7 @@ def test_each_procedure_matches_the_router_and_keeps_source_provenance(capabilit
     assert cap.after == row.after_list() == [] and cap.when == "—"
     assert cap.needs == [] and cap.hooks == [] and cap.conflicts == []
     sources = cap.body.split("## Sources", 1)[1]
-    assert SOURCE in sources and COMMIT in sources and "pin `head`" in sources and "MIT" in sources
+    assert SOURCE in sources and COMMIT in sources and "pin `static`" in sources and "MIT" in sources
     assert "Changes for coexistence (ADR-0017)" in sources
     assert all(intent in cap.body for intent in intents)
     for check in cap.checks:

@@ -29,7 +29,7 @@ def coordinator(tmp_path):
 def test_ui_ux_pro_max_manifest_is_mit_and_scoped():
     manifest = json.loads((PACKAGE / "sources.json").read_text(encoding="utf-8"))
     src = next(s for s in manifest["sources"] if s["id"] == "ui-ux-pro-max")
-    assert src["commit"] == COMMIT and src["pin"] == "head" and "release" not in src
+    assert src["commit"] == COMMIT and src["pin"] == "static" and "release" not in src
     assert src["license"] == "MIT"
     assert src["copyright"] == "Copyright (c) 2024 Next Level Builder"
     for path in (

@@ -22,7 +22,7 @@ def catalog():
 def test_the_manifest_follows_the_reviewed_head():
     src = next(item for item in json.loads((PACKAGE / "sources.json").read_text(encoding="utf-8"))["sources"]
                if item["id"] == "motion-design")
-    assert (src["pin"], src["commit"]) == ("head", COMMIT) and "release" not in src
+    assert (src["pin"], src["commit"]) == ("static", COMMIT) and "release" not in src
     for cap_id in ("motion-principles", "css-scroll"):
         assert f"LottieFiles/motion-design-skill@{COMMIT[:8]}" in catalog()[cap_id].body
 

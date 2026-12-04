@@ -109,17 +109,17 @@ def test_manifest_declares_a_mode_for_every_source():
     sources = json.loads((PACKAGE / "sources.json").read_text(encoding="utf-8"))["sources"]
     modes = {src["id"]: (src.get("pin"), src.get("release")) for src in sources}
     assert modes == {
-        "ui-ux-pro-max": ("head", None),
+        "ui-ux-pro-max": ("static", None),
         "zero-slop-design": ("release", "v0.2.1"),
         "claude-design-system-prompt": ("release", "v1-design-prompt"),
         "scrolltide-ai-studio": ("release", "v1.0.0"),
-        "motion-design": ("head", None),
-        "gsap-scrolltrigger": ("head", None),
-        "ai-design-skills": ("head", None),
-        "better-layout": ("head", None),
-        "better-ui": ("head", None),
-        "charles-skills": ("head", None),
-        "ux-flow-designer": ("head", None),
+        "motion-design": ("static", None),
+        "gsap-scrolltrigger": ("static", None),
+        "ai-design-skills": ("static", None),
+        "better-layout": ("static", None),
+        "better-ui": ("static", None),
+        "charles-skills": ("static", None),
+        "ux-flow-designer": ("static", None),
     }
 
 

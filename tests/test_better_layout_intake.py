@@ -57,7 +57,7 @@ def test_manifest_pins_the_original_upstream_head_not_the_vendored_copy():
     # the original upstream carries the MIT license of its author at its root.
     assert src["repo_url"] == "https://github.com/jakubkrehel/skills"
     # No release or tag upstream: the pin follows the head (ADR-0009).
-    assert (src["pin"], src["commit"]) == ("head", COMMIT) and "release" not in src
+    assert (src["pin"], src["commit"]) == ("static", COMMIT) and "release" not in src
     assert src["license"] == "MIT" and "Jakub Krehel" in src["copyright"]
     assert set(FILES + ["LICENSE"]) == set(src["selected_paths"])
     # Every file the method opens at run time travels, so nothing is intake-only here.
@@ -84,7 +84,7 @@ def test_the_procedure_matches_the_router_and_keeps_source_provenance():
     assert "failures_shown" not in cap.intent_checks["ui.layout-structure"]
     assert set(cap.check_conditions) == {"project_tokens_used"}
     sources = cap.body.split("## Sources", 1)[1]
-    assert SOURCE in sources and COMMIT in sources and "pin `head`" in sources and "MIT" in sources
+    assert SOURCE in sources and COMMIT in sources and "pin `static`" in sources and "MIT" in sources
     assert all(intent in cap.body for intent in INTENTS) and "Changes for coexistence (ADR-0017)" in sources
     body = before_sources(cap)
     assert "<package_root>/scripts/better-layout/SKILL.source.md" in body and "skills/better-layout/SKILL.md" not in body
