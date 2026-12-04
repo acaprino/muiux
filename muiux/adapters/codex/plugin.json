@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "muiux",
-  "version": "0.1.2",
+  "version": "0.1.5",
   "description": "MUIUX \u2014 unified multi-host coordinator plugin"
 }

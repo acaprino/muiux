@@ -10,6 +10,7 @@ intents: [{"id":"ui.scroll-animation","description":"Implement scroll-linked ani
 after: []
 outputs: ["code-patch", "scroll-verified"]
 checks: ["top_level_triggers_only", "scrub_or_toggle_not_both", "pin_stable", "refresh_and_cleanup", "reduced_motion_disables_pin", "no_console_errors"]
+check_conditions: {"pin_stable": "The requested scroll behavior pins a section. A scrub or reveal animation with no pinned section does not have a pin to test."}
 ---
 
 # GSAP ScrollTrigger Implementation

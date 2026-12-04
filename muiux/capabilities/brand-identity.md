@@ -58,7 +58,8 @@ Expected JSON shapes: `brand_guidelines` `{"path": "docs/brand-guidelines.md", "
 ## Sources
 
 - AI intent mapping: brand → ui.brand-guidelines (create/update guidelines, references, starter template, `sync-brand-to-tokens.cjs` and `inject-brand-context.cjs`) and ui.brand-audit (consistency/approval checklists, `validate-asset.cjs` and `extract-colors.cjs`).
-- Source: ui-ux-pro-max (nextlevelbuilder/ui-ux-pro-max-skill@eceaaca4, head, MIT, Copyright (c) 2024 Next Level Builder; skill metadata credits `claudekit`) — `.claude/skills/brand/SKILL.md`, `references/**`, `scripts/{extract-colors,inject-brand-context,sync-brand-to-tokens,validate-asset}.cjs`, `templates/brand-guidelines-starter.md`, plus `.claude/skills/design-system/scripts/generate-tokens.cjs` (called by `sync-brand-to-tokens.cjs`), packaged under `<package_root>/scripts/ui-ux-pro-max/.claude/skills/` (`SKILL.md` as `SKILL.source.md`).
+- Source: ui-ux-pro-max (nextlevelbuilder/ui-ux-pro-max-skill@6bebbb93, head, MIT, Copyright (c) 2024 Next Level Builder; skill metadata credits `claudekit`) — `.claude/skills/brand/SKILL.md`, `references/**`, `scripts/{extract-colors,inject-brand-context,sync-brand-to-tokens,validate-asset}.cjs`, `templates/brand-guidelines-starter.md`, plus `.claude/skills/design-system/scripts/generate-tokens.cjs` (called by `sync-brand-to-tokens.cjs`), packaged under `<package_root>/scripts/ui-ux-pro-max/.claude/skills/` (`SKILL.md` as `SKILL.source.md`).
+- Upstream comparison, 2026-12-04 (eceaaca4 to 6bebbb93). This capability's files and the license are byte-identical.
 - Changes for coexistence (ADR-0017):
   - Frontmatter `name`, `description`, `argument-hint` and `## Routing` (`$ARGUMENTS` / `/brand update` slash syntax) are not carried as activation: the coordinator classifies by meaning.
   - Script invocations resolve via `<package_root>/scripts/ui-ux-pro-max/.claude/skills/brand/scripts/` while keeping working directory at the project root.

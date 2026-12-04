@@ -3,7 +3,7 @@
     "slug": "muiux",
     "name": "MUIUX",
     "command": "muiux",
-    "version": "0.1.2",
+    "version": "0.1.5",
     "language": "it",
     "description": "Use when designing UX flows, screen maps, and wireframes; building websites, landing or scrollytelling pages; UI/UX laws, layout, accessibility, prototypes, or design options; brand guidelines or banners; auditing, polishing, colour critique, DESIGN.md, Figma/FigCraft, motion, GSAP, CSS scroll, or scroll QA.",
     "replaces": [
@@ -162,7 +162,7 @@
     {
       "id": "ui-ux-pro-max",
       "repo_url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
-      "commit": "eceaaca451febd5d6928f7edde90809ad20d7831",
+      "commit": "6bebbb93e759b849b259e86804f1b281aacd3ddc",
       "pin": "head",
       "license": "MIT",
       "copyright": "Copyright (c) 2024 Next Level Builder",
@@ -200,6 +200,7 @@
         ".agents/**",
         ".claude-plugin/**",
         ".claude/skills/brand/scripts/tests/**",
+        ".claude/skills/ui-ux-pro-max/scripts/tests/**",
         ".claude/skills/design/**",
         ".claude/skills/slides/**",
         ".claude/skills/ui-styling/**",
@@ -208,7 +209,8 @@
         ".claude/skills/design-system/templates/**",
         "src/ui-ux-pro-max/scripts/tests/**",
         "src/ui-ux-pro-max/templates/**",
-        ".github/**"
+        ".github/**",
+        "README.zh-Hant.md"
       ],
       "omissions": [
         {
@@ -449,7 +451,7 @@
     {
       "id": "charles-skills",
       "repo_url": "https://github.com/LemonFace0309/charles-skills",
-      "commit": "34539c412650bfd7a8d20d2f64f4d8d8a1367cf5",
+      "commit": "6f9071b6c37cc73011b8ed3c459bec61afdba680",
       "pin": "head",
       "license": "MIT",
       "copyright": "Copyright (c) 2026 Charles Liu",
