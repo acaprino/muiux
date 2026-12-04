@@ -21,7 +21,7 @@ from routing_helpers import ROOT, decision
 
 from project_dir import PACKAGE  # the project file, unpacked
 SOURCE = "charles-skills"
-COMMIT = "34539c412650bfd7a8d20d2f64f4d8d8a1367cf5"
+COMMIT = "6f9071b6c37cc73011b8ed3c459bec61afdba680"
 DROPS = "skills/drops"
 DESIGN = "skills/design"
 FILES = [f"{DROPS}/charles-design-laws/SKILL.md", f"{DROPS}/charles-design-tips/SKILL.md",
