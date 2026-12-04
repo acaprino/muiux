@@ -57,7 +57,7 @@ Expected JSON shapes: `use_cases` `{"count": 0, "path": "..."}`, `screen_map` `{
 ## Sources
 
 - AI intent mapping: ux-flow-designer → ui.ux-flows, covering all four mandatory phases (use cases, Mermaid flow/state/sequence diagrams, linked multi-screen HTML wireframes, master handoff) plus explicit-request Figma Code-to-Canvas export.
-- Source: ux-flow-designer (thomaspraun/ux-flow-designer@4d2052b3, MIT, Copyright (c) 2026 Thomas Praun; commit `4d2052b3cb69884758a8f1f823ed9ecbb571c60a`, pin `head`: the upstream publishes no release or tag) — `SKILL.md`, `references/mermaid-patterns.md`, `references/figma-integration.md` and `assets/wireframe-template.html`, packaged under `<package_root>/scripts/ux-flow-designer/` (`SKILL.md` as `SKILL.source.md`).
+- Source: ux-flow-designer (thomaspraun/ux-flow-designer@4d2052b3, MIT, Copyright (c) 2026 Thomas Praun; commit `4d2052b3cb69884758a8f1f823ed9ecbb571c60a`, pin `static` since 2026-12-04, `head` before: the upstream publishes no release or tag) — `SKILL.md`, `references/mermaid-patterns.md`, `references/figma-integration.md` and `assets/wireframe-template.html`, packaged under `<package_root>/scripts/ux-flow-designer/` (`SKILL.md` as `SKILL.source.md`).
 - Changes for coexistence (ADR-0017):
   - Frontmatter `name` and `description` are not activation rules: the coordinator classifies by meaning.
   - The upstream prerequisite checks for `~/.claude/skills/ui-ux-pro-max/` and `~/.claude/skills/product-manager-toolkit/` and `references/install-commands.md` are not followed (read at intake only, dropped in `delivery.json`): MUIUX already provides `design-guidance` and `canvas-design`, and a capability never installs external skill packs.

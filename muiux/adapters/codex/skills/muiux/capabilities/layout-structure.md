@@ -62,7 +62,7 @@ Expected JSON shapes: `layout_changes` `{"files_changed": ["..."], "rules_applie
 ## Sources
 
 - AI intent mapping: better-layout → ui.layout-structure (its principles, recipes and detection table, applied to the code) and ui.layout-review (its verification and `reporting.md`, a report without edits).
-- Source: better-layout (jakubkrehel/skills@672ae44a, MIT, Copyright (c) 2026 Jakub Krehel; commit `672ae44ace6aaed65b86cbb1e2fd6fbea0e79578`, pin `head`: the upstream has no release or tag). Opened at run time, by section, from `<package_root>/scripts/better-layout/`: `SKILL.source.md`, `grouping-and-alignment.md`, `spacing-and-adaptivity.md`, `reporting.md`. Selected from `skills/better-layout/` of the repository; the factory packages them without that prefix.
+- Source: better-layout (jakubkrehel/skills@672ae44a, MIT, Copyright (c) 2026 Jakub Krehel; commit `672ae44ace6aaed65b86cbb1e2fd6fbea0e79578`, pin `static` since 2026-12-04, `head` before: the upstream has no release or tag). Opened at run time, by section, from `<package_root>/scripts/better-layout/`: `SKILL.source.md`, `grouping-and-alignment.md`, `spacing-and-adaptivity.md`, `reporting.md`. Selected from `skills/better-layout/` of the repository; the factory packages them without that prefix.
 - Provenance: boraoztunc/skills carries an unmodified vendored copy of the family (its `NOTICE-jakubkrehel.md`); the pin is the original upstream. The `agents/` folder of the skill (an adapter file for other hosts) is excluded and was not read.
 - Changes for coexistence (ADR-0017):
   - The frontmatter description is not an activation rule: the coordinator classifies by meaning (competing routing); the intent descriptions above replace it.

@@ -3,7 +3,7 @@
     "slug": "muiux",
     "name": "MUIUX",
     "command": "muiux",
-    "version": "0.1.5",
+    "version": "0.1.6",
     "language": "it",
     "description": "Use when designing UX flows, screen maps, and wireframes; building websites, landing or scrollytelling pages; UI/UX laws, layout, accessibility, prototypes, or design options; brand guidelines or banners; auditing, polishing, colour critique, DESIGN.md, Figma/FigCraft, motion, GSAP, CSS scroll, or scroll QA.",
     "replaces": [
@@ -82,7 +82,7 @@
       "id": "motion-design",
       "repo_url": "https://github.com/LottieFiles/motion-design-skill",
       "commit": "d77a9fc8cb371cab1ba5420df5bfd232cd14c9bb",
-      "pin": "head",
+      "pin": "static",
       "license": "MIT",
       "copyright": "Copyright (c) 2025 LottieFiles",
       "selected_paths": [
@@ -108,7 +108,7 @@
       "id": "gsap-scrolltrigger",
       "repo_url": "https://github.com/greensock/gsap-skills",
       "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
-      "pin": "head",
+      "pin": "static",
       "license": "MIT",
       "copyright": "Copyright (c) 2026 GreenSock",
       "selected_paths": [
@@ -135,7 +135,7 @@
       "id": "ai-design-skills",
       "repo_url": "https://github.com/elayadesign/ai-design-skills",
       "commit": "456d9e0d3e2d84c748bb143c6ca3d90c45e16213",
-      "pin": "head",
+      "pin": "static",
       "license": "MIT",
       "copyright": "Copyright (c) 2026 Elaya",
       "selected_paths": [
@@ -163,7 +163,7 @@
       "id": "ui-ux-pro-max",
       "repo_url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
       "commit": "6bebbb93e759b849b259e86804f1b281aacd3ddc",
-      "pin": "head",
+      "pin": "static",
       "license": "MIT",
       "copyright": "Copyright (c) 2024 Next Level Builder",
       "selected_paths": [
@@ -411,7 +411,7 @@
       "id": "better-layout",
       "repo_url": "https://github.com/jakubkrehel/skills",
       "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
-      "pin": "head",
+      "pin": "static",
       "license": "MIT",
       "copyright": "Copyright (c) 2026 Jakub Krehel",
       "selected_paths": [
@@ -452,7 +452,7 @@
       "id": "charles-skills",
       "repo_url": "https://github.com/LemonFace0309/charles-skills",
       "commit": "6f9071b6c37cc73011b8ed3c459bec61afdba680",
-      "pin": "head",
+      "pin": "static",
       "license": "MIT",
       "copyright": "Copyright (c) 2026 Charles Liu",
       "selected_paths": [
@@ -593,7 +593,7 @@
       "id": "ux-flow-designer",
       "repo_url": "https://github.com/thomaspraun/ux-flow-designer",
       "commit": "4d2052b3cb69884758a8f1f823ed9ecbb571c60a",
-      "pin": "head",
+      "pin": "static",
       "license": "MIT",
       "copyright": "Copyright (c) 2026 Thomas Praun",
       "selected_paths": [
@@ -618,7 +618,7 @@
       "id": "better-ui",
       "repo_url": "https://github.com/jakubkrehel/skills",
       "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
-      "pin": "head",
+      "pin": "static",
       "license": "MIT",
       "copyright": "Copyright (c) 2026 Jakub Krehel",
       "selected_paths": [

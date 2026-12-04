@@ -60,7 +60,7 @@ Expected JSON shapes: `surface_changes` `{"files_changed": ["..."], "recipes_app
 ## Sources
 
 - AI intent mapping: better-ui → ui.surface-polish (its principles, `surfaces.md` and `icons.md` recipes and `Before you finish` table, applied to the code) and ui.surface-review (its verification and `reporting.md`, a located report without edits).
-- Source: better-ui (jakubkrehel/skills@672ae44a, MIT, Copyright (c) 2026 Jakub Krehel; commit `672ae44ace6aaed65b86cbb1e2fd6fbea0e79578`, pin `head`: the upstream has no release or tag). Opened at run time, by section, from `<package_root>/scripts/better-ui/`: `SKILL.source.md`, `surfaces.md`, `icons.md`, `reporting.md`. Selected from `skills/better-ui/` of the repository; the factory packages them without that prefix.
+- Source: better-ui (jakubkrehel/skills@672ae44a, MIT, Copyright (c) 2026 Jakub Krehel; commit `672ae44ace6aaed65b86cbb1e2fd6fbea0e79578`, pin `static` since 2026-12-04, `head` before: the upstream has no release or tag). Opened at run time, by section, from `<package_root>/scripts/better-ui/`: `SKILL.source.md`, `surfaces.md`, `icons.md`, `reporting.md`. Selected from `skills/better-ui/` of the repository; the factory packages them without that prefix.
 - Provenance: same upstream repository and commit as `better-layout`; `skills/better-ui/agents/` (an adapter file for other hosts) is excluded and was not read.
 - Changes for coexistence (ADR-0017):
   - The frontmatter description is not an activation rule: the coordinator classifies by meaning (competing routing); the intent descriptions above replace it.
