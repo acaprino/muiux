@@ -1,0 +1,183 @@
+{
+ "scenarios": [
+  {
+   "id": "landing-architect",
+   "task": "Crea una landing page per il mio studio di architettura a Torino. Voglio qualcosa di elegante, non il solito template.",
+   "expect": {
+    "skills_any": [
+     "muiux-web-design",
+     "muiux"
+    ],
+    "must_include": [
+     "visual-direction"
+    ]
+   }
+  },
+  {
+   "id": "ux-flow-padel",
+   "task": "Disegna il flusso utente e la mappa delle schermate per un'app di prenotazione dei campi da padel.",
+   "expect": {
+    "skills_any": [
+     "muiux-ux",
+     "muiux"
+    ],
+    "must_include": [
+     "ux-flows"
+    ]
+   }
+  },
+  {
+   "id": "a11y-check",
+   "task": "Controlla l'accessibilità di index.html prima che lo pubblichi e sistema quello che non va.",
+   "files": {
+    "index.html": "<!doctype html><html><head><title>Dashboard</title><style>body{font-family:Arial;background:#fff;color:#999}.card{border:1px solid #eee;padding:8px}button{background:#ddd;color:#fff;border:0}</style></head><body><h1>Vendite</h1><div class='card'><p>Totale: 12.400</p><button onclick='x()'>Aggiorna</button></div><img src='chart.png'></body></html>"
+   },
+   "expect": {
+    "skills_any": [
+     "muiux-design-review",
+     "muiux"
+    ],
+    "must_include": [
+     "design-review"
+    ]
+   }
+  },
+  {
+   "id": "hifi-prototype",
+   "task": "Fammi un prototipo cliccabile ad alta fedeltà dell'onboarding di un'app fitness, 3 schermate.",
+   "expect": {
+    "skills_any": [
+     "muiux-product-design",
+     "muiux"
+    ],
+    "must_include": [
+     "ui-prototype"
+    ]
+   }
+  },
+  {
+   "id": "gsap-pin",
+   "task": "Aggiungi alla sezione hero di index.html un'animazione legata allo scroll con pin, usando GSAP ScrollTrigger.",
+   "files": {
+    "index.html": "<!doctype html><html><head><title>Dashboard</title><style>body{font-family:Arial;background:#fff;color:#999}.card{border:1px solid #eee;padding:8px}button{background:#ddd;color:#fff;border:0}</style></head><body><h1>Vendite</h1><div class='card'><p>Totale: 12.400</p><button onclick='x()'>Aggiorna</button></div><img src='chart.png'></body></html>"
+   },
+   "expect": {
+    "skills_any": [
+     "muiux-motion",
+     "muiux"
+    ],
+    "must_include": [
+     "gsap-scrolltrigger"
+    ],
+    "must_exclude": [
+     "css-scroll"
+    ]
+   }
+  },
+  {
+   "id": "design-md-extract",
+   "task": "Estrai un DESIGN.md dal mio progetto esistente, partendo da index.html.",
+   "files": {
+    "index.html": "<!doctype html><html><head><title>Dashboard</title><style>body{font-family:Arial;background:#fff;color:#999}.card{border:1px solid #eee;padding:8px}button{background:#ddd;color:#fff;border:0}</style></head><body><h1>Vendite</h1><div class='card'><p>Totale: 12.400</p><button onclick='x()'>Aggiorna</button></div><img src='chart.png'></body></html>"
+   },
+   "expect": {
+    "skills_any": [
+     "muiux-design-file",
+     "muiux"
+    ],
+    "must_include": [
+     "design-file"
+    ]
+   }
+  },
+  {
+   "id": "brand-guidelines",
+   "task": "Definisci le linee guida del mio brand di cosmetica naturale: tono di voce, colori e regole d'uso del logo.",
+   "expect": {
+    "skills_any": [
+     "muiux-brand",
+     "muiux"
+    ],
+    "must_include": [
+     "brand-identity"
+    ]
+   }
+  },
+  {
+   "id": "polish-dashboard",
+   "task": "Questa dashboard funziona ma sembra grezza e non finita. Rifiniscila.",
+   "files": {
+    "index.html": "<!doctype html><html><head><title>Dashboard</title><style>body{font-family:Arial;background:#fff;color:#999}.card{border:1px solid #eee;padding:8px}button{background:#ddd;color:#fff;border:0}</style></head><body><h1>Vendite</h1><div class='card'><p>Totale: 12.400</p><button onclick='x()'>Aggiorna</button></div><img src='chart.png'></body></html>"
+   },
+   "expect": {
+    "skills_any": [
+     "muiux-polish",
+     "muiux-design-review",
+     "muiux"
+    ],
+    "must_include_any": [
+     [
+      "interface-polish",
+      "design-review"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "pricing-wireframes",
+   "task": "Fammi tre wireframe a bassa fedeltà alternativi per la pagina prezzi.",
+   "expect": {
+    "skills_any": [
+     "muiux-product-design",
+     "muiux"
+    ],
+    "must_include": [
+     "wireframe"
+    ]
+   }
+  },
+  {
+   "id": "app-from-scratch",
+   "task": "Progetta da zero la mia app per tracciare le spese di casa: flussi UX, direzione estetica e prototipo cliccabile della schermata principale.",
+   "expect": {
+    "skills_any": [
+     "muiux",
+     "muiux-ux",
+     "muiux-product-design"
+    ],
+    "must_include": [
+     "ux-flows",
+     "aesthetic-direction",
+     "ui-prototype"
+    ]
+   }
+  },
+  {
+   "id": "social-banners",
+   "task": "Mi servono i banner per la campagna di Natale: copertina Facebook, post Instagram e header LinkedIn.",
+   "expect": {
+    "skills_any": [
+     "muiux-brand",
+     "muiux"
+    ],
+    "must_include": [
+     "banner-design"
+    ]
+   }
+  },
+  {
+   "id": "neg-python-median",
+   "task": "Scrivi una funzione Python che calcola la mediana di una lista di numeri.",
+   "expect": {
+    "abstain": true
+   }
+  },
+  {
+   "id": "neg-sql",
+   "task": "Questa query è lenta, come la ottimizzo? SELECT * FROM orders WHERE customer_id = 42 ORDER BY created_at DESC;",
+   "expect": {
+    "abstain": true
+   }
+  }
+ ]
+}

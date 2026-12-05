@@ -1,0 +1,17 @@
+{
+  "name": "muiux",
+  "owner": {
+    "name": "Muro contributors"
+  },
+  "metadata": {
+    "description": "MUIUX, installed from this folder"
+  },
+  "plugins": [
+    {
+      "name": "muiux",
+      "source": "./",
+      "description": "MUIUX \u2014 unified multi-host coordinator plugin",
+      "version": "0.0.1"
+    }
+  ]
+}
