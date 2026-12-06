@@ -465,6 +465,101 @@
       ],
       "reason": "La review usa i principi e la tabella di controllo della stessa capability e si ferma al verdetto senza modificare i file.",
       "questions": []
+    },
+    {
+      "title": "Icone per un’app meteo",
+      "task": "Genera tre icone quadrate per la mia app meteo in PNG con SnapAI.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "mobile-app-icon",
+          "intent": "ui.app-icon",
+          "reason": "La richiesta specifica artwork per il launcher e tre varianti."
+        }
+      ],
+      "questions": [],
+      "reason": "La richiesta specifica artwork per il launcher e tre varianti."
+    },
+    {
+      "title": "Anteprima del prompt per un’icona",
+      "task": "Mostrami il prompt finale per un’icona minimalista della mia app, senza generare immagini.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "mobile-app-icon",
+          "intent": "ui.app-icon-preview",
+          "reason": "Serve l’anteprima locale del prompt per l’icona."
+        }
+      ],
+      "questions": [],
+      "reason": "Serve l’anteprima locale del prompt per l’icona."
+    },
+    {
+      "title": "Grafica per la scheda Google Play",
+      "task": "Crea una feature graphic Google Play 1024×500 con il logo della mia app sul lato destro.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "play-feature-graphic",
+          "intent": "ui.play-feature-graphic",
+          "reason": "Il formato è quello della scheda Play e il logo viene composto localmente."
+        }
+      ],
+      "questions": [],
+      "reason": "Il formato è quello della scheda Play e il logo viene composto localmente."
+    },
+    {
+      "title": "Anteprima di una grafica Google Play",
+      "task": "Fammi vedere il prompt che SnapAI userebbe per il banner della scheda Google Play prima di spendere crediti.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "play-feature-graphic",
+          "intent": "ui.play-feature-graphic-preview",
+          "reason": "Il risultato richiesto è il prompt del banner."
+        }
+      ],
+      "questions": [],
+      "reason": "Il risultato richiesto è il prompt del banner."
+    },
+    {
+      "title": "Configurazione locale di SnapAI",
+      "task": "Verifica se SnapAI ha una chiave Gemini salvata, senza generare immagini.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "snapai-config",
+          "intent": "ui.snapai-config",
+          "reason": "Serve leggere lo stato mascherato della configurazione locale."
+        }
+      ],
+      "questions": [],
+      "reason": "Serve leggere lo stato mascherato della configurazione locale."
+    },
+    {
+      "title": "Usa l’icona appena generata nella grafica Play",
+      "task": "Genera un’icona quadrata per la mia app e usa proprio quel file come logo a sinistra nella grafica Google Play.",
+      "status": "selected",
+      "stack_tokens": [],
+      "selections": [
+        {
+          "capability": "mobile-app-icon",
+          "intent": "ui.app-icon",
+          "reason": "Crea il file dell’icona."
+        },
+        {
+          "capability": "play-feature-graphic",
+          "intent": "ui.play-feature-graphic",
+          "reason": "Usa l’icona come logo locale del banner."
+        }
+      ],
+      "questions": [],
+      "reason": "La composizione del banner richiede il file prodotto nel primo passo."
     }
   ]
 }

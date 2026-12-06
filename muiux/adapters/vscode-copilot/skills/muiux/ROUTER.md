@@ -34,6 +34,9 @@ Merges and edges need source-grounded reasons. GUIDE.html illustrates, never cla
 | design-file-integration | design-file-integration | — | — | token_export, design_code_checks | design-file.token-export, design-file.code-checks |
 | brand-identity | brand-identity | — | — | brand_guidelines, brand_tokens, brand_audit | ui.brand-guidelines, ui.brand-audit |
 | banner-design | banner-design | — | — | banner_directions, banner_assets | ui.banner-design |
+| mobile-app-icon | mobile-app-icon | — | — | app_icon_artwork | ui.app-icon, ui.app-icon-preview |
+| play-feature-graphic | play-feature-graphic | — | — | play_feature_artwork | ui.play-feature-graphic, ui.play-feature-graphic-preview |
+| snapai-config | provider-configuration | — | — | snapai_configuration | ui.snapai-config |
 
 ## Runtime contract
 

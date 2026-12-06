@@ -1,11 +1,11 @@
 ---
 name: muiux
-description: Use when work spans multiple MUIUX areas (designing UX flows, screen maps, and wireframes; building websites, landing or scrollytelling pages; UI/UX laws, layout, accessibility, prototypes, or design options; brand guidelines or banners; auditing, polishing, colour critique, DESIGN.md, Figma/FigCraft, motion, GSAP, CSS scroll, or scroll QA) or fits no single muiux-* skill. MUIUX multi-area coordinator; for one area invoke that muiux-* skill instead. Never invoke a skill it absorbs; its entries name them.
+description: Use when work spans multiple MUIUX areas (designing UX flows, screen maps, and wireframes; building websites, landing or scrollytelling pages; UI/UX laws, layout, accessibility, prototypes, or design options; brand guidelines, banners, app icons or Google Play feature graphics; auditing, polishing, colour critique, DESIGN.md, Figma/FigCraft, motion, GSAP, CSS scroll, or scroll QA) or fits no single muiux-* skill. MUIUX multi-area coordinator; for one area invoke that muiux-* skill instead. Never invoke a skill it absorbs; its entries name them.
 ---
 
 # MUIUX
 
-Work in the current checkout. Reuse its dependencies and valid build outputs, and run checks scoped to the task. If the user explicitly requests an isolated checkout, use a Git worktree. Use one directory in system temp only when a tool needs scratch files. Remove the files you created when the task ends or fails. The coordinator's state directory is reserved for its own metadata.
+Work in the current checkout. Reuse its dependencies and valid build outputs, and run checks scoped to the task. If the user explicitly requests an isolated checkout, use a Git worktree. For that request, reuse the worktree already assigned to this task. If a new worktree is needed, use the host's native Git worktree tool when available, or run `git worktree add` if the host has no such tool. Use one directory in system temp only when a tool needs scratch files. When the task ends or fails, remove only the scratch files you created in that directory. The coordinator's state directory is reserved for its own metadata.
 
 
 ## Coordinated work

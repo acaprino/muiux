@@ -1,6 +1,6 @@
 {
   "name": "muiux",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "MUIUX \u2014 unified multi-host coordinator plugin",
   "skills": "./skills/"
 }

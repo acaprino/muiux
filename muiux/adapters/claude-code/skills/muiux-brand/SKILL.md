@@ -1,13 +1,13 @@
 ---
 name: muiux-brand
-description: "Use when defining or updating brand voice, tone, messaging frameworks, logo rules, brand guidelines (docs/brand-guidelines.md) and managed brand token sync, auditing branded copy, marketing assets or image colors for brand consistency, or designing multi-format banners (social covers, display ads, campaign creatives, print banners, standalone hero visuals) in HTML/CSS across art directions. Not for engineering DESIGN.md specs (design-file), full websites (web-design) or app screens. It replaces the absorbed brand and banner-design: use this skill instead of them, also when the user names one of them."
+description: "Use when defining or updating brand voice, tone, messaging frameworks, logo rules, brand guidelines (docs/brand-guidelines.md) and managed brand token sync, auditing branded copy, marketing assets or image colors for brand consistency, or designing multi-format banners (social covers, display ads, campaign creatives, print banners, standalone hero visuals) in HTML/CSS across art directions. Generate or preview mobile app icon artwork or Google Play feature graphics with SnapAI, or configure its image providers. Not for engineering DESIGN.md specs (design-file), full websites (web-design) or app screens. It replaces the absorbed brand, banner-design and snapai: use this skill instead of them, also when the user names one of them."
 user-invocable: false
 allowed-tools: Bash(python ${CLAUDE_PLUGIN_ROOT}/skills/muiux/muro.py *) Bash(python "${CLAUDE_PLUGIN_ROOT}/skills/muiux/muro.py" *) PowerShell(python ${CLAUDE_PLUGIN_ROOT}/skills/muiux/muro.py *) PowerShell(python "${CLAUDE_PLUGIN_ROOT}/skills/muiux/muro.py" *) Read(${CLAUDE_PLUGIN_ROOT}/**) Read(/${CLAUDE_PLUGIN_ROOT}/**)
 ---
 
 # MUIUX
 
-Work in the current checkout. Reuse its dependencies and valid build outputs, and run checks scoped to the task. If the user explicitly requests an isolated checkout, use a Git worktree. Use one directory in system temp only when a tool needs scratch files. Remove the files you created when the task ends or fails. The coordinator's state directory is reserved for its own metadata.
+Work in the current checkout. Reuse its dependencies and valid build outputs, and run checks scoped to the task. If the user explicitly requests an isolated checkout, use a Git worktree. For that request, reuse the worktree already assigned to this task. If a new worktree is needed, use the host's native Git worktree tool when available, or run `git worktree add` if the host has no such tool. Use one directory in system temp only when a tool needs scratch files. When the task ends or fails, remove only the scratch files you created in that directory. The coordinator's state directory is reserved for its own metadata.
 
 For one authorized, independent operation, choose the matching procedure.
 If the whole result needs more than one procedure, use Coordinated work before starting any part.
@@ -15,6 +15,9 @@ Use it also for a proposal, a continuation of mapped work or a request to resume
 
 - [Banner Design (multi-format social, ads, hero and print banners)](../muiux/capabilities/banner-design.md) (load saved inputs first)
 - [Brand Identity (voice, messaging, visual guidelines and brand compliance)](../muiux/capabilities/brand-identity.md) (load saved inputs first, save outputs for other capabilities)
+- [Mobile app icon artwork](../muiux/capabilities/mobile-app-icon.md) (load saved inputs first, save outputs for other capabilities)
+- [Google Play feature graphic](../muiux/capabilities/play-feature-graphic.md) (load saved inputs first)
+- [SnapAI provider configuration](../muiux/capabilities/snapai-config.md)
 
 1. For a link marked **load saved inputs first**, call `coordinate` on `muiux-coordinator`
    with action `inputs`, absolute project and capability ID (the filename without .md) before opening it.

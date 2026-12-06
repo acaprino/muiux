@@ -498,6 +498,118 @@
       "form": "dropped",
       "targets": [],
       "reason": "The frontmatter description is competing routing replaced by the coordinator's intent descriptions. better-layout is now in this package as layout-structure, while better-accessibility, better-typography, better-colors, better-motion and better-interface remain outside the package: concerns owned here map to design-review, interaction-motion, motion-principles and color-critique, uncarried concerns are disclosed as not applied, and reporting.md governs because better-interface is absent. agents/openai.yaml is a host-specific adapter excluded at intake."
+    },
+    {
+      "source": "snapai",
+      "content": "icon and docs/ICON_GENERATION.md",
+      "form": "capability",
+      "targets": [
+        "mobile-app-icon"
+      ],
+      "reason": "On-demand square artwork generation or local prompt preview. Interface SVG polish works on code."
+    },
+    {
+      "source": "snapai",
+      "content": "feature-graphic (fg) and docs/FEATURE_GRAPHICS.md",
+      "form": "capability",
+      "targets": [
+        "play-feature-graphic"
+      ],
+      "reason": "On-demand Play Store raster generation with center crop and optional local logo. Editable campaign compositions remain with banner-design."
+    },
+    {
+      "source": "snapai",
+      "content": "config and docs/CONFIGURATION.md",
+      "form": "capability",
+      "targets": [
+        "snapai-config"
+      ],
+      "reason": "Masked local inspection, credential setup and endpoint selection work independently of an image request."
+    },
+    {
+      "source": "snapai",
+      "content": "Source development and publish workflow, example gallery, promotional links and standalone plugin activation",
+      "form": "dropped",
+      "targets": [],
+      "reason": "The original npm package supplies the CLI implementation at runtime. Reference artwork, maintainer publishing and development scripts supply no user runtime step. No session hook or server is shipped by this source."
+    }
+  ],
+  "credentials": [
+    {
+      "env": "SNAPAI_API_KEY",
+      "service": "OpenAI",
+      "required": true,
+      "unlocks": "Icon and feature graphic generation with OpenAI. The provider needs one credential from any supported route.",
+      "route": "OpenAI command key, SNAPAI_API_KEY, OPENAI_API_KEY, then saved key.",
+      "used_by": {
+        "sources": [
+          "snapai"
+        ],
+        "capabilities": [
+          "mobile-app-icon",
+          "play-feature-graphic"
+        ],
+        "tools": [
+          "snapai-cli"
+        ]
+      }
+    },
+    {
+      "env": "OPENAI_API_KEY",
+      "service": "OpenAI",
+      "required": true,
+      "unlocks": "Icon and feature graphic generation with OpenAI. The provider needs one credential from any supported route.",
+      "route": "OpenAI command key, SNAPAI_API_KEY, OPENAI_API_KEY, then saved key.",
+      "used_by": {
+        "sources": [
+          "snapai"
+        ],
+        "capabilities": [
+          "mobile-app-icon",
+          "play-feature-graphic"
+        ],
+        "tools": [
+          "snapai-cli"
+        ]
+      }
+    },
+    {
+      "env": "SNAPAI_GOOGLE_API_KEY",
+      "service": "Google AI Studio",
+      "required": true,
+      "unlocks": "Icon and feature graphic generation with Google AI Studio. The provider needs one credential from any supported route.",
+      "route": "Google command key, SNAPAI_GOOGLE_API_KEY, GEMINI_API_KEY, then saved key.",
+      "used_by": {
+        "sources": [
+          "snapai"
+        ],
+        "capabilities": [
+          "mobile-app-icon",
+          "play-feature-graphic"
+        ],
+        "tools": [
+          "snapai-cli"
+        ]
+      }
+    },
+    {
+      "env": "GEMINI_API_KEY",
+      "service": "Google AI Studio",
+      "required": true,
+      "unlocks": "Icon and feature graphic generation with Google AI Studio. The provider needs one credential from any supported route.",
+      "route": "Google command key, SNAPAI_GOOGLE_API_KEY, GEMINI_API_KEY, then saved key.",
+      "used_by": {
+        "sources": [
+          "snapai"
+        ],
+        "capabilities": [
+          "mobile-app-icon",
+          "play-feature-graphic"
+        ],
+        "tools": [
+          "snapai-cli"
+        ]
+      }
     }
   ]
 }
