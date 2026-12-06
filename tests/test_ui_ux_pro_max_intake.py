@@ -85,8 +85,8 @@ def test_brand_identity_and_banner_design_contracts(coordinator):
     entries = json.loads((PACKAGE / "entries.json").read_text(encoding="utf-8"))
     assert validate_entries(entries, list(caps.values()), json.loads((PACKAGE / "sources.json").read_text(encoding="utf-8"))["plugin"]) == []
     entry = next(e for e in entries["entries"] if e["name"] == "muiux-brand")
-    assert entry["capabilities"] == ["brand-identity", "banner-design"]
-    assert entry["absorbs"] == ["brand", "banner-design"]
+    assert {"brand-identity", "banner-design"} <= set(entry["capabilities"])
+    assert {"brand", "banner-design"} <= set(entry["absorbs"])
 
     dl = json.loads((PACKAGE / "delivery.json").read_text(encoding="utf-8"))
     mine = [d for d in dl["decisions"] if d["source"] == "ui-ux-pro-max"]

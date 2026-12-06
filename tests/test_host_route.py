@@ -152,6 +152,24 @@ def test_coordinator_walks_every_expected_chain(start, case):
     walk(start("claude-code"), case)
 
 
+@pytest.mark.parametrize(("case_id", "check"), [
+    ("snapai-app-icon", "artwork_verified"),
+    ("snapai-app-icon-preview", "prompt_previewed"),
+    ("snapai-play-feature-graphic", "artwork_verified"),
+    ("snapai-play-feature-graphic-preview", "prompt_previewed"),
+    ("snapai-snapai-config", "configuration_reported"),
+])
+def test_snapai_direct_step_requests_only_the_check_for_its_operation(start, case_id, check):
+    case = next(case for case in ROUTING_CASES if case["id"] == case_id)
+    host = start("codex")
+    task = case["task"]
+    request = host.coordinate(action="plan", task=task, stack=[], focus=["muiux-brand"])
+    step = host.coordinate(action="plan", task=task, stack=[], payload=decide(request, case))
+    assert step["mode"] == "direct"
+    assert step["capability"] == case["expect"]["capabilities"][0]
+    assert step["checks"] == [check]
+
+
 @pytest.mark.parametrize("host", [name for name in HOSTS if name != "claude-code"])
 def test_other_hosts_walk_the_longest_chain(start, host):
     walk(start(host), LONGEST)
