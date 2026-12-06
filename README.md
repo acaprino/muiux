@@ -4,7 +4,7 @@ MUIUX is a standalone Design, UX, UI, motion and `DESIGN.md` skill package built
 [Muro](https://github.com/acaprino/muro), split out from
 [MPilot](https://github.com/acaprino/mpilot).
 
-It carries 28 on-demand capabilities across 8 entries from 11 pinned sources and **no session-wide policy**,
+It carries 36 on-demand capabilities across 9 entries from 13 pinned sources and **no session-wide policy**,
 so it composes cleanly alongside MPilot without duplicating session rules.
 
 This repository is a plugin store. Its only source is one file, **`muiux.mp`**,

@@ -114,6 +114,7 @@ def test_manifest_declares_a_mode_for_every_source():
         "claude-design-system-prompt": ("release", "v1-design-prompt"),
         "scrolltide-ai-studio": ("release", "v1.0.0"),
         "snapai": ("release", "v1.0.0"),
+        "designlang": ("release", "v13.4.1"),
         "motion-design": ("static", None),
         "gsap-scrolltrigger": ("static", None),
         "ai-design-skills": ("static", None),
