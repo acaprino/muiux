@@ -532,6 +532,99 @@
       "form": "dropped",
       "targets": [],
       "reason": "The original npm package supplies the CLI implementation at runtime. Reference artwork, maintainer publishing and development scripts supply no user runtime step. No session hook or server is shipped by this source."
+    },
+    {
+      "source": "designlang",
+      "content": "skills/extract-design/SKILL.md (the extract-design skill) with commands/extract.md and commands/site.md: measuring one page or a whole site",
+      "form": "capability",
+      "targets": [
+        "site-design-extraction"
+      ],
+      "reason": "Breadth: only tasks about a live website's design use it. Timing: nothing must act before a task is classified. Authority: it claims no role. Cost: nothing in a session that does not run it. Function: it runs the pinned CLI and reads its reports. Fit: no capability measured a rendered site with a headless browser and wrote an export set; design-system-extract stays the owner of the project's own tokens file and the component inventory (relation recorded on both). The skill travels as SKILL.source.md with the two command files, opened for the request; flags, defaults and effects come from bin/design-extract.js at the pin, which wins where the guides predate it (the skill's 8-file table, --framework, --full also emitting agent rules)."
+    },
+    {
+      "source": "designlang",
+      "content": "commands/pack.md, commands/brand.md and commands/studio.md: a design-system bundle, an editorial brand book and the local token studio",
+      "form": "capability",
+      "targets": [
+        "site-design-handoff"
+      ],
+      "reason": "Breadth: only tasks about a live website's design use it. Timing: nothing must act before a task is classified. Authority: it claims no role. Cost: nothing in a session that does not run it. Function: it runs the pinned CLI and reads its reports. Fit: hand-off of a measured site is a role of its own; the brand book documents what a site shows while brand-identity keeps writing the user's guidelines, and the studio's exports come from a measured site while design-file-integration exports the project's DESIGN.md. /studio's rule that an extraction must exist first is a conditional need on site-design-extraction."
+    },
+    {
+      "source": "designlang",
+      "content": "commands/grade.md, commands/battle.md, commands/dna.md (with dna-corpus) and the skill's diff and history commands",
+      "form": "capability",
+      "targets": [
+        "site-design-assessment"
+      ],
+      "reason": "Breadth: only tasks about a live website's design use it. Timing: nothing must act before a task is classified. Authority: it claims no role. Cost: nothing in a session that does not run it. Function: it runs the pinned CLI and reads its reports. Fit: nothing in the catalog scored, ranked or diffed live sites; design-review audits and fixes the user's HTML and stays separate. dna-corpus without -o replaces the corpus shipped inside the installed package (bin/design-extract.js), so the body names the target before it runs."
+    },
+    {
+      "source": "designlang",
+      "content": "commands/remix.md, commands/theme-swap.md and commands/pair.md: restyle, recolour or fuse live sites",
+      "form": "capability",
+      "targets": [
+        "site-design-derivation"
+      ],
+      "reason": "Breadth: only tasks about a live website's design use it. Timing: nothing must act before a task is classified. Authority: it claims no role. Cost: nothing in a session that does not run it. Function: it runs the pinned CLI and reads its reports. Fit: design-options varies the user's own screen; these derive studies from existing live sites, so they are their own role. /pair's example flag --type-from is --typography-from in the pinned CLI."
+    },
+    {
+      "source": "designlang",
+      "content": "commands/verify.md, commands/fidelity.md and commands/gallery.md: token and clone fidelity scores and their gallery",
+      "form": "capability",
+      "targets": [
+        "design-fidelity"
+      ],
+      "reason": "Breadth: only tasks about a live website's design use it. Timing: nothing must act before a task is classified. Authority: it claims no role. Cost: nothing in a session that does not run it. Function: it runs the pinned CLI and reads its reports. Fit: interface drift measures against the project's DESIGN.md; these measure a reproduction against the live original. /verify's --tokens <file> does not exist in the pinned CLI and is not carried."
+    },
+    {
+      "source": "designlang",
+      "content": "commands/extract.md as the typed /extract",
+      "form": "command",
+      "targets": [
+        "site-design-extraction"
+      ],
+      "command": "muiux-extract",
+      "reason": "Kept as muiux-extract: extracting a site is designlang's headline request and users repeat it for every site they study (README, commands/extract.md). The command hands the request and the typed URL and flags to the coordinator focused on site-design-extraction; the method stays in the capability."
+    },
+    {
+      "source": "designlang",
+      "content": "commands/fidelity.md as the typed /fidelity",
+      "form": "command",
+      "targets": [
+        "design-fidelity"
+      ],
+      "command": "muiux-fidelity",
+      "reason": "Kept as muiux-fidelity: the source's clone loop is measure, read the correction plan, rebuild and run again until the score crosses the threshold (commands/fidelity.md), so it is typed repeatedly."
+    },
+    {
+      "source": "designlang",
+      "content": "The typed commands /site, /grade, /battle, /remix, /pack, /theme-swap, /brand, /pair, /studio, /verify, /gallery and /dna, and the skill's /extract-design invocation",
+      "form": "dropped",
+      "targets": [],
+      "reason": "Their work is carried as intents (site-design-extraction, site-design-handoff, site-design-assessment, site-design-derivation, design-fidelity) and is reached by asking in words; each would add a line to the host menu of a broad design package for a request made now and then. /extract-design is the skill's own trigger phrase: the coordinator classifies by meaning. Doubt: if users type one of these often, a later pass can add it as a command."
+    },
+    {
+      "source": "designlang",
+      "content": "The MCP server: server.json (its MCP registry manifest) and src/mcp/** started by designlang mcp",
+      "form": "dropped",
+      "targets": [],
+      "reason": "The form mcp-server is a server whose tools the source's procedures call: the pinned plugin's .claude-plugin/plugin.json registers only its skill and commands, and every one of them runs the CLI, none calls a server tool. Registering it would load 17 tools (extract_design, get_job_status, list_jobs, cancel_job, get_tokens, get_colors, get_typography, get_components, get_component, get_region, get_findings, search_tokens, find_nearest_color, list_failing_contrast_pairs, compute_drift, export, verify_ui; about 2,400 characters of descriptions before their input schemas) plus resources in every session of every user, and it runs from the npm package's dependencies, which the release does not ship. Users who configured it from the MCP registry keep it; MUIUX registers nothing that would duplicate it. Without a declared server there is no server_review."
+    },
+    {
+      "source": "designlang",
+      "content": "Installation and routing: the skill's trigger phrases and allowed-tools, npm install -g designlang, .claude-plugin/plugin.json, package.json, README.md, and the commands' follow-up routing and marketing lines",
+      "form": "dropped",
+      "targets": [],
+      "reason": "Installing the source itself, routing between its own commands and marketing (\"pure viral content\") are not carried; follow-ups are offered as outcomes in the bodies. The manifest gives the name the original installs under (plugin.replaces: designlang); package.json (Node >= 20, playwright ^1.61.0) and the README (install-browser, Chrome fallback) are evidence for the runtime dependencies. All four are intake-only: no body refers to them."
+    },
+    {
+      "source": "designlang",
+      "content": "bin/design-extract.js and src/** (the CLI's code), including the subcommands the plugin never calls: apply, sync, clone, watch, score, slop, verify-ui, stats, brands, export, lint, drift, visual-diff, chat, replay, widgets, ci and mcp",
+      "form": "dropped",
+      "targets": [],
+      "reason": "Read as evidence for flags, defaults, files written and what leaves the machine; the capabilities run the same version from npm, so the code is intake-only. The listed subcommands are not run by the absorbed skill or commands, so no capability carries them; among them apply and sync write into the project's own style and token files, and verify-ui sends screenshots to api.designlang.app with DESIGNLANG_BRAND_TOKEN (bin/design-extract.js, src/verify/brand-source.js)."
     }
   ],
   "credentials": [
@@ -558,18 +651,21 @@
       "env": "OPENAI_API_KEY",
       "service": "OpenAI",
       "required": true,
-      "unlocks": "Icon and feature graphic generation with OpenAI. The provider needs one credential from any supported route.",
-      "route": "OpenAI command key, SNAPAI_API_KEY, OPENAI_API_KEY, then saved key.",
+      "unlocks": "SnapAI icon and feature graphic generation with OpenAI (the provider needs one credential from any supported route). designlang does not need it: there it only enables the optional --smart fallback when no Anthropic or Atlas Cloud key is set.",
+      "route": "SnapAI: OpenAI command key, SNAPAI_API_KEY, OPENAI_API_KEY, then saved key. designlang: OPENAI_API_KEY, sent to OPENAI_API_BASE or OPENAI_BASE_URL (default https://api.openai.com/v1), the same OPENAI_BASE_URL SnapAI reads; model DESIGNLANG_MODEL or gpt-4o-mini.",
       "used_by": {
         "sources": [
-          "snapai"
+          "snapai",
+          "designlang"
         ],
         "capabilities": [
           "mobile-app-icon",
-          "play-feature-graphic"
+          "play-feature-graphic",
+          "site-design-extraction"
         ],
         "tools": [
-          "snapai-cli"
+          "snapai-cli",
+          "designlang-cli"
         ]
       }
     },
@@ -610,6 +706,82 @@
           "snapai-cli"
         ]
       }
+    },
+    {
+      "env": "ANTHROPIC_API_KEY",
+      "service": "Anthropic",
+      "required": false,
+      "unlocks": "designlang --smart: an LLM second opinion on low-confidence page intent, material language and component library calls during an extraction. Optional: extraction runs without it.",
+      "route": "First provider tried by --smart (src/classifiers/smart.js); model DESIGNLANG_MODEL or claude-haiku-4-5-20251001.",
+      "used_by": {
+        "sources": [
+          "designlang"
+        ],
+        "capabilities": [
+          "site-design-extraction"
+        ],
+        "tools": [
+          "designlang-cli"
+        ]
+      }
+    },
+    {
+      "env": "ATLASCLOUD_API_KEY",
+      "service": "Atlas Cloud",
+      "required": false,
+      "unlocks": "designlang --smart: an LLM second opinion on low-confidence page intent, material language and component library calls during an extraction. Optional: extraction runs without it.",
+      "route": "Tried after Anthropic, as ATLASCLOUD_API_KEY or ATLAS_CLOUD_API_KEY; sent to ATLASCLOUD_API_BASE or ATLAS_CLOUD_API_BASE (default https://api.atlascloud.ai/v1); model DESIGNLANG_MODEL, ATLASCLOUD_MODEL or ATLAS_CLOUD_MODEL (default deepseek-ai/deepseek-v4-pro).",
+      "used_by": {
+        "sources": [
+          "designlang"
+        ],
+        "capabilities": [
+          "site-design-extraction"
+        ],
+        "tools": [
+          "designlang-cli"
+        ]
+      }
+    },
+    {
+      "env": "ATLAS_CLOUD_API_KEY",
+      "service": "Atlas Cloud",
+      "required": false,
+      "unlocks": "designlang --smart: an LLM second opinion on low-confidence page intent, material language and component library calls during an extraction. Optional: extraction runs without it.",
+      "route": "Alias of ATLASCLOUD_API_KEY, read when that one is unset; same base and model variables.",
+      "used_by": {
+        "sources": [
+          "designlang"
+        ],
+        "capabilities": [
+          "site-design-extraction"
+        ],
+        "tools": [
+          "designlang-cli"
+        ]
+      }
+    }
+  ],
+  "commands": [
+    {
+      "name": "muiux-extract",
+      "description": "Extract a live website's design language with designlang: tokens, themes and exports, with its palette, type, spacing, WCAG score and components.",
+      "task": "Extract the design language of a live website with designlang and summarize its palette, type and spacing scales, accessibility score, component patterns and notable signals. Ask for the URL if none was given.",
+      "capabilities": [
+        "site-design-extraction"
+      ],
+      "reason": "Carries the source's /extract (commands/extract.md), designlang's headline request, repeated for every site a user studies.",
+      "argument_hint": "<url> [designlang flags]"
+    },
+    {
+      "name": "muiux-fidelity",
+      "description": "Score how faithfully a clone reproduces a live site with designlang: pixel and motion fidelity, a grade and a ranked correction plan.",
+      "task": "Score with designlang how faithfully a clone reproduces its original site, and report the overall score, grade, visual and motion split and the top corrections. Ask for the original and the clone URL if either is missing.",
+      "capabilities": [
+        "design-fidelity"
+      ],
+      "reason": "Carries the source's /fidelity (commands/fidelity.md), whose clone loop is run again after every rebuild until the score crosses the threshold.",
+      "argument_hint": "<original-url> --clone <clone-url> [--min <score>]"
     }
   ]
 }

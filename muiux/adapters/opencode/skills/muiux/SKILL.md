@@ -1,6 +1,6 @@
 ---
 name: muiux
-description: Use when work spans multiple MUIUX areas (designing UX flows, screen maps, and wireframes; building websites, landing or scrollytelling pages; UI/UX laws, layout, accessibility, prototypes, or design options; brand guidelines, banners, app icons or Google Play feature graphics; auditing, polishing, colour critique, DESIGN.md, Figma/FigCraft, motion, GSAP, CSS scroll, or scroll QA) or fits no single muiux-* skill. MUIUX multi-area coordinator; for one area invoke that muiux-* skill instead. Never invoke a skill it absorbs; its entries name them.
+description: Use when work spans multiple MUIUX areas (designing UX flows, screen maps, and wireframes; building websites, landing or scrollytelling pages; UI/UX laws, layout, accessibility, prototypes, or design options; brand guidelines, banners, app icons or Google Play feature graphics; measuring, grading or remixing live websites' design language with designlang; auditing, polishing, colour critique, DESIGN.md, Figma/FigCraft, motion, GSAP, CSS scroll, or scroll QA) or fits no single muiux-* skill. MUIUX multi-area coordinator; for one area invoke that muiux-* skill instead. Never invoke a skill it absorbs; its entries name them.
 ---
 
 # MUIUX

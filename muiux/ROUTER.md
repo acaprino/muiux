@@ -37,6 +37,11 @@ Merges and edges need source-grounded reasons. GUIDE.html illustrates, never cla
 | mobile-app-icon | mobile-app-icon | — | — | app_icon_artwork | ui.app-icon, ui.app-icon-preview |
 | play-feature-graphic | play-feature-graphic | — | — | play_feature_artwork | ui.play-feature-graphic, ui.play-feature-graphic-preview |
 | snapai-config | provider-configuration | — | — | snapai_configuration | ui.snapai-config |
+| site-design-extraction | live-site-design-extraction | — | — | site_design_language | designlang.extract, designlang.site-system |
+| site-design-handoff | site-design-handoff | — | — | site_design_handoff | designlang.pack, designlang.brand-book, designlang.studio |
+| site-design-assessment | site-design-assessment | — | — | site_design_assessment | designlang.grade, designlang.battle, designlang.dna, designlang.diff |
+| site-design-derivation | site-design-derivation | — | — | derived_site_design | designlang.remix, designlang.theme-swap, designlang.pair |
+| design-fidelity | reproduction-fidelity | — | — | fidelity_report | designlang.verify, designlang.clone-fidelity, designlang.fidelity-gallery |
 
 ## Runtime contract
 
@@ -72,4 +77,16 @@ Merges and edges need source-grounded reasons. GUIDE.html illustrates, never cla
 - 2026-11-30, owner decision: MUIUX absorbs `ux-flow-designer` (MIT, head `4d2052b3`) as `ux-flows` (resumable, under `muiux-ux`), and re-pins `ui-ux-pro-max` from `v2.15.0` to head `1edeab8d` to absorb `brand` (`brand-identity`, with `generate-tokens.cjs`) and self-contained `banner-design` (`banner-design`) under a new `muiux-brand` entry (plus upgraded `preview.py` / `--rtl` / 141 UX rules in `design-guidance`). Nothing session-wide.
 - 2026-11-30, owner decision: MUIUX absorbs `better-ui` (`jakubkrehel/skills`, MIT, head `672ae44a`, same commit as `better-layout`) as `surface-polish` (`ui.surface-polish`, `ui.surface-review`, under `muiux-polish`): concentric border radius (`outer = inner + padding + borderWidth`), optical alignment, layered shadow rings with `forced-colors` fallback border, pure black/white inset image outlines, touch hover gating, overlay `overscroll-behavior: contain`, icon stroke-to-text weight, `currentColor` states, outline/fill pairs and RTL icon mirroring. `layout-structure` now hands radius, shadows and directional icon mirroring here; `interface-polish` keeps scored climb and frame-by-frame motion proof; `design-review` keeps accessibility; `interaction-motion` keeps icon-swap cross-fade animation. Nothing session-wide.
 - 2026-12-01, ADR-0041/0042 pass: compacted 29 intents >280 chars, added explicit JSON shapes to Output handoff across all 28 capabilities, gave `muiux-design-file` headroom below 1,024 chars, tightened `plugin.description`, and added `trigger-eval-cases.json`. `html-deck` stays permanently removed.
+- designlang v13.4.1 (2026-12-06, Manavarya09/design-extract; the tag is npm `latest`, its GitHub Releases page stops at v13.3.2): the extract-design skill and fourteen commands become five on-demand roles under `muiux-design-language`, each running `npx designlang@13.4.1`; nothing session-wide. Typed commands kept: `muiux-extract`, `muiux-fidelity`; the other twelve are dropped as menu cost. The MCP server (17 tools) is dropped: the plugin's procedures call none of them. Own output keys, not `design_tokens`: a measured site is often a reference, and readers of `design_tokens` treat it as the product's own system. Coexistence: the `<prefix>-DESIGN.md` draft and agent-rule files stay in the output folder (`design-file` stays the only writer of `DESIGN.md`); captures of `--full` without agent rules take its four capture flags. The name `extract-design` stays absorbed by `muiux-design-file` (zero-slop-design's skill of that name); this plugin is named `designlang`.
+- Link site-design-extraction → design-file: wired, `reads` `site_design_language` (source data, `proposed` until confirmed).
+- Link site-design-extraction ↔ design-system-extract: beside for a live URL, by exclusions; not wired, a measured site is not the product's `design_tokens`.
+- Link site-design-extraction → canvas-design: not wired; the Figma variables file is imported by the user's choice.
+- Link site-design-handoff → brand-identity: wired, `reads` `site_design_handoff` (evidence, proposals to confirm).
+- Link site-design-handoff ↔ design-file-integration: beside, by exclusions; the exported tokens come from different sources.
+- Link site-design-assessment ↔ design-review: beside, by exclusions; a grade fixes nothing, no data flow.
+- Link site-design-derivation ↔ design-options: beside, by exclusions; live sites versus the user's own screen.
+- Link site-design-derivation → color-critique: not wired; a swap's preview is critiqued as any visual the user points at.
+- Link design-fidelity ↔ design-file-inspection: beside, by exclusions; interface drift's reference is the project's `DESIGN.md`.
+- Link design-fidelity → interface-polish: not wired; a correction plan is fixed in the clone's code.
+- Within designlang: `site-design-handoff` `needs` an extraction only for the studio when none exists (`/studio`'s own rule).
 <!-- Dependencies are judged at runtime (ADR-0007). Open gaps: no maintained source for CSS scroll-driven animation; the host starters and tools named by claude-design-system-prompt are not packaged. -->

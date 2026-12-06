@@ -3,9 +3,9 @@
     "slug": "muiux",
     "name": "MUIUX",
     "command": "muiux",
-    "version": "0.0.2",
+    "version": "0.0.5",
     "language": "it",
-    "description": "Use when designing UX flows, screen maps, and wireframes; building websites, landing or scrollytelling pages; UI/UX laws, layout, accessibility, prototypes, or design options; brand guidelines, banners, app icons or Google Play feature graphics; auditing, polishing, colour critique, DESIGN.md, Figma/FigCraft, motion, GSAP, CSS scroll, or scroll QA.",
+    "description": "Use when designing UX flows, screen maps, and wireframes; building websites, landing or scrollytelling pages; UI/UX laws, layout, accessibility, prototypes, or design options; brand guidelines, banners, app icons or Google Play feature graphics; measuring, grading or remixing live websites' design language with designlang; auditing, polishing, colour critique, DESIGN.md, Figma/FigCraft, motion, GSAP, CSS scroll, or scroll QA.",
     "replaces": [
       "landing-page-design",
       "figma-designer",
@@ -51,7 +51,8 @@
       "ux-flow-designer",
       "brand",
       "banner-design",
-      "snapai"
+      "snapai",
+      "designlang"
     ]
   },
   "stack": {
@@ -723,6 +724,121 @@
       "intake": {
         "goal": "Generate and preview mobile app icon artwork and Google Play feature graphics, and inspect or configure their provider credentials and endpoint using the pinned SnapAI CLI."
       }
+    },
+    {
+      "id": "designlang",
+      "repo_url": "https://github.com/Manavarya09/design-extract",
+      "pin": "release",
+      "release": "v13.4.1",
+      "commit": "189d5ea0aed63977f4e6d9495b9d9cf4524fae49",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2024 Manavarya Singh",
+      "selected_paths": [
+        "skills/extract-design/SKILL.md",
+        "commands/*.md",
+        ".claude-plugin/plugin.json",
+        "server.json",
+        "package.json",
+        "README.md",
+        "bin/design-extract.js",
+        "src/**"
+      ],
+      "intake_only_paths": [
+        ".claude-plugin/plugin.json",
+        "server.json",
+        "package.json",
+        "README.md",
+        "bin/design-extract.js",
+        "src/**"
+      ],
+      "excluded_paths": [
+        ".github/**",
+        "assets/**",
+        "bench/**",
+        "chrome-extension/**",
+        "docs/**",
+        "figma-plugin/**",
+        "github-action/**",
+        "leaderboard/**",
+        "marketplace/**",
+        "raycast-extension/**",
+        "scripts/**",
+        "tests/**",
+        "vscode-extension/**",
+        "website/**"
+      ],
+      "runtime_deps": [
+        {
+          "name": "designlang",
+          "version": "13.4.1",
+          "license": "MIT",
+          "bundled": false
+        },
+        {
+          "name": "Node.js with npm/npx",
+          "version": ">=20",
+          "license": "MIT and included third-party licenses",
+          "bundled": false
+        },
+        {
+          "name": "Chromium for the bundled Playwright (designlang install-browser), or an installed Google Chrome",
+          "version": "the build matching playwright ^1.61.0",
+          "license": "BSD-3-Clause and included third-party licenses (Chromium); Google Chrome under its own terms",
+          "bundled": false
+        }
+      ],
+      "intake": {
+        "goal": "Measure the design language of live websites with the pinned designlang CLI: extract tokens and exports from a page or a whole site, bundle them, grade, compare and place designs among real systems, restyle, recolour or fuse them, write a brand-guidelines book, edit tokens in a local studio, and score how faithfully extracted tokens or a clone reproduce the original."
+      },
+      "omissions": [
+        {
+          "paths": [
+            ".claude-plugin/marketplace.json"
+          ],
+          "reason": "The upstream marketplace manifest that installs the original plugin. Installing the source itself is dropped: MUIUX runs the pinned designlang CLI from npm on demand."
+        },
+        {
+          "paths": [
+            "CONTRIBUTING.md",
+            "scripts/check-plugin-version.mjs"
+          ],
+          "reason": "Maintainer material: the contribution guide and the guard that keeps the upstream manifests on one version. No method of the skill or the commands runs or reads them."
+        },
+        {
+          "paths": [
+            "assets"
+          ],
+          "reason": "README illustrations and sponsor logos. No method shows or uses them, and the plugin carries no README."
+        },
+        {
+          "paths": [
+            "bench"
+          ],
+          "reason": "Calibration benchmarks named only in code comments (src/extractors/colors.js, src/slop/score.js); the CLI does not run them."
+        },
+        {
+          "paths": [
+            "chrome-extension",
+            "figma-plugin",
+            "github-action",
+            "raycast-extension",
+            "vscode-extension"
+          ],
+          "reason": "Separate distributions of designlang for other apps (Chrome, Figma, a GitHub Actions design regression guard, Raycast, VS Code), each installed in that app. The pinned Claude Code plugin (.claude-plugin/plugin.json) registers only its skill and its commands, which run the CLI; none of these surfaces is called by them."
+        },
+        {
+          "paths": [
+            "docs/MCP-REGISTRY.md"
+          ],
+          "reason": "The checklist for publishing the designlang MCP server to the MCP registry. The server itself is not carried (delivery decision on server.json and src/mcp), so its publishing steps have no use here."
+        },
+        {
+          "paths": [
+            "tests"
+          ],
+          "reason": "The upstream test suite. MUIUX runs the published CLI and does not rebuild it; its own tests cover the package."
+        }
+      ]
     }
   ]
 }

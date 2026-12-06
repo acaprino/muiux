@@ -1,4 +1,4 @@
-MUIUX v0.0.2 — Aggregated NOTICE
+MUIUX v0.0.5 — Aggregated NOTICE
 
 The following upstream works are adapted and merged into MUIUX:
 
@@ -51,6 +51,10 @@ The following upstream works are adapted and merged into MUIUX:
   Copyright (c) 2025 Code with Beto LLC
   Modified and merged into MUIUX.
 
+- designlang — MIT (see LICENSES/designlang.txt)
+  Copyright (c) 2024 Manavarya Singh
+  Modified and merged into MUIUX.
+
 Runtime Dependencies (Not Bundled):
   - gsap (3): GSAP Standard License (target project dependency, not bundled by Muro)
   - A design tool integration of the host: Figma MCP with figma-use, FigCraft's MCP server, or another canvas editor's (): External host integration, not bundled by Muro
@@ -63,3 +67,6 @@ Runtime Dependencies (Not Bundled):
   - Scrolltide MCP (optional remote MCP server for searching and pulling full builds on Scrolltide Yearly/Lifetime plans) (): External remote service, not bundled by Muro; used only when the user has connected it
   - snapai (1.0.0): MIT
   - Node.js with npm/npx (>=18): MIT and included third-party licenses
+  - designlang (13.4.1): MIT
+  - Node.js with npm/npx (>=20): MIT and included third-party licenses
+  - Chromium for the bundled Playwright (designlang install-browser), or an installed Google Chrome (the build matching playwright ^1.61.0): BSD-3-Clause and included third-party licenses (Chromium); Google Chrome under its own terms

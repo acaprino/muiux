@@ -72,4 +72,5 @@ Expected JSON shapes: `foundations` `{"variables": [], "text_styles": []}`, `com
   - `visual-direction` (dependent in one case): `needs`, only a new landing page with no outline; order visual-direction, then this.
   - `design-file`, `aesthetic-direction`, `design-system-extract` (complementary, upstream): `reads`, the user's recorded choice is kept.
   - `design-guidance` (beside): candidates stay proposals; no read.
+  - `site-design-extraction` (complementary, not wired): its `*-figma-variables.json` imports into Figma; adopting a measured site as this file's foundation is the user's call, so no `reads`.
   - Evidence: the `Source:` and `Harmonized by:` records of this section and of each neighbour named here, with the bodies' boundary lines; the study of 2026-11-29 read every pair of sources from those records and reopened source files only where Antigravity or a new link touched them.

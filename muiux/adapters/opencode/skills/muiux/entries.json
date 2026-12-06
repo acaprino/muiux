@@ -36,7 +36,7 @@
     },
     {
       "name": "muiux-design-review",
-      "description": "Use when checking and fixing an existing HTML design or web interface before it is shown or shipped: accessibility (contrast, keyboard, focus, labels), a generic AI-made look, visual hierarchy and spacing rhythm, missing hover, focus, disabled or loading states, or a full polish pass; or setting or reviewing a layout in code (narrow and mobile viewports, RTL, translated text); or when extracting design tokens from a brand, codebase, site or screenshots into a tokens file, or listing the reusable components of a design as an inventory. Not for a code review of logic, for fact-checking content or for changes inside a design tool's file (Figma, FigCraft).",
+      "description": "Use when checking and fixing an existing HTML design or web interface before it is shown or shipped: accessibility (contrast, keyboard, focus, labels), a generic AI-made look, visual hierarchy and spacing rhythm, missing hover, focus, disabled or loading states, or a full polish pass; or setting or reviewing a layout in code (narrow and mobile viewports, RTL, translated text); or when extracting design tokens from a brand, codebase, site or screenshots into a tokens file, or listing the reusable components of a design as an inventory. Not for measuring a live website with designlang (design language), a code review of logic, for fact-checking content or for changes inside a design tool's file (Figma, FigCraft).",
       "capabilities": [
         "design-review",
         "layout-structure",
@@ -99,7 +99,7 @@
     },
     {
       "name": "muiux-design-file",
-      "description": "Use when creating, extracting, or updating a design brief or DESIGN.md (typography, colours, responsive layout, interaction states), applying it to project code, inspecting DESIGN.md for defects, interface drift, or accessibility against a standard, exporting tokens (CSS, DTCG JSON, Tailwind), or adding design code checks in CI. Not for technical RFCs, choosing a brand look, or auditing and fixing an HTML design.",
+      "description": "Use when creating, extracting, or updating a design brief or DESIGN.md (typography, colours, responsive layout, interaction states), applying it to project code, inspecting DESIGN.md for defects, interface drift, or accessibility against a standard, exporting tokens (CSS, DTCG JSON, Tailwind), or adding design code checks in CI. Not for technical RFCs, choosing a brand look, auditing and fixing an HTML design, or measuring a live website with designlang (design language).",
       "capabilities": [
         "design-file",
         "design-file-apply",
@@ -126,7 +126,7 @@
     },
     {
       "name": "muiux-brand",
-      "description": "Use when defining or updating brand voice, tone, messaging frameworks, logo rules, brand guidelines (docs/brand-guidelines.md) and managed brand token sync, auditing branded copy, marketing assets or image colors for brand consistency, or designing multi-format banners (social covers, display ads, campaign creatives, print banners, standalone hero visuals) in HTML/CSS across art directions. Generate or preview mobile app icon artwork or Google Play feature graphics with SnapAI, or configure its image providers. Not for engineering DESIGN.md specs (design-file), full websites (web-design) or app screens.",
+      "description": "Use when defining or updating brand voice, tone, messaging frameworks, logo rules, brand guidelines (docs/brand-guidelines.md) and managed brand token sync, auditing branded copy, marketing assets or image colors for brand consistency, or designing multi-format banners (social covers, display ads, campaign creatives, print banners, standalone hero visuals) in HTML/CSS across art directions. Generate or preview mobile app icon artwork or Google Play feature graphics with SnapAI, or configure its image providers. Not for engineering DESIGN.md specs (design-file), full websites (web-design), app screens or a brand book generated from a live URL (design language).",
       "capabilities": [
         "brand-identity",
         "banner-design",
@@ -138,6 +138,20 @@
         "brand",
         "banner-design",
         "snapai"
+      ]
+    },
+    {
+      "name": "muiux-design-language",
+      "description": "Use when measuring a live website's design language with designlang: extracting DTCG tokens, Tailwind, shadcn, CSS and Figma variables, a WCAG score and component patterns from a URL, or one canonical system from a whole site; bundling it as a design-system folder, an editorial brand-guidelines book or a local token studio; grading a site, battling two, diffing them or ranking one among real design systems; restyling a site in another vocabulary, recolouring it around a new primary or fusing two sites; or scoring how faithfully extracted tokens or a clone reproduce the original, with a gallery of the scores. Not for tokens read from a codebase or screenshots (design review), the project's own DESIGN.md (design file) or defining the user's brand guidelines (brand).",
+      "capabilities": [
+        "site-design-extraction",
+        "site-design-handoff",
+        "site-design-assessment",
+        "site-design-derivation",
+        "design-fidelity"
+      ],
+      "absorbs": [
+        "designlang"
       ]
     }
   ]

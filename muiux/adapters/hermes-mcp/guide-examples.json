@@ -560,6 +560,90 @@
       ],
       "questions": [],
       "reason": "La composizione del banner richiede il file prodotto nel primo passo."
+    },
+    {
+      "title": "Il design language di un sito dal vivo",
+      "task": "Estrai il design language di https://linear.app con designlang: mi servono token DTCG, tema Tailwind e variabili Figma.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "site-design-extraction",
+          "intent": "designlang.extract",
+          "reason": "Un URL dal vivo misurato dal CLI fissato, con i suoi export."
+        }
+      ],
+      "questions": [],
+      "reason": "Un solo passo: npx designlang@13.4.1 con --screenshots, poi palette, tipografia, spaziature, punteggio WCAG e componenti letti dai file generati."
+    },
+    {
+      "title": "Estrai, poi apri lo studio",
+      "task": "Non ho ancora estratto niente: prendi il design di https://linear.app e poi aprimi lo studio locale per modificare i token dal vivo.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "site-design-extraction",
+          "intent": "designlang.extract",
+          "reason": "Lo studio apre l'ultima estrazione, che ancora non c'è."
+        },
+        {
+          "capability": "site-design-handoff",
+          "intent": "designlang.studio",
+          "reason": "Lo studio si avvia in background e l'utente riceve l'URL.",
+          "needs": [
+            {
+              "requires": "site-design-extraction",
+              "applies": true,
+              "reason": "Nessuna estrazione su disco: va fatta prima."
+            }
+          ]
+        }
+      ],
+      "questions": [],
+      "reason": "Il prerequisito condizionale vale perché la cartella di output è vuota; con un'estrazione già fatta lo studio basta da solo."
+    },
+    {
+      "title": "Dal sito in produzione al DESIGN.md",
+      "task": "Estrai con designlang il design del nostro sito in produzione https://www.miosito.it e usalo per scrivere il DESIGN.md del repository.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "site-design-extraction",
+          "intent": "designlang.extract",
+          "reason": "Misura il sito e registra site_design_language."
+        },
+        {
+          "capability": "design-file",
+          "intent": "design-file.extract",
+          "reason": "Scrive il DESIGN.md dai valori misurati, con l'URL come provenienza."
+        }
+      ],
+      "questions": [],
+      "reason": "Il DESIGN.md che designlang scrive nella sua cartella resta un riferimento: design-file è l'unico autore del file del progetto."
+    },
+    {
+      "title": "Quanto è fedele il clone, poi la galleria",
+      "task": "Misura la fedeltà del mio clone di https://stripe.com su http://localhost:3000 e poi costruisci la galleria statica dei punteggi.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "step_id": "design-fidelity#1",
+          "capability": "design-fidelity",
+          "intent": "designlang.clone-fidelity",
+          "reason": "Pixel diff e fedeltà del motion in un punteggio con il piano di correzioni."
+        },
+        {
+          "step_id": "design-fidelity#2",
+          "capability": "design-fidelity",
+          "intent": "designlang.fidelity-gallery",
+          "reason": "La galleria legge il fidelity.json scritto dal passo precedente."
+        }
+      ],
+      "questions": [],
+      "reason": "Due operazioni dello stesso ruolo, ognuna con i suoi controlli; pubblicare la galleria resta un passo dell'utente."
     }
   ]
 }

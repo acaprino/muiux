@@ -128,5 +128,34 @@ export default {
         editor.set(name, {type: "local", command: [command, ...args], environment: env});
       }
     });
+    try {
+      if (typeof ctx.command?.transform !== "function" || typeof ctx.session?.prompt !== "function") {
+        console.warn("MUIUX" + ": this OpenCode offers no command API or prompt handoff, so its commands are not registered");
+        return;
+      }
+      const commands = JSON.parse(readFileSync(new URL("./commands.json", import.meta.url), "utf8"));
+      const marker = "$ARGUMENTS";
+      await ctx.command.transform((editor) => {
+        for (const {name, description, text} of commands) {
+          editor.add({name, description, execute: async ({sessionID, prompt, delivery}) => {
+            const words = typeof prompt?.text === "string" ? prompt.text : "";
+            const offset = text.indexOf(marker);
+            const request = {...prompt, sessionID, delivery, text: text.replace(marker, () => words)};
+            // Prompt attachments carry spans into the user's original text.
+            for (const kind of ["files", "agents", "skills"]) {
+              if (!request[kind]) continue;
+              request[kind] = request[kind].map((attachment) => {
+                const mention = attachment.mention;
+                if (!mention) return attachment;
+                return {...attachment, mention: {...mention, start: mention.start + offset, end: mention.end + offset}};
+              });
+            }
+            await ctx.session.prompt(request);
+          }});
+        }
+      });
+    } catch (error) {
+      console.warn("MUIUX" + ": its commands are not registered:", error);
+    }
   },
 };

@@ -75,4 +75,5 @@ Expected JSON shapes: `token_export` `{"formats": ["css|dtcg|tailwind"], "paths"
 - Relations:
   - `design-file` (same source, upstream): `reads`; the file stays the primary source.
   - `design-system-extract` (beside): reads tokens out of an existing system; this generates them from the file.
+  - `site-design-handoff`, `site-design-extraction` (beside): they export DTCG, CSS or Tailwind tokens of a measured site; this exports the project's `DESIGN.md`.
   - Evidence: the `Source:` and `Harmonized by:` records of this section and of each neighbour named here, with the bodies' boundary lines; the study of 2026-11-29 read every pair of sources from those records and reopened source files only where Antigravity or a new link touched them.

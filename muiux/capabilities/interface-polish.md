@@ -90,4 +90,5 @@ Expected JSON shapes: `polish_changes` `{"files_changed": ["..."], "passes": 1, 
   - `design-review` (beside): see its audit; not a sixth pass.
   - `motion-principles` (complementary, upstream): a recorded `motion-spec` or design file wins over this source's timings; `reads`.
   - `color-critique`, `ux-laws`, `design-tips`, `interaction-motion` (same source, beside): separate outputs, boundaries in the exclusions.
+  - `design-fidelity` (complementary, not wired): its motion fidelity compares a clone with its original and its plan is fixed in the clone's code; this polishes the user's own interface. No data flow.
   - Evidence: the `Source:` and `Harmonized by:` records of this section and of each neighbour named here, with the bodies' boundary lines; updated 2026-11-30 with `surface-polish` (`better-ui`).
