@@ -71,7 +71,7 @@ def test_the_same_source_selects_the_three_skills_and_leaves_the_rest_of_the_she
         assert left_out in src["excluded_paths"], left_out
     assert "media_paths" not in src and "intake_only_paths" not in src
     assert {"charles-design-laws", "charles-design-tips", "charles-ux-animation"} <= set(manifest["plugin"]["replaces"])
-    assert len(manifest["sources"]) == 13
+    assert len(manifest["sources"]) == 14
 
 
 @pytest.mark.parametrize("capability", sorted(CAPS))

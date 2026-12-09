@@ -179,6 +179,19 @@
    }
   },
   {
+   "id": "designtaste-borrow-hero",
+   "task": "Mi piace la hero e l'effetto hover sul titolo di https://stripe.com: estrai solo quella sezione dal vivo e ricostruiscila nella nostra pagina prezzi mantenendo i nostri font e colori.",
+   "expect": {
+    "skills_any": [
+     "muiux-reference-design",
+     "muiux"
+    ],
+    "must_include": [
+     "reference-design"
+    ]
+   }
+  },
+  {
    "id": "neg-python-median",
    "task": "Scrivi una funzione Python che calcola la mediana di una lista di numeri.",
    "expect": {
