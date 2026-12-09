@@ -419,3 +419,29 @@ def test_the_canvas_step_requires_a_design_canvas_and_declares_no_hook():
     cap = CAPS["canvas-design"]
     assert any(tool["name"] == "design-canvas" and tool["required"] for tool in cap.tools)
     assert cap.hooks == []
+
+
+def test_muiux_motion_discovery_covers_live_feedback_and_perceived_latency_complaints():
+    manifest = json.loads((MUIUX / "sources.json").read_text(encoding="utf-8"))
+    entries = json.loads((MUIUX / "entries.json").read_text(encoding="utf-8"))["entries"]
+    caps = parse_capabilities(MUIUX / "capabilities")
+    umbrella = frontmatter_description(_skill(manifest["plugin"], "codex", capabilities=caps, entries=entries))
+    assert len(umbrella) <= 1024
+    assert "interaction feedback" in umbrella.lower()
+    motion = next(item for item in entries if item["name"] == "muiux-motion")
+    description = frontmatter_description(
+        _skill(manifest["plugin"], "codex", capabilities=caps, entry=motion, entries=entries)
+    )
+    assert len(description) <= 1024
+    lowered = description.lower()
+    for cue in ("immediate feedback", "listening", "perceived latency", "progressive"):
+        assert cue in lowered, cue
+    triggers = {case["id"]: case for case in json.loads((MUIUX / "trigger-eval-cases.json").read_text(encoding="utf-8"))["cases"]}
+    assert triggers["mobile-dictation-missing-feedback-it"]["expect"] == {
+        "action": "invoke",
+        "skills": ["muiux-motion"],
+    }
+    routing = {case["id"]: case for case in json.loads((MUIUX / "eval-cases.json").read_text(encoding="utf-8"))["cases"]}
+    assert routing["im-mobile-dictation-live-feedback"]["expect"]["selections"] == [
+        {"capability": "interaction-motion", "intent": "ui.interaction-motion"}
+    ]

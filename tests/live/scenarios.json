@@ -166,6 +166,19 @@
    }
   },
   {
+   "id": "mobile-dictation-feedback",
+   "task": "L'esperienza di utilizzo della pagina di dettatura su mobile è frustrante: mentre detto non ho feedback immediato sul fatto che l'app stia ascoltando, non so se posso parlare, non ci sono animazioni e mentre detto non appare nulla immediatamente. Rivedi come risponde l'interfaccia.",
+   "expect": {
+    "skills_any": [
+     "muiux-motion",
+     "muiux"
+    ],
+    "must_include": [
+     "interaction-motion"
+    ]
+   }
+  },
+  {
    "id": "neg-python-median",
    "task": "Scrivi una funzione Python che calcola la mediana di una lista di numeri.",
    "expect": {
