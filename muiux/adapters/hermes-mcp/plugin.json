@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "muiux-mcp",
-  "version": "0.0.5",
+  "version": "0.0.9",
   "description": "MUIUX: MCP servers of the unified plugin"
 }

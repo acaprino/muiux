@@ -644,6 +644,41 @@
       ],
       "questions": [],
       "reason": "Due operazioni dello stesso ruolo, ognuna con i suoi controlli; pubblicare la galleria resta un passo dell'utente."
+    },
+    {
+      "title": "Prendere una sezione da un sito reale e adattarla al proprio",
+      "task": "Mi piace molto la tabella prezzi e l'effetto hover sui piani di https://linear.app: estraila dal vivo e ricostruiscila nella nostra pagina prezzi mantenendo i font e i colori del nostro sito.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "reference-design",
+          "intent": "designtaste.reference-piece",
+          "reason": "Estrae la singola sezione con extract-style.mjs (--section o --select) e le regole hover/keyframes dal vivo, la ricostruisce con tutti gli stati e la traduce nei token del sito ospite."
+        }
+      ],
+      "questions": [],
+      "reason": "Un solo passo mirato al pezzo: nessun moodboard dell'intero sito e nessuna copia di logo, testi o font senza licenza."
+    },
+    {
+      "title": "Redesign da moodboard DesignTaste e registrazione in DESIGN.md",
+      "task": "Ridisegna la nostra homepage partendo dalla mia moodboard DesignTaste dt_k8x4m2p9, adattala al nostro prodotto e poi salva il sistema risultante nel DESIGN.md del repository.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "reference-design",
+          "intent": "designtaste.reference-page",
+          "reason": "Legge la moodboard dt_k8x4m2p9, sceglie e misura il sito ancora con extract-style.mjs, clona e confronta gli scarti, poi adatta storia, screenshot reali e signature moment al prodotto."
+        },
+        {
+          "capability": "design-file",
+          "intent": "design-file.create",
+          "reason": "Legge reference_design registrato dal passo precedente e scrive il DESIGN.md del progetto senza creare un BRAND.md concorrente."
+        }
+      ],
+      "questions": [],
+      "reason": "reference-design costruisce la pagina sul sistema misurato dai riferimenti reali e passa reference_design a design-file, che resta l'unico autore di DESIGN.md."
     }
   ]
 }

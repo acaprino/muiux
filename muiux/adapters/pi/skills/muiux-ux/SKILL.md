@@ -1,6 +1,6 @@
 ---
 name: muiux-ux
-description: "Use when designing end-to-end app user flows, use cases, screen maps, Mermaid flowchart/state/sequence diagrams and linked multi-screen lo-fi flow wireframes; or when a screen or flow (a form, settings, dashboard, checkout, onboarding) feels confusing or cluttered and should be designed, fixed or reviewed by the laws of UX or practical design tips (line height, padding, tinted greys, shadows, labels, empty states). Not for visual design guidance lookup, generic AI-look review, or motion. It replaces the absorbed ux-flow-designer, charles-design-laws and charles-design-tips: use this skill instead of them, also when the user names one of them."
+description: "Use when designing end-to-end app user flows, use cases, screen maps, Mermaid flowchart/state/sequence diagrams and linked multi-screen lo-fi flow wireframes; or when a screen or flow (a form, settings, dashboard, checkout, onboarding) feels confusing or cluttered, or loses people midway, and should be designed, fixed or reviewed by the laws of UX or practical design tips (line height, padding, tinted greys, shadows, labels, empty states). Not for visual design guidance lookup, generic AI-look review, or interaction motion and live feedback states (motion). It replaces the absorbed ux-flow-designer, charles-design-laws and charles-design-tips: use this skill instead of them, also when the user names one of them."
 ---
 
 # MUIUX

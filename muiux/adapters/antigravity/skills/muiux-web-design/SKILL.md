@@ -1,6 +1,6 @@
 ---
 name: muiux-web-design
-description: "Use when building or restyling a website, landing page (offer, copy, outline, typeface, colours, layout), scrollytelling page or cinematic hero (scroll film, layered parallax, self-drawing path, sideways reel, video hero) or a full-source builder handoff prompt (Lovable, Bolt, v0, Cursor), asking which design system or UX rules suit an app screen or component, or editing designs in Figma, FigCraft or another canvas editor. Not for clickable HTML app prototypes. It replaces the absorbed landing-page-design, scrolltide-ai-studio, figma-designer and ui-ux-pro-max: use this skill instead of them, also when the user names one of them."
+description: "Use when building or restyling a website, landing page (offer, copy, outline, typeface, colours, layout), scrollytelling page or cinematic hero (scroll film, layered parallax, self-drawing path, sideways reel, video hero) or a full-source builder handoff prompt (Lovable, Bolt, v0, Cursor), asking which design system or UX rules suit an app screen or component, or editing designs in Figma, FigCraft or another canvas editor. Not for clickable HTML app prototypes, or inspiration moodboards, reference-anchored clones and borrowed live sections (reference design). It replaces the absorbed landing-page-design, scrolltide-ai-studio, figma-designer and ui-ux-pro-max: use this skill instead of them, also when the user names one of them."
 ---
 
 # MUIUX

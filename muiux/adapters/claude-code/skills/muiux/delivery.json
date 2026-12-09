@@ -625,6 +625,29 @@
       "form": "dropped",
       "targets": [],
       "reason": "Read as evidence for flags, defaults, files written and what leaves the machine; the capabilities run the same version from npm, so the code is intake-only. The listed subcommands are not run by the absorbed skill or commands, so no capability carries them; among them apply and sync write into the project's own style and token files, and verify-ui sends screenshots to api.designlang.app with DESIGNLANG_BRAND_TOKEN (bin/design-extract.js, src/verify/brand-source.js)."
+    },
+    {
+      "source": "designtaste",
+      "content": "skills/design-taste/SKILL.md, references/{designtaste-mcp,recreating-a-design,studying-live-sites,brand-standard}.md and scripts/extract-style.mjs: live website inspiration curation and dt_... moodboards, full-page and single-section style extraction, clone-and-compare, product adaptation, and explicit BRAND.md / /brand specimen authoring",
+      "form": "capability",
+      "targets": [
+        "reference-design"
+      ],
+      "reason": "Breadth: only tasks that curate live website inspiration, build or redesign from real reference sites or dt_... moodboards, or borrow a live section/component. Timing: on demand once classified. Authority: the upstream mandatory root BRAND.md + /brand + AGENTS.md/CLAUDE.md edit would collide with design-file (sole writer of DESIGN.md, owner decision of 2026-11-17) and brand-identity (docs/brand-guidelines.md), so Step 5 runs only when explicitly asked and adapted values record to reference_design as proposals (ADR-0017). Cost: zero in sessions that do not invoke it. Fit: new role under muiux-reference-design; visual-direction builds from landing-page-design's fixed Part B system, aesthetic-direction stops when a reference site to mimic exists, and designlang exports standalone token studies or clone scores without building the user's page."
+    },
+    {
+      "source": "designtaste",
+      "content": "Automatic registration of the remote HTTP MCP server (.claude-plugin/marketplace.json mcpServers.designtaste -> https://designtaste.wtf/api/mcp/) and the hosted Vercel serverless handlers (api/**)",
+      "form": "dropped",
+      "targets": [],
+      "reason": "The form mcp-server packages and registers a local server shipped under scripts/<source>/, whereas DesignTaste's MCP is a remote zero-auth Streamable HTTP service on designtaste.wtf. Registering its 9 tools and MCP App resources across every session would add schema cost to unrelated tasks. Following motion-principles (creator-mcp) and scroll-storytelling (scrolltide-mcp), designtaste-mcp is an optional capability tool with the source's one-line connect command and public designtaste.wtf browser fallback; api/** is read at intake only to document tool contracts and what leaves the machine."
+    },
+    {
+      "source": "designtaste",
+      "content": "Frontmatter catch-all activation ('Use whenever you design, redesign or restyle anything visual'), /design-taste slash invocation, installation commands (.claude-plugin/marketplace.json, README.md, package.json), and the gallery web app, curation scripts and upstream evals/tests",
+      "form": "dropped",
+      "targets": [],
+      "reason": "Catch-all activation competes with the coordinator's semantic classification and with visual-direction and aesthetic-direction; /design-taste is reached in natural language without expanding the host command menu; installing the upstream plugin itself and running gallery maintainer scripts are outside the package (plugin.replaces declares designtaste and design-taste; .claude-plugin/marketplace.json, README.md and package.json stay intake-only)."
     }
   ],
   "credentials": [

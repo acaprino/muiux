@@ -3,9 +3,9 @@
     "slug": "muiux",
     "name": "MUIUX",
     "command": "muiux",
-    "version": "0.0.5",
+    "version": "0.0.9",
     "language": "it",
-    "description": "Use when designing UX flows, screen maps, and wireframes; building websites, landing or scrollytelling pages; UI/UX laws, layout, accessibility, prototypes, or design options; brand guidelines, banners, app icons or Google Play feature graphics; measuring, grading or remixing live websites' design language with designlang; auditing, polishing, colour critique, DESIGN.md, Figma/FigCraft, motion, GSAP, CSS scroll, or scroll QA.",
+    "description": "Use when designing UX flows, screen maps, and wireframes; building websites, landing, reference-led or scrollytelling pages; UI/UX laws, layout, accessibility, prototypes, or design options; brand guidelines, banners, app icons or Google Play feature graphics; measuring, grading or remixing live websites' design language with designlang; auditing, polishing, colour critique, DESIGN.md, Figma/FigCraft, interaction feedback, perceived latency, motion, GSAP, CSS scroll, or scroll QA; or when the user only reports that an interface feels off, confusing, cluttered, unresponsive, hard to read, generic, broken on small screens or unlike its design.",
     "replaces": [
       "landing-page-design",
       "figma-designer",
@@ -52,7 +52,9 @@
       "brand",
       "banner-design",
       "snapai",
-      "designlang"
+      "designlang",
+      "designtaste",
+      "design-taste"
     ]
   },
   "stack": {
@@ -837,6 +839,94 @@
             "tests"
           ],
           "reason": "The upstream test suite. MUIUX runs the published CLI and does not rebuild it; its own tests cover the package."
+        }
+      ]
+    },
+    {
+      "id": "designtaste",
+      "repo_url": "https://github.com/ethanplusai/designtaste",
+      "pin": "static",
+      "commit": "6abea81c30e60b4f1f0af1488025570610a33ce5",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2026 Ethan Rogers and DesignTaste contributors",
+      "selected_paths": [
+        "skills/design-taste/SKILL.md",
+        "skills/design-taste/references/*.md",
+        "skills/design-taste/scripts/extract-style.mjs",
+        ".claude-plugin/marketplace.json",
+        "package.json",
+        "README.md",
+        "api/**"
+      ],
+      "intake_only_paths": [
+        ".claude-plugin/marketplace.json",
+        "package.json",
+        "README.md",
+        "api/**"
+      ],
+      "excluded_paths": [
+        ".github/**",
+        "apps/**",
+        "docs/**",
+        "evals/**",
+        "scripts/**",
+        "tests/**"
+      ],
+      "runtime_deps": [
+        {
+          "name": "Node.js",
+          "version": ">=22",
+          "license": "MIT and included third-party licenses",
+          "bundled": false
+        },
+        {
+          "name": "playwright (with Chromium)",
+          "version": "^1.65.2",
+          "license": "Apache-2.0 (Playwright); BSD-3-Clause and included third-party licenses (Chromium)",
+          "bundled": false
+        },
+        {
+          "name": "DesignTaste MCP server (https://designtaste.wtf/api/mcp/, optional remote Streamable HTTP, zero-auth)",
+          "license": "External hosted service (MIT server code, third-party editorial website references under CONTENT_POLICY.md), not bundled by Muro",
+          "bundled": false
+        }
+      ],
+      "intake": {
+        "goal": "Absorb inspiration-led design from real reference websites: search curated website references and shareable dt_... moodboards via the optional DesignTaste MCP or public gallery, extract live site or single-section computed styles and screenshots with extract-style.mjs, clone and compare gaps, adapt the reference system around the user's own product story and brand, or borrow and adapt a single section or UI piece into an existing site, while harmonizing brand/design documentation with MUIUX's single-owner DESIGN.md and brand-guidelines capabilities."
+      },
+      "omissions": [
+        {
+          "paths": [
+            "CONTENT_POLICY.md",
+            "CONTRIBUTING.md",
+            "SECURITY.md"
+          ],
+          "reason": "Repository governance, gallery takedown/submission policy, contribution workflow and security reporting contact named in README.md. Runtime attribution and non-copying rules are already stated in skills/design-taste/SKILL.md."
+        },
+        {
+          "paths": [
+            "apps"
+          ],
+          "reason": "The designtaste.wtf static gallery web app, sites.json catalog and 108 MB of third-party website screenshots (whose designs, logos and captures remain third-party property under CONTENT_POLICY.md). Agents search and inspect the live catalog through the hosted zero-auth DesignTaste MCP or public designtaste.wtf URLs."
+        },
+        {
+          "paths": [
+            "docs"
+          ],
+          "reason": "README demo GIF, screenshots and SVG mark (22 MB). No runtime method reads or displays them."
+        },
+        {
+          "paths": [
+            "scripts"
+          ],
+          "reason": "Gallery maintainer scripts referenced in package.json (capturing, adding, building, checking and rendering OG images for designtaste.wtf). The skill's runtime style extractor lives at skills/design-taste/scripts/extract-style.mjs and is packaged."
+        },
+        {
+          "paths": [
+            "evals",
+            "tests"
+          ],
+          "reason": "Upstream skill evaluation prompts/graders and gallery unit tests; MUIUX maintains its own package, routing and trigger test suites."
         }
       ]
     }

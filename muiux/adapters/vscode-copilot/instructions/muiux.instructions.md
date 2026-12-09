@@ -15,6 +15,7 @@ MUIUX is a plugin built with Muro. It is installed so that the work of the skill
 - `muiux-design-file`: Design File (brief and DESIGN.md); Design File Apply (interface changes from DESIGN.md); Design File Inspection (file review, interface drift, accessibility); Design File Integration (token export and code checks)
 - `muiux-brand`: Brand Identity (voice, messaging, visual guidelines and brand compliance); Banner Design (multi-format social, ads, hero and print banners); Mobile app icon artwork; Google Play feature graphic; SnapAI provider configuration
 - `muiux-design-language`: Site Design Extraction (designlang); Site Design Hand-off (designlang pack, brand book, studio); Site Design Assessment (designlang grade, battle, dna, diff); Site Design Derivation (designlang remix, theme swap, pair); Design Fidelity (designlang verify, fidelity, gallery)
+- `muiux-reference-design`: Reference-Led Design (inspiration moodboards, reference pages and borrowed pieces)
 - `muiux`: the whole catalog, when the work spans several of the skills above or none of them fits
 
 1. Before you do work one of these skills covers, invoke that skill: when the work is the request, when it comes up inside a larger task, and for each later change to it. Do not do it by hand first. Skip invocation only for a trivial, self-contained edit whose exact change the user already specified and that needs none of a skill's method, craft or coordination.

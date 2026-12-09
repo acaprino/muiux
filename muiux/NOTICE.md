@@ -1,4 +1,4 @@
-MUIUX v0.0.5 — Aggregated NOTICE
+MUIUX v0.0.9 — Aggregated NOTICE
 
 The following upstream works are adapted and merged into MUIUX:
 
@@ -55,6 +55,10 @@ The following upstream works are adapted and merged into MUIUX:
   Copyright (c) 2024 Manavarya Singh
   Modified and merged into MUIUX.
 
+- designtaste — MIT (see LICENSES/designtaste.txt)
+  Copyright (c) 2026 Ethan Rogers and DesignTaste contributors
+  Modified and merged into MUIUX.
+
 Runtime Dependencies (Not Bundled):
   - gsap (3): GSAP Standard License (target project dependency, not bundled by Muro)
   - A design tool integration of the host: Figma MCP with figma-use, FigCraft's MCP server, or another canvas editor's (): External host integration, not bundled by Muro
@@ -70,3 +74,6 @@ Runtime Dependencies (Not Bundled):
   - designlang (13.4.1): MIT
   - Node.js with npm/npx (>=20): MIT and included third-party licenses
   - Chromium for the bundled Playwright (designlang install-browser), or an installed Google Chrome (the build matching playwright ^1.61.0): BSD-3-Clause and included third-party licenses (Chromium); Google Chrome under its own terms
+  - Node.js (>=22): MIT and included third-party licenses
+  - playwright (with Chromium) (^1.65.2): Apache-2.0 (Playwright); BSD-3-Clause and included third-party licenses (Chromium)
+  - DesignTaste MCP server (https://designtaste.wtf/api/mcp/, optional remote Streamable HTTP, zero-auth) (): External hosted service (MIT server code, third-party editorial website references under CONTENT_POLICY.md), not bundled by Muro

@@ -2,7 +2,7 @@
   "entries": [
     {
       "name": "muiux-web-design",
-      "description": "Use when building or restyling a website, landing page (offer, copy, outline, typeface, colours, layout), scrollytelling page or cinematic hero (scroll film, layered parallax, self-drawing path, sideways reel, video hero) or a full-source builder handoff prompt (Lovable, Bolt, v0, Cursor), asking which design system or UX rules suit an app screen or component, or editing designs in Figma, FigCraft or another canvas editor. Not for clickable HTML app prototypes.",
+      "description": "Use when building or restyling a website, landing page (offer, copy, outline, typeface, colours, layout), scrollytelling page or cinematic hero (scroll film, layered parallax, self-drawing path, sideways reel, video hero) or a full-source builder handoff prompt (Lovable, Bolt, v0, Cursor), asking which design system or UX rules suit an app screen or component, or editing designs in Figma, FigCraft or another canvas editor. Not for clickable HTML app prototypes, or inspiration moodboards, reference-anchored clones and borrowed live sections (reference design).",
       "capabilities": [
         "visual-direction",
         "scroll-storytelling",
@@ -36,7 +36,7 @@
     },
     {
       "name": "muiux-design-review",
-      "description": "Use when checking and fixing an existing HTML design or web interface before it is shown or shipped: accessibility (contrast, keyboard, focus, labels), a generic AI-made look, visual hierarchy and spacing rhythm, missing hover, focus, disabled or loading states, or a full polish pass; or setting or reviewing a layout in code (narrow and mobile viewports, RTL, translated text); or when extracting design tokens from a brand, codebase, site or screenshots into a tokens file, or listing the reusable components of a design as an inventory. Not for measuring a live website with designlang (design language), a code review of logic, for fact-checking content or for changes inside a design tool's file (Figma, FigCraft).",
+      "description": "Use when checking and fixing an existing HTML design or web interface before it is shown or shipped: accessibility (hard-to-read contrast, keyboard, focus, labels), a generic AI or template look, a hierarchy where nothing stands out, uneven spacing rhythm, missing hover, focus, disabled or loading states, or a full polish pass; or setting, reviewing or repairing a code layout that breaks, clips or scrolls sideways (narrow viewports, zoom, RTL, translated text); or extracting design tokens from a brand, codebase, site or screenshots into a tokens file, or inventorying a design's reusable components. Not for measuring a live site with designlang (design language), code review of logic, fact-checking content or edits inside a design tool's file (Figma, FigCraft).",
       "capabilities": [
         "design-review",
         "layout-structure",
@@ -55,7 +55,7 @@
     },
     {
       "name": "muiux-ux",
-      "description": "Use when designing end-to-end app user flows, use cases, screen maps, Mermaid flowchart/state/sequence diagrams and linked multi-screen lo-fi flow wireframes; or when a screen or flow (a form, settings, dashboard, checkout, onboarding) feels confusing or cluttered and should be designed, fixed or reviewed by the laws of UX or practical design tips (line height, padding, tinted greys, shadows, labels, empty states). Not for visual design guidance lookup, generic AI-look review, or motion.",
+      "description": "Use when designing end-to-end app user flows, use cases, screen maps, Mermaid flowchart/state/sequence diagrams and linked multi-screen lo-fi flow wireframes; or when a screen or flow (a form, settings, dashboard, checkout, onboarding) feels confusing or cluttered, or loses people midway, and should be designed, fixed or reviewed by the laws of UX or practical design tips (line height, padding, tinted greys, shadows, labels, empty states). Not for visual design guidance lookup, generic AI-look review, or interaction motion and live feedback states (motion).",
       "capabilities": [
         "ux-flows",
         "ux-laws",
@@ -69,7 +69,7 @@
     },
     {
       "name": "muiux-polish",
-      "description": "Use when a working screen feels off or unfinished and needs polish (states, hit areas, contrast, layout shift, type, hover and press), when polishing or reviewing CSS/SVG surfaces and icons in code (concentric border radius, optical alignment, layered shadow rings with forced-colors borders, inset image outlines, touch hover gating, overlay scroll containment, icon stroke weight, currentColor states and RTL icon mirroring), when an animation must be verified frame by frame, when reviewing UI against a high craft bar without edits, or for a measured OKLCH/hex colour critique with previews. Not for generic AI-look or pre-delivery audits (design review), layout structure, motion specs, or choosing a new palette.",
+      "description": "Use when a working screen feels off or unfinished and needs polish (states, hit areas, contrast, layout shift, type, hover and press), when polishing or reviewing CSS/SVG surfaces and icons in code (concentric border radius, optical alignment, layered shadow rings with forced-colors borders, inset image outlines, touch hover gating, overlay scroll containment, icon stroke weight, currentColor states and RTL icon mirroring), when an animation must be verified frame by frame, when reviewing UI against a high craft bar without edits, or for a measured OKLCH/hex colour critique with previews, also when colours only feel wrong, flat, garish or tiring. Not for generic AI-look or pre-delivery audits (design review), layout structure, motion specs, or choosing a new palette.",
       "capabilities": [
         "interface-polish",
         "surface-polish",
@@ -83,7 +83,7 @@
     },
     {
       "name": "muiux-motion",
-      "description": "Use when specifying UI motion (durations, easing, choreography, reduced motion), adding or reviewing interaction transitions, feedback and loading states in code (modals, drawers, popovers, toasts, icon swaps, async buttons), exporting a rendered animation file (MP4, GIF, WebM, Lottie), implementing GSAP ScrollTrigger or CSS scroll timelines, or auditing any scroll page at desktop/phone/reduced-motion checkpoints with Playwright. Not for whole scrollytelling sites (web design) or frame-by-frame screen polish.",
+      "description": "Use when specifying UI motion (durations, easing, choreography, reduced motion), diagnosing or fixing frustrating or unresponsive UI interactions (missing immediate feedback on touch, voice or input, unclear active/listening/pending states, perceived latency, or missing progressive/live partial updates), adding or reviewing interaction transitions and loading states in code (modals, drawers, popovers, toasts, icon swaps, async buttons), exporting a rendered animation file (MP4, GIF, WebM, Lottie), implementing GSAP ScrollTrigger or CSS scroll timelines, or auditing any scroll page (stuck pinned sections, sideways scroll, blank bands, broken media) at desktop/phone/reduced-motion checkpoints with Playwright. Not for whole scrollytelling sites (web design) or frame-by-frame screen polish.",
       "capabilities": [
         "motion-principles",
         "interaction-motion",
@@ -99,7 +99,7 @@
     },
     {
       "name": "muiux-design-file",
-      "description": "Use when creating, extracting, or updating a design brief or DESIGN.md (typography, colours, responsive layout, interaction states), applying it to project code, inspecting DESIGN.md for defects, interface drift, or accessibility against a standard, exporting tokens (CSS, DTCG JSON, Tailwind), or adding design code checks in CI. Not for technical RFCs, choosing a brand look, auditing and fixing an HTML design, or measuring a live website with designlang (design language).",
+      "description": "Use when creating, extracting, or updating a design brief or DESIGN.md (typography, colours, responsive layout, interaction states), applying it to project code, inspecting DESIGN.md for defects, interface drift (a built interface that no longer looks like its DESIGN.md), or accessibility against a standard, exporting tokens (CSS, DTCG JSON, Tailwind), or adding design code checks in CI. Not for technical RFCs, choosing a brand look, auditing and fixing an HTML design, or measuring a live website with designlang (design language).",
       "capabilities": [
         "design-file",
         "design-file-apply",
@@ -126,7 +126,7 @@
     },
     {
       "name": "muiux-brand",
-      "description": "Use when defining or updating brand voice, tone, messaging frameworks, logo rules, brand guidelines (docs/brand-guidelines.md) and managed brand token sync, auditing branded copy, marketing assets or image colors for brand consistency, or designing multi-format banners (social covers, display ads, campaign creatives, print banners, standalone hero visuals) in HTML/CSS across art directions. Generate or preview mobile app icon artwork or Google Play feature graphics with SnapAI, or configure its image providers. Not for engineering DESIGN.md specs (design-file), full websites (web-design), app screens or a brand book generated from a live URL (design language).",
+      "description": "Use when defining or updating brand voice, tone, messaging frameworks, logo rules, brand guidelines (docs/brand-guidelines.md) and managed brand token sync, auditing branded copy, marketing assets or image colors for brand consistency (also when materials only look or sound off-brand or unlike each other), or designing multi-format banners (social covers, display ads, campaign creatives, print banners, standalone hero visuals) in HTML/CSS across art directions. Generate or preview mobile app icon artwork or Google Play feature graphics with SnapAI, or configure its image providers. Not for engineering DESIGN.md specs (design-file), full websites (web-design), app screens or a brand book generated from a live URL (design language).",
       "capabilities": [
         "brand-identity",
         "banner-design",
@@ -152,6 +152,17 @@
       ],
       "absorbs": [
         "designlang"
+      ]
+    },
+    {
+      "name": "muiux-reference-design",
+      "description": "Use when curating website inspiration from real live sites or a DesignTaste dt_... moodboard, designing or redesigning a website, landing page or interface to match real reference sites ('make it look like X', 'find real inspiration and build'), or borrowing and rebuilding one section, component or interactive hover/motion effect from a live URL ('the hero from stripe.com', 'their pricing table') into your project. Not for greenfield landing pages without live references (web design), standalone designlang token exports or clone scoring without building code (design language), or unbranded clickable app prototypes (product design).",
+      "capabilities": [
+        "reference-design"
+      ],
+      "absorbs": [
+        "designtaste",
+        "design-taste"
       ]
     }
   ]
