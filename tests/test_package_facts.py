@@ -123,6 +123,7 @@ def test_manifest_declares_a_mode_for_every_source():
         "charles-skills": ("static", None),
         "ux-flow-designer": ("static", None),
         "designtaste": ("static", None),
+        "unparalleled": ("static", None),
     }
 
 

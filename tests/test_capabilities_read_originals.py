@@ -19,7 +19,7 @@ def packaged_paths(text):
 
 
 def test_all_capabilities_are_covered():
-    assert len(CAPABILITIES) == 37
+    assert len(CAPABILITIES) == 41
 
 
 @pytest.mark.parametrize("path", CAPABILITIES, ids=lambda p: p.stem)
