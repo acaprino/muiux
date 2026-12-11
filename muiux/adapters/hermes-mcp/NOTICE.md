@@ -1,4 +1,4 @@
-MUIUX v0.0.9 — Aggregated NOTICE
+MUIUX v0.0.10 — Aggregated NOTICE
 
 The following upstream works are adapted and merged into MUIUX:
 
@@ -59,6 +59,11 @@ The following upstream works are adapted and merged into MUIUX:
   Copyright (c) 2026 Ethan Rogers and DesignTaste contributors
   Modified and merged into MUIUX.
 
+- unparalleled — MIT (see LICENSES/unparalleled.txt)
+  Copyright (c) 2026 Subhradeep Sarkar
+  Modified and merged into MUIUX.
+  Third-party notices for material included in this source: scripts/unparalleled/.agents/skills/unparalleled/engine/palettes/SOURCES.md
+
 Runtime Dependencies (Not Bundled):
   - gsap (3): GSAP Standard License (target project dependency, not bundled by Muro)
   - A design tool integration of the host: Figma MCP with figma-use, FigCraft's MCP server, or another canvas editor's (): External host integration, not bundled by Muro
@@ -77,3 +82,6 @@ Runtime Dependencies (Not Bundled):
   - Node.js (>=22): MIT and included third-party licenses
   - playwright (with Chromium) (^1.65.2): Apache-2.0 (Playwright); BSD-3-Clause and included third-party licenses (Chromium)
   - DesignTaste MCP server (https://designtaste.wtf/api/mcp/, optional remote Streamable HTTP, zero-auth) (): External hosted service (MIT server code, third-party editorial website references under CONTENT_POLICY.md), not bundled by Muro
+  - Node.js (>=20): MIT and included third-party licenses
+  - playwright (with Chromium) for capture.mjs, check-design-sync.mjs and inspect-motion.mjs (): Apache-2.0 (Playwright); BSD-3-Clause and included third-party licenses (Chromium)
+  - color-intelligence CLI (optional external Python tool on PATH; Node Wada palette library, check-contrast.mjs and score-palette.mjs provide the packaged Node-only route) (): External tool, not bundled by Muro (upstream nested packages/color-intelligence/LICENSE modifies Apache-2.0 Section 8)

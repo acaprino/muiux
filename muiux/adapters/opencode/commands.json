@@ -8,5 +8,15 @@
     "name": "muiux-fidelity",
     "description": "Score how faithfully a clone reproduces a live site with designlang: pixel and motion fidelity, a grade and a ranked correction plan.",
     "text": "# muiux-fidelity\n\nInvoke the `muiux` skill now and follow it from its step 1, with `--focus design-fidelity`. Classify the request below with the user's refinements. The request and refinements are inputs to that handoff.\n\nRequest (JSON string): \"Score with designlang how faithfully a clone reproduces its original site, and report the overall score, grade, visual and motion split and the top corrections. Ask for the original and the clone URL if either is missing.\"\n\nWhat the user typed after the command, if anything, refines it: $ARGUMENTS\n"
+  },
+  {
+    "name": "muiux-intent",
+    "description": "Read a design brief into 11 design axes, anti-cliche warnings, starting typography/spacing/motion parameters and font candidates, and detect any existing design system.",
+    "text": "# muiux-intent\n\nInvoke the `muiux` skill now and follow it from its step 1, with `--focus design-reasoning`. Classify the request below with the user's refinements. The request and refinements are inputs to that handoff.\n\nRequest (JSON string): \"Run the offline Unparalleled intent model (and existing design-system detector when inside a codebase) on the supplied brief, and report the 11 design axes, driving clauses, cliche warnings, starting parameters and font candidates in plain words. Ask for the brief if none was given.\"\n\nWhat the user typed after the command, if anything, refines it: $ARGUMENTS\n"
+  },
+  {
+    "name": "muiux-audit",
+    "description": "Run a report-only deterministic Rust/WASM and Playwright design audit across CSS, HTML, scripts and rendered viewports without changing any files.",
+    "text": "# muiux-audit\n\nInvoke the `muiux` skill now and follow it from its step 1, with `--focus deterministic-design-audit`. Classify the request below with the user's refinements. The request and refinements are inputs to that handoff.\n\nRequest (JSON string): \"Run a report-only deterministic Unparalleled WASM audit (and Playwright viewport captures when a browser is available) against the target path or URL, respecting any detected codebase design system, and report the verdict, blocker/major/minor counts and top three visitor-impacting findings without modifying project files.\"\n\nWhat the user typed after the command, if anything, refines it: $ARGUMENTS\n"
   }
 ]

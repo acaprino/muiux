@@ -164,6 +164,22 @@
         "designtaste",
         "design-taste"
       ]
+    },
+    {
+      "name": "muiux-bespoke-craft",
+      "description": "Use for 11-axis brief reads, Sanzo Wada palettes or 9-step brandkit specimens; data-dense app UIs (tables, charts, editors, or card-kit dashboards losing context); bespoke 2D/3D/Remotion sites or 5-line copy; and Rust/WASM audits or system-snapped polish.",
+      "capabilities": [
+        "design-reasoning",
+        "bespoke-app-ui",
+        "bespoke-website",
+        "deterministic-design-audit"
+      ],
+      "absorbs": [
+        "unparalleled",
+        "unparalleled-skillset",
+        "unparalleled-ui",
+        "unparalleled-website"
+      ]
     }
   ]
 }

@@ -77,5 +77,6 @@ Expected JSON shapes: `prototype_plan` `{"screens": [], "flows": []}`, `prototyp
 - Relations:
   - `aesthetic-direction` (dependent in one case): `needs` when nothing gives a look.
   - `wireframe`, `motion-principles`, `design-system-extract`, `design-file` (complementary, upstream): `reads`.
-  - Engineering implementation workflows (outside this plugin): they ship production code; this makes an HTML prototype.
+  - `bespoke-app-ui` (beside by deliverable; complementary upstream): `ui-prototype` produces a single-file clickable HTML mockup to test a flow before engineering, whereas `bespoke-app-ui` designs and builds production data-dense application screens, tables, charts and workflows inside the codebase.
+  - Engineering implementation workflows (outside this plugin): they ship non-UI/general production code; this makes an HTML prototype.
   - Evidence: the `Source:` and `Harmonized by:` records of this section and of each neighbour named here, with the bodies' boundary lines; the study of 2026-11-29 read every pair of sources from those records and reopened source files only where Antigravity or a new link touched them.

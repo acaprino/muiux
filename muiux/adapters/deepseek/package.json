@@ -1,0 +1,31 @@
+{
+  "name": "muiux",
+  "version": "0.0.10",
+  "type": "module",
+  "main": "./deepseek.mjs",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "muro": {
+    "command": "muiux",
+    "servers": [
+      {
+        "name": "muiux-coordinator",
+        "command": "python",
+        "args": [
+          "<package_root>/muro.py",
+          "coordinator-server"
+        ],
+        "env": {}
+      }
+    ],
+    "commands": [
+      "muiux-extract",
+      "muiux-fidelity",
+      "muiux-intent",
+      "muiux-audit"
+    ]
+  }
+}

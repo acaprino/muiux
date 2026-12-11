@@ -679,6 +679,41 @@
       ],
       "questions": [],
       "reason": "reference-design costruisce la pagina sul sistema misurato dai riferimenti reali e passa reference_design a design-file, che resta l'unico autore di DESIGN.md."
+    },
+    {
+      "title": "Palette Sanzo Wada da pigmento del prodotto e registrazione in DESIGN.md",
+      "task": "Partendo dal verde del nostro logo (#1D5B4C), trova una combinazione di Sanzo Wada adatta a un'app calma e leggibile in light mode, mappa i ruoli con tutte le coppie di contrasto verificate e poi salva i token nel DESIGN.md del progetto.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "design-reasoning",
+          "intent": "unparalleled.wada-palette",
+          "reason": "Legge il brief con intent.mjs, cerca i partner cromatici intorno a #1D5B4C tra le 348 combinazioni di Sanzo Wada e adatta una combinazione a ruoli con contrasto WCAG misurato."
+        },
+        {
+          "capability": "design-file",
+          "intent": "design-file.update",
+          "reason": "Legge design_reasoning_kit dal passo precedente e aggiorna l'area colore del DESIGN.md del repository mantenendone un unico proprietario."
+        }
+      ],
+      "questions": [],
+      "reason": "design-reasoning costruisce e certifica la palette dai pigmenti storici di Wada senza toccare DESIGN.md; design-file la persiste nel contratto del progetto."
+    },
+    {
+      "title": "Dashboard applicativa ad alta densità con audit WASM",
+      "task": "Costruisci in codice di produzione la schermata di confronto dei lotti per il nostro gestionale React: tabella ordinabile ad alta densità, grafico degli scarti coerente coi record reali, continuità di selezione ed editing, stati di errore/vuoto e audit deterministico finale.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "bespoke-app-ui",
+          "intent": "unparalleled.app-ui",
+          "reason": "Rileva l'eventuale design system esistente (system-bound), progetta e implementa la tabella densa, la visualizzazione dati veritiera, gli stati di recupero e verifica con audit.mjs WASM e catture Playwright."
+        }
+      ],
+      "questions": [],
+      "reason": "A differenza di ui-prototype (che produce un mockup HTML singolo), bespoke-app-ui ingegnerizza l'interfaccia applicativa nel codice del progetto rispettando i token esistenti."
     }
   ]
 }

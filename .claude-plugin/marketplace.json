@@ -11,7 +11,7 @@
       "name": "muiux",
       "source": "./muiux/adapters/claude-code",
       "description": "MUIUX \u2014 unified multi-host coordinator plugin",
-      "version": "0.0.9"
+      "version": "0.0.10"
     }
   ]
 }

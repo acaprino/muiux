@@ -72,5 +72,6 @@ Expected JSON shapes: `color_critique` `{"target": "...", "measurements": {}, "r
   - `visual-direction`, `aesthetic-direction`, `design-file` (complementary, upstream): reads the recorded palette; writes none.
   - `design-review` (beside): contrast against WCAG and its fix stay there; this measures why a colour fails.
   - `interface-polish` (same source, beside): no shared output.
+  - `design-reasoning` (beside): `color-critique` measures and diagnoses an existing visual or palette with Python OKLCH boards and previews without generating role tokens, whereas `design-reasoning` (`unparalleled.wada-palette`) constructs a screen role palette from a product pigment via Sanzo Wada's 348 combinations.
   - `site-design-derivation` (complementary, not wired): a theme swap's preview is critiqued here as any visual the user points at; order the swap, then this.
   - Evidence: the `Source:` and `Harmonized by:` records of this section and of each neighbour named here, with the bodies' boundary lines; the study of 2026-11-29 read every pair of sources from those records and reopened source files only where Antigravity or a new link touched them.

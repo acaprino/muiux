@@ -1,1 +1,1 @@
-Muro reminder (MUIUX): invoke matching skill(s) before covered work (muiux-web-design, muiux-product-design, muiux-design-review, muiux-ux, muiux-polish, muiux-motion (+4 more); multi-area: muiux); skip only for trivial user-specified edits.
+Muro reminder (MUIUX): invoke matching skill(s) before covered work (muiux-web-design, muiux-product-design, muiux-design-review, muiux-ux, muiux-polish, muiux-motion (+5 more); multi-area: muiux); skip only for trivial user-specified edits.

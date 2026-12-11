@@ -3,9 +3,9 @@
     "slug": "muiux",
     "name": "MUIUX",
     "command": "muiux",
-    "version": "0.0.9",
+    "version": "0.0.10",
     "language": "it",
-    "description": "Use when designing UX flows, screen maps, and wireframes; building websites, landing, reference-led or scrollytelling pages; UI/UX laws, layout, accessibility, prototypes, or design options; brand guidelines, banners, app icons or Google Play feature graphics; measuring, grading or remixing live websites' design language with designlang; auditing, polishing, colour critique, DESIGN.md, Figma/FigCraft, interaction feedback, perceived latency, motion, GSAP, CSS scroll, or scroll QA; or when the user only reports that an interface feels off, confusing, cluttered, unresponsive, hard to read, generic, broken on small screens or unlike its design.",
+    "description": "Use when designing UX flows, screen maps, and wireframes; building websites, landing, bespoke 2D/3D, reference-led or scrollytelling pages, or data-dense app UIs; 11-axis brief intent reads, Sanzo Wada palettes, UI/UX laws, layout, accessibility, prototypes, or design options; brand guidelines, banners, app icons or Google Play feature graphics; measuring, grading or remixing live websites' design language with designlang; deterministic WASM audits, polishing, colour critique, DESIGN.md, Figma/FigCraft, interaction feedback, perceived latency, motion, GSAP, CSS scroll, or scroll QA; or when an interface feels off, card-heavy, confusing, cluttered, unresponsive, hard to read, generic, broken on small screens or unlike its design.",
     "replaces": [
       "landing-page-design",
       "figma-designer",
@@ -54,7 +54,11 @@
       "snapai",
       "designlang",
       "designtaste",
-      "design-taste"
+      "design-taste",
+      "unparalleled",
+      "unparalleled-skillset",
+      "unparalleled-ui",
+      "unparalleled-website"
     ]
   },
   "stack": {
@@ -927,6 +931,178 @@
             "tests"
           ],
           "reason": "Upstream skill evaluation prompts/graders and gallery unit tests; MUIUX maintains its own package, routing and trigger test suites."
+        }
+      ]
+    },
+    {
+      "id": "unparalleled",
+      "repo_url": "https://github.com/Phantom-Con-Artist/unparalleled-skillset",
+      "pin": "static",
+      "commit": "48caf5d8e6766fb1799e4c2dca9cd0c50a671840",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2026 Subhradeep Sarkar",
+      "notice_paths": [
+        ".agents/skills/unparalleled/engine/palettes/SOURCES.md"
+      ],
+      "media_paths": [
+        ".agents/skills/unparalleled/engine/audit/unparalleled_audit.wasm",
+        ".agents/skills/unparalleled/engine/intent/model/embeddings.i8",
+        ".agents/skills/unparalleled/engine/intent/model/embeddings.scale.f32",
+        ".agents/skills/unparalleled/engine/intent/model/heads.bin"
+      ],
+      "selected_paths": [
+        ".agents/skills/unparalleled/**",
+        ".agents/skills/unparalleled-ui/**",
+        ".agents/skills/unparalleled-website/**",
+        "package.json",
+        "README.md",
+        "docs/ARCHITECTURE.md",
+        "guides/unparalleled.md",
+        "guides/studio.md",
+        "lib/hook.js",
+        "packages/audit/Cargo.toml",
+        "packages/audit/README.md"
+      ],
+      "intake_only_paths": [
+        ".agents/skills/unparalleled/scripts/validate-skill.mjs",
+        ".agents/skills/unparalleled-ui/scripts/validate-skill.mjs",
+        ".agents/skills/unparalleled-website/scripts/validate-skill.mjs",
+        "package.json",
+        "README.md",
+        "docs/ARCHITECTURE.md",
+        "guides/unparalleled.md",
+        "guides/studio.md",
+        "lib/hook.js",
+        "packages/audit/Cargo.toml",
+        "packages/audit/README.md"
+      ],
+      "excluded_paths": [
+        ".agents/config.json",
+        ".agents/shared/**",
+        ".cursor/**",
+        ".cursorrules",
+        ".github/**",
+        ".windsurfrules",
+        "AGENTS.md",
+        "CHANGELOG.md",
+        "CLAUDE.md",
+        "CODE_OF_CONDUCT.md",
+        "CONTRIBUTING.md",
+        "GEMINI.md",
+        "SECURITY.md",
+        "assets/**",
+        "bin/**",
+        "docs/installation.md",
+        "examples/**",
+        "lib/agents.js",
+        "lib/cli.js",
+        "lib/doctor.js",
+        "lib/installer.js",
+        "lib/update.js",
+        "package-lock.json",
+        "packages/audit/Cargo.lock",
+        "packages/audit/cliches.json",
+        "packages/audit/rust-toolchain.toml",
+        "packages/audit/src/**",
+        "packages/color-intelligence/**",
+        "packages/studio-adapters/**",
+        "packages/studio-agent-tools/**",
+        "packages/studio-browser-extension/**",
+        "packages/studio-engine/**",
+        "packages/studio-overlay/**",
+        "packages/studio-protocol/**",
+        "scripts/**",
+        "tests/**"
+      ],
+      "runtime_deps": [
+        {
+          "name": "Node.js",
+          "version": ">=20",
+          "license": "MIT and included third-party licenses",
+          "bundled": false
+        },
+        {
+          "name": "playwright (with Chromium) for capture.mjs, check-design-sync.mjs and inspect-motion.mjs",
+          "license": "Apache-2.0 (Playwright); BSD-3-Clause and included third-party licenses (Chromium)",
+          "bundled": false
+        },
+        {
+          "name": "color-intelligence CLI (optional external Python tool on PATH; Node Wada palette library, check-contrast.mjs and score-palette.mjs provide the packaged Node-only route)",
+          "license": "External tool, not bundled by Muro (upstream nested packages/color-intelligence/LICENSE modifies Apache-2.0 Section 8)",
+          "bundled": false
+        }
+      ],
+      "intake": {
+        "goal": "Absorb Phantom-Con-Artist/unparalleled-skillset (MIT, static commit 48caf5d8) on demand: the deterministic Node/WASM intent model (11 design axes, anti-cliche warnings, font candidates), Rust/WASM deterministic design audit (unparalleled_audit.wasm), Sanzo Wada/xkcd palette library (palette-library.mjs), existing design-system detector (detect-design-system.mjs), design reasoning ledger and brand-kit tokens generator, bespoke data-dense application UI workflow (unparalleled-ui: tables, data visualization, selection/edit continuity, contract/sync verification) and bespoke product-grounded website direction (unparalleled-website: 2D/3D/motion pipelines, experimental direction, Playwright capture critique loop), harmonized with MUIUX's single-owner DESIGN.md (zero-slop-design), brand guidelines (brand-identity), visual-direction, aesthetic-direction, ui-prototype, design-review, interface-polish and color-critique, with zero session-wide hooks or MCP servers."
+      },
+      "omissions": [
+        {
+          "paths": [
+            ".agents/config.json",
+            ".agents/shared/**"
+          ],
+          "reason": "Authoring-time sync source: .agents/shared/ is mirrored byte-for-byte into .agents/skills/unparalleled-ui/ and .agents/skills/unparalleled-website/ by scripts/sync-skills.mjs, and both skill folders are packaged directly."
+        },
+        {
+          "paths": [
+            "CHANGELOG.md",
+            "CODE_OF_CONDUCT.md",
+            "CONTRIBUTING.md",
+            "SECURITY.md",
+            "docs/installation.md"
+          ],
+          "reason": "Repository release history, community governance and upstream npx installation manual named in README.md and guides; no runtime method reads them."
+        },
+        {
+          "paths": [
+            "assets/**"
+          ],
+          "reason": "README showcase WebP images and brand SVG mark, plus a prose coincidence with a user project's assets/ directory in art-direction-polish.md; no runtime step reads upstream showcase assets."
+        },
+        {
+          "paths": [
+            "bin/**",
+            "lib/agents.js",
+            "lib/cli.js",
+            "lib/doctor.js",
+            "lib/installer.js",
+            "lib/update.js"
+          ],
+          "reason": "Upstream npx skill installer, updater and doctor CLI; Muro packages and installs the unified plugin natively for each harness."
+        },
+        {
+          "paths": [
+            "examples/**",
+            "tests/**",
+            "scripts/**"
+          ],
+          "reason": "Demo design records, upstream Node/Studio test suites and maintainer sync/WASM-build scripts; runtime engines and scripts ship inside .agents/skills/."
+        },
+        {
+          "paths": [
+            "packages/audit/Cargo.lock",
+            "packages/audit/cliches.json",
+            "packages/audit/rust-toolchain.toml",
+            "packages/audit/src/**"
+          ],
+          "reason": "Rust crate sources of the deterministic audit engine; the prebuilt WebAssembly module .agents/skills/unparalleled/engine/audit/unparalleled_audit.wasm and its cliches.json ship in the core skill and run on Node 20+ without compiling Rust."
+        },
+        {
+          "paths": [
+            "packages/color-intelligence/**"
+          ],
+          "reason": "Nested packages/color-intelligence/LICENSE alters Section 8 of Apache-2.0 ('consequential damages' replaced with 'exemplary damages'), failing Muro's verbatim license-terms gate (ADR-0002, ADR-0005 INV-001). Runtime capabilities use the source's own packaged Node color route (intent.mjs, palette-library.mjs Sanzo Wada/xkcd, check-contrast.mjs, score-palette.mjs, generate-tokens.mjs) or an externally installed color-intelligence CLI on PATH."
+        },
+        {
+          "paths": [
+            "packages/studio-adapters/**",
+            "packages/studio-agent-tools/**",
+            "packages/studio-browser-extension/**",
+            "packages/studio-engine/**",
+            "packages/studio-overlay/**",
+            "packages/studio-protocol/**"
+          ],
+          "reason": "Separate in-browser Studio overlay, Chrome extension (bundling SIL OFL-1.1 .woff2 fonts) and local patch-writing MCP server; omitted by owner choice (Option 2 scope) so MUIUX registers zero session-wide MCP servers and carries only MIT/CC0 assets."
         }
       ]
     }

@@ -69,7 +69,7 @@ Expected JSON shapes: `aesthetic_direction` `{"palette": {}, "typography": {}, "
 - Harmonization 2026-11-25 (charles-skills intake): `color-critique` judges colours that exist and proposes candidate palettes without recording one; this step still owns `aesthetic_direction`.
 - Relations:
   - `visual-direction` (symmetric, mutually exclusive) and `scroll-storytelling` (same): two owners of palette and type; `conflicts` (declared there for the scroll page).
-  - `design-guidance` (complementary, upstream): reads `design_candidates` as proposals.
+  - `design-guidance` (complementary, upstream): reads `design_candidates` as proposals; `design-reasoning` stands beside for standalone 11-axis intent reads, Sanzo Wada 348-palette adaptation and 9-step WASM-audited brandkit specimens.
   - `ui-prototype` (dependent on this in one case): its `needs` when nothing gives a look.
   - `design-file` (complementary, downstream): it records the direction.
   - Evidence: the `Source:` and `Harmonized by:` records of this section and of each neighbour named here, with the bodies' boundary lines; the study of 2026-11-29 read every pair of sources from those records and reopened source files only where Antigravity or a new link touched them.

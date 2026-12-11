@@ -88,5 +88,6 @@ Expected JSON shapes: `review_findings` `{"passes": [], "findings": [], "readine
   - `design-file-inspection` (alternative for accessibility by purpose): fixes here, report against a stated standard there.
   - `motion-principles` (complementary, upstream): a `motion-spec` overrides this source's transition band; `reads`.
   - `layout-structure`, `ux-laws`, `design-tips`, `color-critique` (beside): each owns its own concern, named in its exclusions.
+  - `deterministic-design-audit` (beside / complementary): runs the offline Rust/WASM static + Playwright capture parser (`audit.mjs`) and `inspect-motion.mjs` telemetry for report-only counts or system-snapped measured polish, whereas `design-review` runs 4 qualitative LLM passes and edits HTML in place.
   - `site-design-assessment` (beside): a designlang grade scores a live site's system and fixes nothing; this audits and fixes HTML. Both can run in one task (grade, then review the user's pages); no data flow.
   - Evidence: the `Source:` and `Harmonized by:` records of this section and of each neighbour named here, with the bodies' boundary lines; updated 2026-11-30 with `surface-polish` (`better-ui`).

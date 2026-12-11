@@ -648,6 +648,83 @@
       "form": "dropped",
       "targets": [],
       "reason": "Catch-all activation competes with the coordinator's semantic classification and with visual-direction and aesthetic-direction; /design-taste is reached in natural language without expanding the host command menu; installing the upstream plugin itself and running gallery maintainer scripts are outside the package (plugin.replaces declares designtaste and design-taste; .claude-plugin/marketplace.json, README.md and package.json stay intake-only)."
+    },
+    {
+      "source": "unparalleled",
+      "content": ".agents/skills/unparalleled/{SKILL.md,commands/{intent,brief,palette,brandkit}.md,references/{prompt-architect,existing-design-system,palette-library,design-reasoning}.md,scripts/{intent,detect-design-system,palette-library,ledger-check,brandkit}.mjs,engine/intent/**,engine/palettes/**,templates/design-reasoning.template.md} and discipline contrast/palette scripts ({check-contrast,score-palette,generate-tokens}.mjs)",
+      "form": "capability",
+      "targets": [
+        "design-reasoning"
+      ],
+      "reason": "Breadth: 11-axis intent reading, Sanzo Wada 348-palette role adaptation and 9-step numerical brandkit reasoning apply only when interpreting a design brief, choosing pigment partners or reasoning through tokens. Timing: on demand once classified. Authority: outputs default to .unparalleled/ so design-file stays sole writer of DESIGN.md and brand-identity of docs/brand-guidelines.md. Cost: zero in unrelated sessions. Fit: distinct from aesthetic-direction (interactive 4-option prototype sample) and color-critique (Python OKLCH critique of existing visuals without generating role tokens)."
+    },
+    {
+      "source": "unparalleled",
+      "content": ".agents/skills/unparalleled-ui/{SKILL.md,workflows/scaffold-app-screen.md,references/*.md,references/intelligence/*.md,scripts/*.mjs,templates/*} paired with core engines in .agents/skills/unparalleled/",
+      "form": "capability",
+      "targets": [
+        "bespoke-app-ui"
+      ],
+      "reason": "Breadth: designing, building and overhauling production data-dense application interfaces (dashboards, sortable tables, charts/visualizations, editors, forms, settings, spatial tools). Timing: on demand, resumable across milestones. Authority: system-bound mode locks tokens when detect-design-system.mjs or a confirmed DESIGN.md reports an existing system. Cost: zero per unrelated session. Fit: fills production application UI engineering, whereas ui-prototype builds single-file clickable HTML mockups and visual-direction builds marketing pages."
+    },
+    {
+      "source": "unparalleled",
+      "content": ".agents/skills/unparalleled-website/{SKILL.md,workflows/landing-page-run.md,references/*.md,references/intelligence/*.md,scripts/*.mjs} plus .agents/skills/unparalleled/{commands/{upgrade,copy,review}.md,references/{creative-direction,think-before-you-design,art-direction-polish,copy-positioning,motion-engineering,reference-techniques}.md}",
+      "form": "capability",
+      "targets": [
+        "bespoke-website"
+      ],
+      "reason": "Breadth: bespoke product-derived 2D/3D/Remotion public websites, measured baseline site overhauls (upgrade), and five-line positioning copy + metadata repairs. Timing: on demand, resumable across lean capture critique loops or guided milestones. Authority: working records live under .unparalleled/ preserving DESIGN.md ownership. Cost: zero in unrelated sessions. Fit: stands beside visual-direction (landing-page-design's fixed 4-font flat-ground house system), scroll-storytelling (single-loop Scrolltide stages) and reference-design (live-URL DesignTaste clones), while consuming offer and page_outline from visual-direction."
+    },
+    {
+      "source": "unparalleled",
+      "content": ".agents/skills/unparalleled/{commands/{audit,polish,motion}.md,engine/audit/{index.mjs,unparalleled_audit.wasm},engine/cliches.json,scripts/{audit,detect-design-system}.mjs,references/{wcag-checklist,existing-design-system,art-direction-polish,motion-engineering}.md} and discipline workflows/scripts ({audit-ui-accessibility,art-direction-audit}.md, {capture,check-contrast,check-design-sync,inspect-motion}.mjs)",
+      "form": "capability",
+      "targets": [
+        "deterministic-design-audit"
+      ],
+      "reason": "Breadth: deterministic Rust/WASM static + Playwright capture auditing, runtime motion telemetry (inspect-motion.mjs), and count-verified identity-preserving polish snapped onto the detected codebase system. Timing: on demand. Authority: report-only in wasm-audit; measured-polish preserves identity and locked design-system / DESIGN.md tokens. Cost: zero in unrelated sessions. Fit: complements qualitative 4-pass HTML design-review, 1-10 virtual-clock interface-polish, CSS/SVG surface-polish, and external-URL site-design-assessment."
+    },
+    {
+      "source": "unparalleled",
+      "content": ".agents/skills/unparalleled/commands/intent.md as the typed /unparalleled intent",
+      "form": "command",
+      "targets": [
+        "design-reasoning"
+      ],
+      "command": "muiux-intent",
+      "reason": "Kept as muiux-intent: reading a raw design brief through the offline 11-axis intent model and existing-system detector is repeated at the start of new UI and website briefs."
+    },
+    {
+      "source": "unparalleled",
+      "content": ".agents/skills/unparalleled/commands/audit.md as the typed /unparalleled audit",
+      "form": "command",
+      "targets": [
+        "deterministic-design-audit"
+      ],
+      "command": "muiux-audit",
+      "reason": "Kept as muiux-audit: the report-only deterministic Rust/WASM and Playwright capture audit is run repeatedly across UI slices before shipping."
+    },
+    {
+      "source": "unparalleled",
+      "content": "The remaining /unparalleled subcommands (upgrade, polish, brandkit, palette, copy, motion, brief, review) as typed slash commands, and skill frontmatter trigger phrases",
+      "form": "dropped",
+      "targets": [],
+      "reason": "All eight procedures are carried in full as capability intents (design-reasoning, bespoke-website, deterministic-design-audit) and reached in natural language; omitting separate menu entries keeps the host slash menu parsimonious."
+    },
+    {
+      "source": "unparalleled",
+      "content": "Optional Claude Code UserPromptSubmit hook (lib/hook.js and scripts/structure-prompt.mjs automatic prompt rewriting)",
+      "form": "dropped",
+      "targets": [],
+      "reason": "An active UserPromptSubmit hook runs on every user prompt in every session, rewriting unrelated engineering or writing turns. Prompt handoff and intent reading stay on-demand inside design-reasoning, bespoke-app-ui and bespoke-website."
+    },
+    {
+      "source": "unparalleled",
+      "content": "packages/color-intelligence/** (Python Color Intelligence Layer + MCP server), packages/studio-*/** (in-browser Studio overlay, Chrome extension with SIL OFL-1.1 .woff2 fonts, and patch-writing MCP server), upstream npx installer/doctor CLI (bin/**, lib/**), Rust crate sources (packages/audit/src/**) and maintainer sync/test scripts",
+      "form": "dropped",
+      "targets": [],
+      "reason": "packages/color-intelligence/LICENSE alters Apache-2.0 Section 8 ('consequential damages' replaced with 'exemplary damages'), failing Muro's verbatim license-terms gate (ADR-0002, ADR-0005 INV-001); capabilities use the source's packaged Node Wada/contrast route or an externally installed color-intelligence CLI on PATH, registering zero session-wide MCP servers. Studio (OFL fonts + write-capable MCP server) is omitted by owner choice; Rust audit ships as prebuilt MIT unparalleled_audit.wasm; installer/maintainer files are intake-only or omitted."
     }
   ],
   "credentials": [
@@ -805,6 +882,26 @@
       ],
       "reason": "Carries the source's /fidelity (commands/fidelity.md), whose clone loop is run again after every rebuild until the score crosses the threshold.",
       "argument_hint": "<original-url> --clone <clone-url> [--min <score>]"
+    },
+    {
+      "name": "muiux-intent",
+      "description": "Read a design brief into 11 design axes, anti-cliche warnings, starting typography/spacing/motion parameters and font candidates, and detect any existing design system.",
+      "task": "Run the offline Unparalleled intent model (and existing design-system detector when inside a codebase) on the supplied brief, and report the 11 design axes, driving clauses, cliche warnings, starting parameters and font candidates in plain words. Ask for the brief if none was given.",
+      "capabilities": [
+        "design-reasoning"
+      ],
+      "reason": "Carries /unparalleled intent (commands/intent.md), repeated when starting or stress-testing a UI or website brief.",
+      "argument_hint": "<brief> [--kind website|ui]"
+    },
+    {
+      "name": "muiux-audit",
+      "description": "Run a report-only deterministic Rust/WASM and Playwright design audit across CSS, HTML, scripts and rendered viewports without changing any files.",
+      "task": "Run a report-only deterministic Unparalleled WASM audit (and Playwright viewport captures when a browser is available) against the target path or URL, respecting any detected codebase design system, and report the verdict, blocker/major/minor counts and top three visitor-impacting findings without modifying project files.",
+      "capabilities": [
+        "deterministic-design-audit"
+      ],
+      "reason": "Carries /unparalleled audit (commands/audit.md), run repeatedly to verify contrast, type scale, spacing rhythm, motion safety, WCAG 2.2 and copy.",
+      "argument_hint": "[path or url]"
     }
   ]
 }

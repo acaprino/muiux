@@ -11,7 +11,7 @@ intents: [{"id": "ui.brand-guidelines", "description": "Define or update brand v
 tools: [{"name":"file-access","purpose":"Read and write docs/brand-guidelines.md, inspect existing CSS/Tailwind token sources, and open packaged brand references and templates.","required":true},{"name":"shell","purpose":"Run the packaged Node.js brand helper scripts (inject-brand-context.cjs, sync-brand-to-tokens.cjs, validate-asset.cjs, extract-colors.cjs) from the project root.","required":false}]
 hooks: []
 conflicts: []
-reads: ["design_file", "palette", "typography", "site_design_handoff", "reference_design"]
+reads: ["design_file", "palette", "typography", "site_design_handoff", "reference_design", "design_reasoning_kit"]
 ---
 <!-- Modified by Muro; see LICENSES and NOTICE.md. -->
 
@@ -28,7 +28,7 @@ Keep the shell working directory at the **project root** when invoking scripts, 
    - Messaging pillars and positioning: `<BR>/references/messaging-framework.md`
    - Visual identity, colors, typography and logo rules: `<BR>/references/visual-identity.md`, `<BR>/references/color-palette-management.md`, `<BR>/references/typography-specifications.md`, `<BR>/references/logo-usage-rules.md`
    - Asset naming and folders: `<BR>/references/asset-organization.md`
-   Never invent unconfirmed brand rules or overwrite a confirmed project `DESIGN.md` (`design-file` owns `DESIGN.md`). A recorded `site_design_handoff` brand book of a site the user calls their own, or a recorded `reference_design` adapted from live references, is evidence of what the site shows: its values are proposals to confirm, not confirmed rules.
+   Never invent unconfirmed brand rules or overwrite a confirmed project `DESIGN.md` (`design-file` owns `DESIGN.md`). A recorded `site_design_handoff` brand book of a site the user calls their own, a recorded `reference_design` adapted from live references, or a recorded `design_reasoning_kit` (Sanzo Wada palette roles or 9-step brandkit specimen) is evidence or candidate data: its values are proposals to confirm, not confirmed rules.
 2. **Update brand guidelines & sync tokens** (`ui.brand-guidelines`, `<BR>/references/update.md`). Gather confirmed updates (theme, primary/secondary/accent names and hexes, brand mood), update `docs/brand-guidelines.md`, and run `node "<BR>/scripts/sync-brand-to-tokens.cjs"` only when token sync is requested or part of an explicit brand update.
    - **Token safety guard:** `sync-brand-to-tokens.cjs` stops if it detects existing `:root` custom properties, Tailwind v4 `@theme` variables, or Tailwind theme configs. Inspect the reported files first; never create a parallel token system beside them, and pass `--force` **only** when the user explicitly confirms replacing previously managed `assets/design-tokens.*` outputs.
    - Verify synced context with `node "<BR>/scripts/inject-brand-context.cjs" --json`.
@@ -73,5 +73,5 @@ Expected JSON shapes: `brand_guidelines` `{"path": "docs/brand-guidelines.md", "
   - `design-file` (beside): `DESIGN.md` owns engineering UI specification and CI token checks; `brand-identity` owns brand voice, messaging, logo governance and marketing assets.
   - `color-critique` (beside): measured OKLCH visual critique vs brand palette compliance here.
   - `ux-flows` (downstream): may read `brand_guidelines`.
-  - `site-design-handoff` and `reference-design` (complementary, upstream evidence): `reads` `site_design_handoff` and `reference_design`; a designlang brand book of the user's own site or an adapted reference-led system informs the guidelines written here; order it first, then this.
+  - `site-design-handoff`, `reference-design` and `design-reasoning` (complementary, upstream evidence): `reads` `site_design_handoff`, `reference_design` and `design_reasoning_kit`; a designlang brand book, an adapted reference-led system, or a 9-step Wada/brandkit specimen informs the guidelines written here; order it first, then this.
   - Evidence: `nextlevelbuilder/ui-ux-pro-max-skill@eceaaca4` (`.claude/skills/brand/**` and `.claude/skills/design-system/scripts/generate-tokens.cjs`), harmonized on 2026-11-30.
