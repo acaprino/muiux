@@ -745,6 +745,33 @@
       "targets": [],
       "content": "Global first-task trigger, dynamic CLI installation and telemetry, automatic approvals, agent setup, version reporting, extension workflows and embedded retrieval commands.",
       "reason": "Use the portable coordinator and pinned local reference paths. SKILL.md serves as intake evidence only. Standalone Chrome extension development is outside this intake. No new hooks, servers, background requests or session instructions."
+    },
+    {
+      "source": "shaders",
+      "form": "capability",
+      "targets": [
+        "shader-effects"
+      ],
+      "content": "Shaders v5.0.1. Compose, mask, animate, build custom WGSL and optimize Shaders effects. Load the packaged index only when choosing components. Use the existing editor connection when applicable, otherwise work in the project stack.",
+      "reason": "An effect can be edited directly. Newly commissioned material art supplies the still, base and mask before rendering. Keep the optional target dependency separate from the plugin. No global installation or editor registration."
+    },
+    {
+      "source": "custom-instructions/tactile-visual-assets/SKILL.md",
+      "form": "capability",
+      "targets": [
+        "tactile-visual-assets"
+      ],
+      "content": "Owner-provided Italian tactile-visual-assets, steps 1–5, formats, motion, playful variations, prompt controls and Gotchas. Handle Italian and English briefs.",
+      "reason": "Art direction, static artwork and lightweight animation stand alone. Transfer only the needed layers and constraints to WebGPU. The page and campaign owners keep their final layouts."
+    },
+    {
+      "source": "custom-instructions/tactile-visual-assets/references/presets-and-formats.md",
+      "form": "capability",
+      "targets": [
+        "tactile-visual-assets"
+      ],
+      "content": "MUIUX companion reconstructed from the supplied format and material matrix. Seven starting combinations, literal prompt boundaries, medium-specific checks and a worked example.",
+      "reason": "The pasted instructions reference a missing companion. Keep it adjacent to the unmodified original, label the reconstruction and load it only for the chosen asset."
     }
   ],
   "credentials": [
@@ -923,5 +950,13 @@
       "reason": "Carries /unparalleled audit (commands/audit.md), run repeatedly to verify contrast, type scale, spacing rhythm, motion safety, WCAG 2.2 and copy.",
       "argument_hint": "[path or url]"
     }
-  ]
+  ],
+  "custom_instructions": {
+    "digest": "b7b7c2e7a2b4154586dccc7f60cd2d3908293c1f0932980c904b92385d700709",
+    "files": {
+      "custom-instructions/tactile-visual-assets/SKILL.md": "9739a0f35b85b9a475ff6e9a85c325636c9c1b1bb707b3995c9a7f124f990058",
+      "custom-instructions/tactile-visual-assets/references/presets-and-formats.md": "38ff3676f33dd33b4891e24d78ca49557631828f164934909a577d93f004a93c"
+    },
+    "intake_only_paths": []
+  }
 }

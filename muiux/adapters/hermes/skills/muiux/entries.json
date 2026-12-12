@@ -83,7 +83,7 @@
     },
     {
       "name": "muiux-motion",
-      "description": "Use when specifying UI motion (durations, easing, choreography, reduced motion), diagnosing or fixing frustrating or unresponsive UI interactions (missing immediate feedback on touch, voice or input, unclear active/listening/pending states, perceived latency, or missing progressive/live partial updates), adding or reviewing interaction transitions and loading states in code (modals, drawers, popovers, toasts, icon swaps, async buttons), exporting a rendered animation file (MP4, GIF, WebM, Lottie), implementing GSAP ScrollTrigger or CSS scroll timelines, or auditing any scroll page (stuck pinned sections, sideways scroll, blank bands, broken media) at desktop/phone/reduced-motion checkpoints with Playwright. Not for whole scrollytelling sites (web design) or frame-by-frame screen polish.",
+      "description": "Use when specifying UI timing, easing, choreography and reduced motion, fixing missing immediate feedback, unclear active/listening/pending states, perceived latency or progressive updates, implementing or reviewing transitions and loading states, exporting a rendered animation file (MP4, GIF, WebM, Lottie), coding GSAP ScrollTrigger or CSS timelines, or auditing pinned sections, blank gaps and broken scroll media with Playwright. Exclude whole scroll sites, frame-by-frame polish and tactile or shader artwork.",
       "capabilities": [
         "motion-principles",
         "interaction-motion",
@@ -126,7 +126,7 @@
     },
     {
       "name": "muiux-brand",
-      "description": "Use when defining or updating brand voice, tone, messaging frameworks, logo rules, brand guidelines (docs/brand-guidelines.md) and managed brand token sync, auditing branded copy, marketing assets or image colors for brand consistency (also when materials only look or sound off-brand or unlike each other), or designing multi-format banners (social covers, display ads, campaign creatives, print banners, standalone hero visuals) in HTML/CSS across art directions. Generate or preview mobile app icon artwork or Google Play feature graphics with SnapAI, or configure its image providers. Not for engineering DESIGN.md specs (design-file), full websites (web-design), app screens or a brand book generated from a live URL (design language).",
+      "description": "Use when defining or auditing brand voice, messaging, logos, guidelines, brand assets or managed token sync, designing HTML/CSS campaign banners, social covers, ads and hero graphics, generating or previewing app icons or Google Play feature art with SnapAI, or configuring its providers. Tactile artwork uses bespoke craft. Exclude DESIGN.md, whole websites and live-site brand books.",
       "capabilities": [
         "brand-identity",
         "banner-design",
@@ -167,18 +167,22 @@
     },
     {
       "name": "muiux-bespoke-craft",
-      "description": "Use for 11-axis brief reads, Sanzo Wada palettes or 9-step brandkit specimens; data-dense app UIs (tables, charts, editors, or card-kit dashboards losing context); bespoke 2D/3D/Remotion sites or 5-line copy; and Rust/WASM audits or system-snapped polish.",
+      "description": "Use for 11-axis briefs, Sanzo Wada palettes, 9-step brandkits, data-dense app UIs, bespoke 2D/3D/Remotion sites, 5-line copy, Rust/WASM audits and measured polish. Also for tactile art (hero, bento, cutout, poster), material loops and Shaders WebGPU effects.",
       "capabilities": [
         "design-reasoning",
         "bespoke-app-ui",
         "bespoke-website",
-        "deterministic-design-audit"
+        "deterministic-design-audit",
+        "tactile-visual-assets",
+        "shader-effects"
       ],
       "absorbs": [
         "unparalleled",
         "unparalleled-skillset",
         "unparalleled-ui",
-        "unparalleled-website"
+        "unparalleled-website",
+        "tactile-visual-assets",
+        "shaders"
       ]
     }
   ]

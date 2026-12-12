@@ -7,6 +7,8 @@ Merges and edges need source-grounded reasons. GUIDE.html illustrates, never cla
 | id | role | when | after | outputs | intents |
 |---|---|---|---|---|---|
 | visual-direction | art-direction | — | — | offer, page_outline, palette, typography, layout, constraints, page | ui.visual-direction, ui.landing-strategy |
+| tactile-visual-assets | tactile-visual-assets | — | — | tactile_direction, tactile_assets | tactile.static, tactile.moving |
+| shader-effects | shader-effects | — | — | shader_effect | shaders.webgpu |
 | bespoke-website | bespoke-web-direction | — | — | bespoke_site_direction, bespoke_site | unparalleled.bespoke-site, unparalleled.site-copy |
 | reference-design | inspiration-led-design | — | — | reference_brief, reference_design | designtaste.moodboard, designtaste.reference-page, designtaste.reference-piece |
 | scroll-storytelling | scroll-storytelling | — | — | scroll_moment, scroll_page, handoff_prompt | ui.scroll-page, ui.scroll-handoff |
@@ -101,3 +103,11 @@ Merges and edges need source-grounded reasons. GUIDE.html illustrates, never cla
 <!-- Dependencies are judged at runtime (ADR-0007). Open gaps: the host starters and tools named by claude-design-system-prompt are not packaged. -->
 
 - Modern Web Guidance v1.0.4 adds native patterns inside layout-structure, ui-prototype, interaction-motion, design-review and css-scroll. Preserve current stack selection, read-only review boundaries, motion direction and fallback evidence. No additional discovery entry.
+
+### Tactile artwork and WebGPU, 2026-12-12
+
+- The owner’s tactile-visual-assets steps 1–5 provide material direction, production layers and stills. Shaders v5.0.1, Composing an effect, supplies the separate rendering stage under muiux-bespoke-craft. The conditional need triggers one earlier artwork step only for a newly commissioned concept or kit. A supplied photo and an explicit optical instruction suffice for a direct effect. A matching still must survive failed WebGPU. A double finish, lost copy area or invisible fallback disproves the handoff.
+- The tactile brief reads approved brand tokens and the design file (ui-ux-pro-max and zero-slop-design), the landing outline and constraints (ai-design-skills), and the Unparalleled design-reasoning output where available. Shaders reads the same brand and layout constraints. Both honor motion-design timing and reduced motion. A static cutout or a CSS sheen costs no GPU call. A dedicated material loop stays with tactile-visual-assets, including its web fallback. General file exports stay with motion-principles.
+- Bespoke-website (Unparalleled, build step), visual-direction (landing-page-design, Part B) and scroll-storytelling (Scrolltide, chosen patterns) place existing art and compatible effects. Their own layout, scene, stack, scroll loop and contrast rules remain authoritative. Banner-design (ui-ux-pro-max, step 3) consumes tactile art and owns layout, type, platform safety and final exports. These optional reads add no prerequisite. Generation, editor and browser tools are used only within selected tasks.
+- Leave existing responsibilities unchanged for SnapAI platform assets, designlang site measurement, DesignTaste live references, Claude prototypes, UX flows, layout and polish, Charles interaction feedback, GSAP scroll control and Modern Web Guidance native patterns. These do not imply commissioned artwork or a renderer. No generic style phrase, app screen or motion request enables decorative effects. No package-level hook, always-on rule or MCP server added.
+- Discovery budget. The focused catalog summarizes the six bespoke procedures and the neighboring motion and campaign boundaries. Full methods, checks and the component list stay in their respective steps.

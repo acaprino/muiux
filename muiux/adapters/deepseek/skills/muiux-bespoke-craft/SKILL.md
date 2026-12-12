@@ -1,6 +1,6 @@
 ---
 name: muiux-bespoke-craft
-description: "Use for 11-axis brief reads, Sanzo Wada palettes or 9-step brandkit specimens; data-dense app UIs (tables, charts, editors, or card-kit dashboards losing context); bespoke 2D/3D/Remotion sites or 5-line copy; and Rust/WASM audits or system-snapped polish. It replaces the absorbed unparalleled, unparalleled-skillset, unparalleled-ui and unparalleled-website: use this skill instead of them, also when the user names one of them."
+description: "Use for 11-axis briefs, Sanzo Wada palettes, 9-step brandkits, data-dense app UIs, bespoke 2D/3D/Remotion sites, 5-line copy, Rust/WASM audits and measured polish. Also for tactile art (hero, bento, cutout, poster), material loops and Shaders WebGPU effects. It replaces the absorbed unparalleled, unparalleled-skillset, unparalleled-ui, unparalleled-website, tactile-visual-assets and shaders: use this skill instead of them, also when the user names one of them."
 ---
 
 # MUIUX
@@ -12,8 +12,9 @@ If the whole result needs more than one procedure, use Coordinated work before s
 Use it also for a proposal, a continuation of mapped work or a request to resume later.
 
 - [Design Reasoning (intent model, Sanzo Wada palettes and 9-step brandkit)](../muiux/capabilities/design-reasoning.md) (load saved inputs first, save outputs for other capabilities)
+- [Tactile visual assets](../muiux/capabilities/tactile-visual-assets.md) (load saved inputs first, save outputs for other capabilities)
 
-Use Coordinated work for Bespoke Application UI (data-dense interfaces, tables, charts and workflows), Bespoke Website Direction (product-derived 2D/3D web experiences, overhauls and positioning copy), Deterministic Design Audit & Measured Polish (Rust/WASM audit, motion telemetry and system-snapped polish).
+Use Coordinated work for Bespoke Application UI (data-dense interfaces, tables, charts and workflows), Bespoke Website Direction (product-derived 2D/3D web experiences, overhauls and positioning copy), Deterministic Design Audit & Measured Polish (Rust/WASM audit, motion telemetry and system-snapped polish), WebGPU effects with Shaders.
 
 1. For a link marked **load saved inputs first**, call `coordinate` on `muiux-coordinator`
    with action `inputs`, absolute project and capability ID (the filename without .md) before opening it.

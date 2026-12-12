@@ -3,9 +3,9 @@
     "slug": "muiux",
     "name": "MUIUX",
     "command": "muiux",
-    "version": "0.0.13",
+    "version": "0.0.14",
     "language": "it",
-    "description": "Use when designing UX flows, screen maps, and wireframes; building websites, landing, bespoke 2D/3D, reference-led or scrollytelling pages, or data-dense app UIs; 11-axis brief intent reads, Sanzo Wada palettes, UI/UX laws, layout, accessibility, prototypes, or design options; brand guidelines, banners, app icons or Google Play feature graphics; measuring, grading or remixing live websites' design language with designlang; deterministic WASM audits, polishing, colour critique, DESIGN.md, Figma/FigCraft, interaction feedback, perceived latency, motion, GSAP, CSS scroll, or scroll QA; or when an interface feels off, card-heavy, confusing, cluttered, unresponsive, hard to read, generic, broken on small screens or unlike its design.",
+    "description": "Use when designing UX flows, screen maps, and wireframes; building websites, landing, bespoke 2D/3D, reference-led or scrollytelling pages, or data-dense app UIs; 11-axis brief intent reads, Sanzo Wada palettes, UI/UX laws, layout, accessibility, prototypes, or design options; tactile visual assets, material loops, Shaders WebGPU effects, brand guidelines, banners, app icons or Google Play feature graphics; measuring, grading or remixing live websites' design language with designlang; deterministic WASM audits, polishing, colour critique, DESIGN.md, Figma/FigCraft, interaction feedback, perceived latency, motion, GSAP, CSS scroll, or scroll QA; or when an interface feels off, card-heavy, confusing, cluttered, unresponsive, hard to read, generic, broken on small screens or unlike its design.",
     "replaces": [
       "landing-page-design",
       "figma-designer",
@@ -58,7 +58,9 @@
       "unparalleled",
       "unparalleled-skillset",
       "unparalleled-ui",
-      "unparalleled-website"
+      "unparalleled-website",
+      "tactile-visual-assets",
+      "shaders"
     ]
   },
   "stack": {
@@ -1362,6 +1364,42 @@
       ],
       "guide_license": "CC-BY-4.0",
       "guide_attribution": "https://github.com/GoogleChrome/modern-web-guidance/tree/583b65a74d801452949eee62242c1e432b804b1e/skills/modern-web-guidance/guides"
+    },
+    {
+      "id": "shaders",
+      "repo_url": "https://github.com/shader-effects-inc/shaders",
+      "commit": "2ec1d92664475defd215d264ad9a2b66e91e0853",
+      "pin": "release",
+      "release": "v5.0.1",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2026 Shader Effects Inc.",
+      "selected_paths": [
+        "skills/shaders/SKILL.md",
+        "skills/shaders/components.md"
+      ],
+      "excluded_paths": [
+        "packages/**",
+        "scripts/**"
+      ],
+      "runtime_deps": [
+        {
+          "name": "shaders",
+          "version": "5.0.1",
+          "license": "MIT",
+          "bundled": false
+        }
+      ],
+      "intake": {
+        "goal": "Compose, edit and optimize WebGPU effects in the target application using the Shaders library. Preserve existing framework choices, custom WGSL, optional connected canvas and code-only workflows. Keep the component index local and load it only on demand."
+      },
+      "omissions": [
+        {
+          "paths": [
+            "packages/shaders/scripts/generateSkillDocs.ts"
+          ],
+          "reason": "The comment in components.md credits the monorepo build-time generator. Both generated reference files are already selected at v5.0.1. No target project calls this generator."
+        }
+      ]
     }
   ]
 }

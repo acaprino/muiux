@@ -714,6 +714,70 @@
       ],
       "questions": [],
       "reason": "A differenza di ui-prototype (che produce un mockup HTML singolo), bespoke-app-ui ingegnerizza l'interfaccia applicativa nel codice del progetto rispettando i token esistenti."
+    },
+    {
+      "title": "Una famiglia di immagini per l’archivio",
+      "task": "Crea solo le immagini per la landing del nostro archivio scientifico. Una hero 21:9 con spazio per il testo a sinistra, tre bento e una lente PNG trasparente. Incisione botanica su carta e rame selettivo, senza scritte né animazioni.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "tactile-visual-assets",
+          "intent": "tactile.static",
+          "reason": "Conserva carta e rame tra panoramica, dettagli e scontorno. Verifica spazio per il titolo e bordi su due fondi."
+        }
+      ],
+      "questions": [],
+      "reason": "Il kit è statico e condivide la stessa finitura in più formati."
+    },
+    {
+      "title": "Correggere una maschera Shaders esistente",
+      "task": "Fix the existing shaders/react mask in Lens.tsx. The hidden circle is visible and the effect disappears on phones without WebGPU. Keep the approved art unchanged.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "shader-effects",
+          "intent": "shaders.webgpu",
+          "needs": [
+            {
+              "requires": "tactile-visual-assets",
+              "applies": false,
+              "reason": "Il componente e l’immagine esistono già. Correggi maschera e fallback senza rigenerare gli asset."
+            }
+          ],
+          "reason": "Il componente e l’immagine esistono già. Correggi maschera e fallback senza rigenerare gli asset."
+        }
+      ],
+      "questions": [],
+      "reason": "An existing component needs a mask fix and a still fallback."
+    },
+    {
+      "title": "Dalla trama al vetro interattivo",
+      "task": "Per la hero di un filtro eventi inventa una metafora materica, prepara la trama di base, la maschera e il fermo immagine. Poi realizza in Shaders WebGPU una lente in vetro cannettato che rifrange la trama al passaggio del cursore. Lascia libero il lato sinistro.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "tactile-visual-assets",
+          "intent": "tactile.moving",
+          "reason": "Prepara una matrice Jacquard su carta opaca, la zona libera, la maschera e uno stato statico leggibile."
+        },
+        {
+          "capability": "shader-effects",
+          "intent": "shaders.webgpu",
+          "needs": [
+            {
+              "requires": "tactile-visual-assets",
+              "applies": true,
+              "reason": "La lente necessita degli asset appena commissionati. Usa i livelli separati per la rifrazione e verifica il fermo immagine con movimento ridotto e senza WebGPU."
+            }
+          ],
+          "reason": "La lente necessita degli asset appena commissionati. Usa i livelli separati per la rifrazione e verifica il fermo immagine con movimento ridotto e senza WebGPU."
+        }
+      ],
+      "questions": [],
+      "reason": "La composizione richiede nuovi materiali prima della rifrazione in tempo reale."
     }
   ]
 }

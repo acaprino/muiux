@@ -5,11 +5,11 @@ when: "—"
 after: []
 outputs: ["banner_directions", "banner_assets"]
 checks: ["requirements_and_format_confirmed", "safe_zones_and_contrast_met", "brand_rules_not_invented", "export_verified_or_disclosed"]
-intents: [{"id":"ui.banner-design","description":"Design multi-format banners, social covers/headers, display ads, campaign creative assets, print banners or standalone hero visual assets across 2–3 art directions in HTML/CSS with exact platform dimensions, safe zones, contrast checks and optional PNG capture.","excludes":["Building a full company website or conversion landing page belongs to visual-direction.","Building a scroll-driven storytelling page or cinematic scroll hero belongs to scroll-storytelling.","Designing app screens or prototypes belongs to ui-prototype or wireframe.","Defining brand voice, messaging or brand guidelines belongs to brand-identity.","Video editing or full print prepress production are out of scope."]}]
+intents: [{"id": "ui.banner-design", "description": "Design multi-format banners, social covers/headers, display ads, campaign creative assets, print banners or standalone hero visual assets across 2–3 art directions in HTML/CSS with exact platform dimensions, safe zones, contrast checks and optional PNG capture.", "excludes": ["Building a full company website or conversion landing page belongs to visual-direction.", "Building a scroll-driven storytelling page or cinematic scroll hero belongs to scroll-storytelling.", "Designing app screens or prototypes belongs to ui-prototype or wireframe.", "Defining brand voice, messaging or brand guidelines belongs to brand-identity.", "Video editing or full print prepress production are out of scope.", "Tactile artwork alone uses tactile-visual-assets."]}]
 tools: [{"name":"file-access","purpose":"Read brand guidelines or supplied assets, open the packaged size/style reference, and write HTML/CSS banner files under assets/banners/{campaign}/.","required":true},{"name":"browser","purpose":"Preview HTML banners at exact target viewport dimensions and capture PNG exports when available.","required":false},{"name":"image-generation","purpose":"Optional authorized image generation for text-free background visuals or illustrations at the target aspect ratio when CSS visuals or user assets are not sufficient.","required":false},{"name":"image-inspection","purpose":"Inspect captured PNG exports for pixel dimensions, safe-zone cropping, font loading and visual hierarchy.","required":false}]
 hooks: []
 conflicts: []
-reads: ["brand_guidelines", "brand_tokens", "design_file", "palette", "typography"]
+reads: ["brand_guidelines", "brand_tokens", "design_file", "palette", "typography", "tactile_direction", "tactile_assets"]
 ---
 <!-- Modified by Muro; see LICENSES and NOTICE.md. -->
 <!-- Modified by Muro; see LICENSES and NOTICE.md. -->
@@ -23,6 +23,7 @@ Designs multi-format creative banners across social media, display ads, standalo
 1. **Gather Requirements** (`### Step 1: Gather Requirements`). Confirm purpose (social cover, display ad, hero visual, print or campaign asset), platform/exact pixel dimensions, content (headline, subtext, CTA, logo placement), existing brand inputs (read recorded `brand_guidelines`, `brand_tokens`, `design_file` or user-supplied files first), style preference and quantity (default: 3 art direction options).
 2. **Research & Art Direction** (`### Step 2: Research & Art Direction`). Open `<BD>/references/banner-sizes-and-styles.md` for exact target dimensions, safe zones, platform crop behavior and art-direction styles. Select 2–3 complementary art directions and state how each serves the banner's goal.
 3. **Design & Generate Options** (`### Step 3: Design & Generate Options`). For each art direction:
+   - Reuse the commissioned `tactile_assets` with the focal point and finish in `tactile_direction`. Crop within safe zones. Use the still for exports, keep headline, CTA and logo separate and build each requested campaign variant.
    - Build the banner in HTML/CSS at the exact target dimensions.
    - Respect design rules: critical content inside the central 70–80% safe zone; single CTA (bottom-right, min 44px height, action verb); max 2 fonts (`>= 32px` headline, `>= 16px` body); text contrast `>= 4.5:1`; text ratio under 20% for Meta/display ads; print banners specified for 300 DPI, CMYK and 3–5mm bleed.
    - Apply only verified/supplied brand logo, colors and typography (from `brand_guidelines`, `design_file` or user inputs); never invent brand rules.
@@ -67,3 +68,4 @@ Expected JSON shapes: `banner_directions` `{"directions": ["..."], "chosen": "..
   - `design-file`, `visual-direction` (upstream/beside): `reads` `design_file`, `palette` and `typography`; full landing pages stay in `visual-direction`.
   - `color-critique` (downstream): may critique banner colour harmony on request.
   - Evidence: `nextlevelbuilder/ui-ux-pro-max-skill@eceaaca4` (`.claude/skills/banner-design/SKILL.md`, `references/banner-sizes-and-styles.md`), harmonized on 2026-11-30.
+- Relations: Optional earlier tactile artwork supplies the illustration at step 3. The banner owns campaign formats and safe-zone exports.
