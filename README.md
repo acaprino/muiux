@@ -4,8 +4,14 @@ MUIUX is a standalone Design, UX, UI, motion and `DESIGN.md` skill package built
 [Muro](https://github.com/acaprino/muro), split out from
 [MPilot](https://github.com/acaprino/mpilot).
 
-It carries 41 on-demand capabilities across 11 entries from 15 pinned sources and has no
+It carries 41 on-demand capabilities across 11 entries from 16 pinned sources and has no
 package-specific session policy. Muro supplies discovery instructions.
+
+The existing motion, design review and product design entries use selected
+[Modern Web Guidance v1.0.4](https://github.com/GoogleChrome/modern-web-guidance/tree/v1.0.4)
+guides locally for native transitions, scroll timelines, adaptive layouts,
+prototype controls and accessibility. The guides are licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and the code under Apache-2.0.
 
 This repository is a plugin store. Its only source is one file, **`muiux.mp`**,
 MUIUX's Muro project: the package, its inputs at their pinned commits, the

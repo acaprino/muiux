@@ -115,6 +115,7 @@ def test_manifest_declares_a_mode_for_every_source():
         "scrolltide-ai-studio": ("release", "v1.0.0"),
         "snapai": ("release", "v1.0.0"),
         "designlang": ("release", "v13.4.1"),
+        "modern-web-guidance": ("release", "v1.0.4"),
         "motion-design": ("static", None),
         "gsap-scrolltrigger": ("static", None),
         "ai-design-skills": ("static", None),
@@ -185,10 +186,18 @@ def test_motion_principles_uses_source_tables():
     assert "Hover under 100ms" in body
 
 
-def test_css_scroll_states_it_has_no_upstream_source():
+def test_css_scroll_uses_the_pinned_web_guides_and_live_support_checks():
     body = CAPS["css-scroll"].body
     assert "Chromium 115" not in body
-    assert "No selected upstream source covers CSS scroll-driven animation" in body
+    source = next(s for s in json.loads((PACKAGE / "sources.json").read_text(encoding="utf-8"))["sources"]
+                  if s["id"] == "modern-web-guidance")
+    assert (source["pin"], source["release"], source["commit"]) == (
+        "release", "v1.0.4", "583b65a74d801452949eee62242c1e432b804b1e")
+    assert source["commit"] in body and "animation-range: entry" in body
+    for guide in ("ui-behaviors/scroll-entry-exit-effects", "ui-behaviors/parallax-scroll-effects",
+                  "ui-atoms/scroll-progress-indicator"):
+        assert f"{guide}.md" in body
+        assert (PACKAGE / "release" / "muiux" / "scripts" / source["id"] / "guides" / f"{guide}.md").is_file()
     for phrase in ("Firefox 113", "Safari 16.4"):
         assert phrase not in body, phrase
 
