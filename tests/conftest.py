@@ -41,3 +41,21 @@ def release(tmp_path_factory):
     from project_dir import PACKAGE
 
     return build_release(PACKAGE / "sources.json", PACKAGE, tmp_path_factory.mktemp("release") / "out")
+
+
+@pytest.fixture
+def coordinator(tmp_path):
+    """Provide the catalog and its bound owner inputs to each isolated runtime."""
+    import shutil
+    from muro.runtime import Coordinator
+    from project_dir import PACKAGE
+    from routing_helpers import copy_delivery, copy_prompts
+
+    package = tmp_path / "package"
+    package.mkdir()
+    shutil.copytree(PACKAGE / "capabilities", package / "capabilities")
+    for name in ("ROUTER.md", "sources.json"):
+        shutil.copy2(PACKAGE / name, package / name)
+    copy_delivery(package, PACKAGE)
+    copy_prompts(package)
+    return Coordinator(package, tmp_path / "consumer")

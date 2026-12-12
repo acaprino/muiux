@@ -7,7 +7,6 @@ and never evidence that a model understands a request or its negation.
 The bundled tool is never run here.
 """
 import json
-import shutil
 from pathlib import Path
 
 import pytest
@@ -15,8 +14,7 @@ import pytest
 from muro import parse_capabilities, parse_router
 from muro.delivery import validate_delivery
 from muro.entries import validate_entries
-from muro.runtime import Coordinator
-from routing_helpers import ROOT, decision
+from routing_helpers import decision
 
 
 from project_dir import PACKAGE  # the project file, unpacked
@@ -58,17 +56,6 @@ def catalog():
 
 def before_sources(cap):
     return cap.body.split("## Sources", 1)[0]
-
-
-@pytest.fixture
-def coordinator(tmp_path):
-    package = tmp_path / "package"
-    package.mkdir()
-    shutil.copytree(PACKAGE / "capabilities", package / "capabilities")
-    shutil.copytree(ROOT / "prompts", package / "prompts")
-    for name in ("ROUTER.md", "sources.json", "delivery.json"):
-        shutil.copy2(PACKAGE / name, package / name)
-    return Coordinator(package, tmp_path / "consumer")
 
 
 def test_manifest_pins_the_release_tag_and_separates_packaged_files_from_evidence():

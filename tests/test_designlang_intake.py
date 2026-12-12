@@ -8,13 +8,10 @@ often someone else's, so it never becomes the project's `design_tokens`, and `de
 DESIGN.md. Runtime selections are fixture decisions supplied by the tests, never a classifier.
 """
 import json
-import shutil
 
 import pytest
 
 from muro import parse_capabilities
-from muro.runtime import Coordinator
-from routing_helpers import ROOT
 
 from project_dir import PACKAGE  # the project file, unpacked
 
@@ -45,17 +42,6 @@ def catalog():
 
 def studio_needs(applies):
     return [{"requires": "site-design-extraction", "applies": applies, "reason": "Fixture judgment."}]
-
-
-@pytest.fixture
-def coordinator(tmp_path):
-    package = tmp_path / "package"
-    package.mkdir()
-    shutil.copytree(PACKAGE / "capabilities", package / "capabilities")
-    shutil.copytree(ROOT / "prompts", package / "prompts")
-    for name in ("ROUTER.md", "sources.json", "delivery.json"):
-        shutil.copy2(PACKAGE / name, package / name)
-    return Coordinator(package, tmp_path / "consumer")
 
 
 def propose(coordinator, task, selections):

@@ -4,7 +4,7 @@ import shutil
 import pytest
 
 from muro.runtime import Coordinator
-from routing_helpers import copy_prompts
+from routing_helpers import copy_delivery, copy_prompts
 
 from project_dir import PACKAGE  # the project file, unpacked
 
@@ -14,8 +14,9 @@ def package(tmp_path):
     target = tmp_path / "package"
     target.mkdir()
     shutil.copytree(PACKAGE / "capabilities", target / "capabilities")
-    for name in ("ROUTER.md", "sources.json", "delivery.json"):
+    for name in ("ROUTER.md", "sources.json"):
         shutil.copy2(PACKAGE / name, target / name)
+    copy_delivery(target, PACKAGE)
     copy_prompts(target)
     return target
 

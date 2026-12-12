@@ -29,8 +29,10 @@ def test_muiux_records_a_decision_for_every_source_and_carries_no_session_policy
     document = json.loads((MUIUX / "delivery.json").read_text(encoding="utf-8"))
     capabilities = parse_capabilities(MUIUX / "capabilities")
     assert validate_delivery(document, capabilities, {s["id"] for s in manifest["sources"]}) == []
-    assert {d["source"] for d in document["decisions"]} == {s["id"] for s in manifest["sources"]}
-    assert "always_on" not in document and "custom_instructions" not in document
+    inputs = set(document["custom_instructions"]["files"])
+    assert {d["source"] for d in document["decisions"]} == {s["id"] for s in manifest["sources"]} | inputs
+    assert {d["form"] for d in document["decisions"] if d["source"] in inputs} == {"capability"}
+    assert "always_on" not in document
 
 
 def test_muiux_entries_cover_everything_its_intake_absorbed():
@@ -116,6 +118,7 @@ def test_manifest_declares_a_mode_for_every_source():
         "snapai": ("release", "v1.0.0"),
         "designlang": ("release", "v13.4.1"),
         "modern-web-guidance": ("release", "v1.0.4"),
+        "shaders": ("release", "v5.0.1"),
         "motion-design": ("static", None),
         "gsap-scrolltrigger": ("static", None),
         "ai-design-skills": ("static", None),
@@ -456,3 +459,17 @@ def test_muiux_motion_discovery_covers_live_feedback_and_perceived_latency_compl
     assert routing["im-mobile-dictation-live-feedback"]["expect"]["selections"] == [
         {"capability": "interaction-motion", "intent": "ui.interaction-motion"}
     ]
+
+
+def test_bespoke_craft_stays_inline_with_optional_material_effects(tmp_path):
+    pkg = PACKAGE / "release" / "muiux" / "adapters" / "codex" / "skills" / "muiux"
+    project = tmp_path / "consumer"
+    project.mkdir()
+    out = run(pkg, project, "plan", "--compact", "--focus", "muiux-bespoke-craft",
+              "--task", "Prepara gli asset per la hero e applica una lente WebGPU.")
+    assert len(out.encode("utf-8")) < INLINE_LIMIT
+    catalog = {row["id"]: row for row in json.loads(out)["catalog"] if "id" in row}
+    assert catalog["shader-effects"]["needs"][0]["capability"] == "tactile-visual-assets"
+    assert {"tactile_direction", "tactile_assets"} <= set(catalog["shader-effects"]["reads"])
+    assert "shader_effect" in catalog["bespoke-website"]["reads"]
+    assert "shader_effect" not in catalog["bespoke-app-ui"]["reads"]

@@ -7,7 +7,7 @@ import pytest
 from project_dir import PACKAGE  # the project file, unpacked
 CAPABILITIES = sorted((PACKAGE / "capabilities").glob("*.md"))
 ALIAS = re.compile(r"`(<[A-Z]{2,3}>|\$[A-Z]{2,3})`(?: below)?(?: stands)? (?:is|for) `(<package_root>/scripts/[^`]+)`")
-NAMED = re.compile(r"<package_root>/scripts/([A-Za-z0-9_.{}*/-]+)")
+NAMED = re.compile(r"<package_root>/((?:scripts|custom-instructions)/[A-Za-z0-9_.{}*/-]+)")
 
 
 def packaged_paths(text):
@@ -17,7 +17,7 @@ def packaged_paths(text):
 
 
 def test_all_capabilities_are_covered():
-    assert len(CAPABILITIES) == 41
+    assert len(CAPABILITIES) == 43
 
 
 @pytest.mark.parametrize("path", CAPABILITIES, ids=lambda p: p.stem)
@@ -39,8 +39,8 @@ def test_every_packaged_original_a_body_names_is_in_the_release(release):
         for named in sorted(packaged_paths(path.read_text(encoding="utf-8"))):
             if any(mark in named for mark in "{}*<"):
                 continue
-            if not (release / "scripts" / named).exists():
-                missing.append(f"{path.stem}: scripts/{named}")
+            if not (release / named).exists():
+                missing.append(f"{path.stem}: {named}")
     assert not missing, missing
     assert (release / "scripts/claude-design-system-prompt/claude/system-prompt.md").is_file()
     # make-a-deck.md is intake-only (HTML decks moved to mxplain) and must not be shipped.

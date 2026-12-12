@@ -7,13 +7,10 @@ Pinned static at commit `48caf5d8` (MIT). Extracted into four on-demand capabili
 Section 8) and `packages/studio-*` (OFL fonts and write-capable MCP server) stay omitted.
 """
 import json
-import shutil
 
 import pytest
 
 from muro import parse_capabilities, parse_router
-from muro.runtime import Coordinator
-from routing_helpers import ROOT
 
 from project_dir import PACKAGE
 
@@ -31,17 +28,6 @@ def read_json(name):
 
 def catalog():
     return {cap.id: cap for cap in parse_capabilities(PACKAGE / "capabilities")}
-
-
-@pytest.fixture
-def coordinator(tmp_path):
-    package = tmp_path / "package"
-    package.mkdir()
-    shutil.copytree(PACKAGE / "capabilities", package / "capabilities")
-    shutil.copytree(ROOT / "prompts", package / "prompts")
-    for name in ("ROUTER.md", "sources.json", "delivery.json"):
-        shutil.copy2(PACKAGE / name, package / name)
-    return Coordinator(package, tmp_path / "consumer")
 
 
 def propose(coordinator, task, selections):
@@ -104,8 +90,8 @@ def test_capabilities_entry_and_typed_commands_are_coherent_and_carry_no_hooks_o
     assert {d["command"] for d in decisions if d["form"] == "command"} == {"muiux-intent", "muiux-audit"}
     assert "hooks" not in delivery and "mcp_servers" not in delivery and "server_review" not in delivery
     entries = {e["name"]: e for e in read_json("entries.json")["entries"]}
-    assert entries[ENTRY]["capabilities"] == list(CAPABILITIES)
-    assert set(entries[ENTRY]["absorbs"]) == REPLACES
+    assert entries[ENTRY]["capabilities"] == [*CAPABILITIES, "tactile-visual-assets", "shader-effects"]
+    assert set(entries[ENTRY]["absorbs"]) == REPLACES | {"tactile-visual-assets", "shaders"}
 
 
 def test_coexistence_links_and_conflicts_hold_at_runtime(coordinator):

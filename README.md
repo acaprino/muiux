@@ -4,8 +4,18 @@ MUIUX is a standalone Design, UX, UI, motion and `DESIGN.md` skill package built
 [Muro](https://github.com/acaprino/muro), split out from
 [MPilot](https://github.com/acaprino/mpilot).
 
-It carries 41 on-demand capabilities across 11 entries from 16 pinned sources and has no
-package-specific session policy. Muro supplies discovery instructions.
+It carries 43 on-demand capabilities across 11 entries, with 17 pinned sources
+and owner-supplied instructions. Muro supplies discovery instructions. MUIUX
+adds no package-specific session policy.
+
+The `muiux-bespoke-craft` entry covers tactile artwork and optional
+[Shaders v5.0.1](https://github.com/shader-effects-inc/shaders/tree/v5.0.1)
+WebGPU effects. For a refracting glass hero, `tactile-visual-assets` can prepare
+the base image, mask and still. Then `shader-effects` uses those layers for
+live refraction while the page keeps the headline and controls in HTML.
+Static art and lightweight SVG/CSS loops work independently. Existing shaders
+can be edited directly. The MIT-licensed skill and component index ship locally.
+Only projects using the renderer need the `shaders` dependency.
 
 The existing motion, design review and product design entries use selected
 [Modern Web Guidance v1.0.4](https://github.com/GoogleChrome/modern-web-guidance/tree/v1.0.4)

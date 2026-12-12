@@ -8,13 +8,10 @@ skill, its four reference documents and `scripts/extract-style.mjs` become one r
 is an optional tool rather than a session-wide plugin MCP server.
 """
 import json
-import shutil
 
 import pytest
 
 from muro import parse_capabilities, parse_router
-from muro.runtime import Coordinator
-from routing_helpers import ROOT
 
 from project_dir import PACKAGE  # the project file, unpacked
 
@@ -32,17 +29,6 @@ def read_json(name):
 
 def catalog():
     return {cap.id: cap for cap in parse_capabilities(PACKAGE / "capabilities")}
-
-
-@pytest.fixture
-def coordinator(tmp_path):
-    package = tmp_path / "package"
-    package.mkdir()
-    shutil.copytree(PACKAGE / "capabilities", package / "capabilities")
-    shutil.copytree(ROOT / "prompts", package / "prompts")
-    for name in ("ROUTER.md", "sources.json", "delivery.json"):
-        shutil.copy2(PACKAGE / name, package / name)
-    return Coordinator(package, tmp_path / "consumer")
 
 
 def propose(coordinator, task, selections):

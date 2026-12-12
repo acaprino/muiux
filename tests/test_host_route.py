@@ -211,3 +211,63 @@ def test_mapped_reading_supersedes_the_prior_direct_brief(start, status):
     assert submit(host, next_step)["mode"] == "completed"
     saved = host.coordinate(action="inputs", capability="bespoke-app-ui")["recorded_outputs"]
     assert saved.get("intent_read") == ("brief-v2" if status == "pass" else None)
+
+
+def test_tactile_kit_reaches_the_renderer_and_the_page(start):
+    case = next(c for c in ROUTING_CASES if c["id"] == "tactile-shaders-site-en")
+    host = start("codex")
+    step = plan(host, case)
+    kit = {"tactile_direction": "photoelastic fringes on matte ceramic, keep left third clear",
+           "tactile_assets": json.dumps({"base": "plate.png", "mask": "stress.svg", "still": "still.png"})}
+    assert (step["capability"], set(step["required_outputs"])) == ("tactile-visual-assets", set(kit))
+    for outputs, target in [(kit, "shader-effects"), ({"shader_effect": "StressLens.tsx"}, "bespoke-website")]:
+        checks = [{"name": check, "status": "pass", "evidence": "Integration fixture."} for check in step["checks"]]
+        step = host.coordinate(action="step", map_id=step["map_id"], capability=step["step_id"],
+                               payload={"outputs": outputs, "checks": checks})
+        assert step["capability"] == target
+        assert kit.items() <= step["recorded_outputs"].items()
+    resumed = host.coordinate(action="resume")
+    assert kit.items() <= resumed["recorded_outputs"].items()
+    assert resumed["recorded_outputs"]["shader_effect"] == "StressLens.tsx"
+    assert submit(host, resumed)["mode"] == "completed"
+
+
+def test_reuse_an_independently_saved_kit_without_a_new_artwork_step(start):
+    host = start("codex")
+    kit = {"tactile_direction": "fluted satin glass", "tactile_assets": "base.png, lens.svg, still.png"}
+    host.coordinate(action="record", direct=True, capability="tactile-visual-assets", payload=kit)
+    for consumer in ("shader-effects", "bespoke-website", "banner-design", "visual-direction", "scroll-storytelling"):
+        assert host.coordinate(action="inputs", capability=consumer)["recorded_outputs"] == kit
+    assert host.coordinate(action="inputs", capability="bespoke-app-ui")["recorded_outputs"] == {}
+    case = next(c for c in ROUTING_CASES if c["id"] == "shaders-edit-en")
+    request = host.coordinate(action="plan", task=case["task"], stack=[], focus=["shader-effects"])
+    effect = host.coordinate(action="plan", task=case["task"], stack=[], payload=decide(request, case))
+    assert effect["mode"] == "direct" and effect["recorded_outputs"] == kit
+
+
+@pytest.mark.parametrize(("case_id", "owner"), [
+    ("tactile-kit-it", "tactile-visual-assets"),
+    ("tactile-css-glint", "tactile-visual-assets"),
+    ("shaders-edit-en", "shader-effects"),
+    ("shaders-procedural-it", "shader-effects"),
+])
+def test_art_and_renderer_can_run_independently(start, case_id, owner):
+    case = next(c for c in ROUTING_CASES if c["id"] == case_id)
+    host = start("codex")
+    task = case["task"]
+    request = host.coordinate(action="plan", task=task, stack=[], focus=["muiux-bespoke-craft"])
+    result = host.coordinate(action="plan", task=task, stack=[], payload=decide(request, case))
+    assert (result["mode"], result["capability"]) == ("direct", owner)
+    if owner == "tactile-visual-assets":
+        assert ("motion_and_fallback" in result["checks"]) == (case_id == "tactile-css-glint")
+
+
+def test_a_required_kit_cannot_be_omitted_from_the_webgpu_plan(start):
+    case = next(c for c in ROUTING_CASES if c["id"] == "tactile-to-shaders-it")
+    host = start("codex")
+    task = case["task"]
+    request = host.coordinate(action="plan", task=task, stack=[], focus=["muiux-bespoke-craft"])
+    decision = decide(request, case)
+    decision["selections"] = decision["selections"][1:]
+    error = host.refused(action="plan", task=task, stack=[], payload=decision)
+    assert "tactile-visual-assets" in error

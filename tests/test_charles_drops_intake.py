@@ -8,15 +8,13 @@ only. Runtime selections are explicit host-AI response fixtures, never a classif
 that a model understands a request or its negation.
 """
 import json
-import shutil
 from pathlib import Path
 
 import pytest
 
 from muro import parse_capabilities, parse_router
 from muro.entries import validate_entries
-from muro.runtime import Coordinator
-from routing_helpers import ROOT, decision
+from routing_helpers import decision
 
 
 from project_dir import PACKAGE  # the project file, unpacked
@@ -48,17 +46,6 @@ def before_sources(cap):
     return cap.body.split("## Sources", 1)[0]
 
 
-@pytest.fixture
-def coordinator(tmp_path):
-    package = tmp_path / "package"
-    package.mkdir()
-    shutil.copytree(PACKAGE / "capabilities", package / "capabilities")
-    shutil.copytree(ROOT / "prompts", package / "prompts")
-    for name in ("ROUTER.md", "sources.json", "delivery.json"):
-        shutil.copy2(PACKAGE / name, package / name)
-    return Coordinator(package, tmp_path / "consumer")
-
-
 def test_the_same_source_selects_the_three_skills_and_leaves_the_rest_of_the_shelf_out():
     manifest = read_json("sources.json")
     src = next(source for source in manifest["sources"] if source["id"] == SOURCE)
@@ -71,7 +58,7 @@ def test_the_same_source_selects_the_three_skills_and_leaves_the_rest_of_the_she
         assert left_out in src["excluded_paths"], left_out
     assert "media_paths" not in src and "intake_only_paths" not in src
     assert {"charles-design-laws", "charles-design-tips", "charles-ux-animation"} <= set(manifest["plugin"]["replaces"])
-    assert len(manifest["sources"]) == 16
+    assert len(manifest["sources"]) == 17
 
 
 @pytest.mark.parametrize("capability", sorted(CAPS))

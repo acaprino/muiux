@@ -1,29 +1,14 @@
 """Integration contract for UI UX Pro Max (design-guidance, brand-identity and banner-design)."""
 import json
-import shutil
 from pathlib import Path
-
-import pytest
 
 from muro import check_sources, parse_capabilities, parse_router
 from muro.delivery import validate_delivery
 from muro.entries import validate_entries
-from muro.runtime import Coordinator
-from routing_helpers import ROOT, decision
+from routing_helpers import decision
 
 from project_dir import PACKAGE  # the project file, unpacked
 COMMIT = "6bebbb93e759b849b259e86804f1b281aacd3ddc"
-
-
-@pytest.fixture
-def coordinator(tmp_path):
-    package = tmp_path / "package"
-    package.mkdir()
-    shutil.copytree(PACKAGE / "capabilities", package / "capabilities")
-    shutil.copytree(ROOT / "prompts", package / "prompts")
-    for name in ("ROUTER.md", "sources.json", "delivery.json"):
-        shutil.copy2(PACKAGE / name, package / name)
-    return Coordinator(package, tmp_path / "consumer")
 
 
 def test_ui_ux_pro_max_manifest_is_mit_and_scoped():
