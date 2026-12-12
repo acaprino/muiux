@@ -14,6 +14,7 @@ checks: ["single_primary_action", "proof_supported", "palette_applied", "typogra
 intent_checks: {"ui.visual-direction": ["single_primary_action", "proof_supported", "palette_applied", "typography_consistent", "visual_system_met", "states_and_ship_met", "mobile_checked"], "ui.landing-strategy": ["single_primary_action", "proof_supported"]}
 check_conditions: {"single_primary_action": "The target is a landing page, including a strategy-only request. A company website page serving several intents is not a single-offer landing page.", "palette_applied": "A page is built: the request did not stop at the recorded direction.", "typography_consistent": "A page is built: the request did not stop at the recorded direction.", "visual_system_met": "A page is built: the request did not stop at the direction.", "states_and_ship_met": "A page is built: the request did not stop at the direction.", "mobile_checked": "A page is built: the request did not stop at the direction."}
 ---
+<!-- Modified by Muro; see LICENSES and NOTICE.md. -->
 # Visual Direction (landing page and website)
 
 Plans, writes, builds and checks a landing page, a marketing site or a company website page the way the pinned landing-page-design does: its Part A decides what the page says and how it is structured, its Part B is the visual system every visual value resolves through, and the page is built section by section. `<LP>` below stands for `<package_root>/scripts/ai-design-skills/skills/landing-page-design`.

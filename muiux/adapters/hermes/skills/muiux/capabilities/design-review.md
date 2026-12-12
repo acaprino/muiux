@@ -13,12 +13,17 @@ hooks: []
 conflicts: []
 reads: ["aesthetic_direction", "palette", "typography", "constraints", "design_tokens", "motion-spec", "reduced-motion", "design_file"]
 ---
+<!-- Modified by Muro; see LICENSES and NOTICE.md. -->
 
 # Design Review (audit and fix)
 
 Reviews a design the host can read and edit (HTML, CSS, script or component markup) and fixes what it finds: one pass when the user asks for one, all four as the last gate before delivery. `<CD>` below stands for `<package_root>/scripts/claude-design-system-prompt/claude/skills`. Each pass has its full version in one file there; open the file of a pass when that pass runs, and no other. The file wins where this body differs, except for the changes listed in the Sources section.
 
 ## Behavior
+
+Resolve `$MW` from the returned `package_root` as `<package_root>/scripts/modern-web-guidance/guides`. Open only the relevant local sections below. Ignore installation and retrieval commands in examples. Check dated support advice against project targets and current MDN or Baseline data. Keep a working base path if support is uncertain. Use experimental APIs only by explicit opt-in.
+
+Within the accessibility pass use `$MW/accessibility/accessibility.md` for semantics and keyboard behavior. For forms use `$MW/accessibility/accessible-error-announcement.md`. Synchronize visual errors with invalid state and associated text, preserve existing descriptions, avoid duplicate announcements and focus the first invalid field or summary after a failed submit. Check pristine, invalid and corrected states. For generated content use `$MW/accessibility/accessible-generated-content.md` and inspect accessible names. For scaling consult `$MW/accessibility/respect-os-text-scale.md`, check zoom and enlarged text for clipping. Distinguish inspection of the accessibility tree from actual screen reader testing.
 
 1. **Fix the surface.** Review the file the user just edited, finished or asked about; failing that, the most recently modified design file (generic-look pass: the files modified this session; polish pass: the project's main deliverable); if unclear, ask. Read it end to end with the styles, tokens and components it references, so that actual values resolve. Note the medium (slide, page, mobile, dashboard: the rules vary by it), the framework, any stated constraints and, for a polish pass, the deployment context (internal, customer-facing, marketing). The accessibility level is WCAG AA by default. A polish pass on a design clearly mid-flight (broken layout, missing sections, placeholder content still being iterated) says so and asks whether to polish now or after the structure settles.
 2. **Review for coverage.** Report every issue found, including uncertain, borderline and low-severity ones, each with its location and a confidence and a severity estimate; nothing is filtered at this stage. Run the pass of the selected intent, or all four for `ui.polish-pass` (`<CD>/polish-pass.md`, `## Phase 2: Launch four review agents in parallel`, lists what each covers):
@@ -60,7 +65,7 @@ Expected JSON shapes: `review_findings` `{"passes": [], "findings": [], "readine
 - **every_finding_located_and_rated**: each finding names its location, severity and confidence.
 - **blockers_fixed**: no accessibility failure remains, or each remaining one is listed with the reason.
 - **recorded_system_respected**: no value of a recorded direction, palette, tokens, project design file or client brand was changed; conflicts with it are reported.
-- **fixes_rechecked**: contrast, focus rings and the primary action were checked again after the fixes.
+- **fixes_rechecked**: contrast, focus rings and the primary action were checked again after the fixes. For accessibility changes record keyboard or error recovery results and identify any unverified assistive technology behavior.
 - **unverified_items_disclosed**: what could not be measured or operated without a browser is named as not tested.
 
 ## Sources
@@ -91,3 +96,7 @@ Expected JSON shapes: `review_findings` `{"passes": [], "findings": [], "readine
   - `deterministic-design-audit` (beside / complementary): runs the offline Rust/WASM static + Playwright capture parser (`audit.mjs`) and `inspect-motion.mjs` telemetry for report-only counts or system-snapped measured polish, whereas `design-review` runs 4 qualitative LLM passes and edits HTML in place.
   - `site-design-assessment` (beside): a designlang grade scores a live site's system and fixes nothing; this audits and fixes HTML. Both can run in one task (grade, then review the user's pages); no data flow.
   - Evidence: the `Source:` and `Harmonized by:` records of this section and of each neighbour named here, with the bodies' boundary lines; updated 2026-11-30 with `surface-polish` (`better-ui`).
+
+- Source: modern-web-guidance (GoogleChrome/modern-web-guidance@583b65a74d801452949eee62242c1e432b804b1e, release v1.0.4). [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance/tree/583b65a74d801452949eee62242c1e432b804b1e/skills/modern-web-guidance/guides) by GoogleChrome and contributors. Local guides reproduced under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), code under Apache-2.0. Original credits including MDN and standards bodies in `<package_root>/scripts/modern-web-guidance/README.md`, License. This workflow adapts the method and keeps the original guide files intact.
+- Relations: These checks support ui.accessibility-audit and the accessibility portion of ui.polish-pass. The existing severity and fix workflow owns the findings. Other review passes remain independent.
+- Changes for coexistence (ADR-0017): these references supplement the named step on demand. Existing modes, tokens, visual hierarchy and motion constraints win. No new trigger, CLI, external requests for guide content or session policy.

@@ -12,6 +12,7 @@ after: []
 outputs: ["foundations", "component_map", "screen_plan"]
 checks: ["foundations_bound", "states_complete", "contrast_checked", "responsive_checked"]
 ---
+<!-- Modified by Muro; see LICENSES and NOTICE.md. -->
 
 # Canvas Design
 

@@ -15,6 +15,7 @@ conflicts: ["aesthetic-direction"]
 reads: ["design_file", "offer", "page_outline"]
 ---
 <!-- Modified by Muro; see LICENSES and NOTICE.md. -->
+<!-- Modified by Muro; see LICENSES and NOTICE.md. -->
 
 # Reference-Led Design (inspiration moodboards, reference pages and borrowed pieces)
 

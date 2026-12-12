@@ -13,6 +13,7 @@ hooks: []
 conflicts: []
 reads: ["design_file", "design_tokens", "palette", "typography", "aesthetic_direction", "constraints", "design_candidates", "stack_guidance", "ux_handoff", "screen_map"]
 ---
+<!-- Modified by Muro; see LICENSES and NOTICE.md. -->
 
 # UX Laws (design, build and review a screen or a flow)
 

@@ -12,6 +12,7 @@ outputs: ["code-patch", "scroll-verified"]
 checks: ["scroll_timeline_accurate", "pin_stable_css", "unsupported_browsers_static", "reduced_motion_disables_animation", "no_js_required"]
 check_conditions: {"pin_stable_css": "The requested scroll behavior uses a sticky element for pinning. A reveal or progress animation with no pinned element does not have a pin to test."}
 ---
+<!-- Modified by Muro; see LICENSES and NOTICE.md. -->
 
 # CSS Scroll Animation (No-JS Variant)
 
@@ -19,16 +20,20 @@ Implements scroll-driven animation in pure CSS with scroll and view timelines, f
 
 ## Behavior
 
-The CSS method is this package's own and has no packaged original. Only the motion limits in Specifics come from a source, motion-design; for them the packaged original wins where this body differs, except for the changes listed in the Sources section under "Changes for coexistence".
+Modern Web Guidance supplies CSS timeline techniques. The recorded motion specification and motion-design limits in Specifics govern choreography. The relevant packaged original wins within its scope, subject to the coexistence decisions below.
+
+Resolve `$MW` from the returned `package_root` as `<package_root>/scripts/modern-web-guidance/guides`. Open only the relevant local sections below. Ignore installation and retrieval commands in examples. Check dated support advice against project targets and current MDN or Baseline data. Keep a working base path if support is uncertain. Use experimental APIs only by explicit opt-in.
+
+Before writing CSS open `$MW/ui-behaviors/scroll-entry-exit-effects.md` for reveals, `$MW/ui-atoms/scroll-progress-indicator.md` for a progress indicator or `$MW/ui-behaviors/parallax-scroll-effects.md` for depth. For a named view timeline outside its ancestor chain, scope it at a common ancestor. Use explicit layer offsets if sibling functions are unavailable. Keep essential information available without animation.
 
 1. **Read the behavior.** If `recorded_outputs` (or `<state_dir>/map.md ## Outputs`) holds `motion-spec` and `reduced-motion`, implement their scroll-linked rows. Otherwise implement the behavior the user stated. Do not invent a choreography the user did not ask for.
 2. **Check support** for `animation-timeline` in the project's target browsers against current MDN or caniuse data; do not rely on remembered version numbers.
-3. **Write the CSS.**
+3. **Write the CSS.** Declare `animation-timeline` and `animation-range` after any `animation` shorthand so it cannot reset them. Prefer transform and opacity. Check the actual scroll container and axis.
    - A `@keyframes` rule for each scroll-linked element.
    - `animation-timeline: scroll(...)` for progress through a scroll container, or `view()` for an element crossing the viewport; `animation-range` limits the active part of the scroll.
    - Timing function from the motion specification; linear only where the progress must track the scroll position one to one.
    - Pin-like behavior with `position: sticky` on a wrapper whose height sets the scroll range. True pinning with spacing needs JavaScript and is outside this variant.
-4. **Fallback.** Put the scroll-driven rules inside `@supports (animation-timeline: scroll())`, so unsupported browsers show the static, finished state.
+4. **Fallback.** Start with visible content at rest. Gate only the enhancement with the actual features used, such as `@supports (animation-timeline: scroll())` for scroll progress or `@supports ((animation-timeline: view()) and (animation-range: entry))` for a ranged reveal. Disable the effect if its required subset is unavailable.
 5. **Reduced motion.** Under `@media (prefers-reduced-motion: reduce)` remove the scroll-driven animations (`animation: none`) and apply the recorded `reduced-motion` alternative.
 6. **Verify** in a supporting browser and one without support, then with reduced motion on.
 7. **Record** for the handoff below:
@@ -52,7 +57,7 @@ Expected JSON shapes: `code-patch` `{"files_changed": ["..."], "timelines": ["..
 
 ## Checks
 
-- **scroll_timeline_accurate**: in a supporting browser the animation progress follows the declared scroll or view range.
+- **scroll_timeline_accurate**: in a supporting browser the animation progress follows the declared scroll or view range. Confirm progress follows the intended scroller after shorthand expansion.
 - **pin_stable_css**: sticky elements stay in place through their range with no layout jump.
 - **unsupported_browsers_static**: in a browser without `animation-timeline` support the page shows a usable static state.
 - **reduced_motion_disables_animation**: under `prefers-reduced-motion: reduce` no scroll-driven animation runs.
@@ -60,7 +65,7 @@ Expected JSON shapes: `code-patch` `{"files_changed": ["..."], "timelines": ["..
 
 ## Sources
 
-- No selected upstream source covers CSS scroll-driven animation. This variant is Muro-authored, kept from the original architecture (ADR-0002, the CSS-only alternative to GSAP), and its CSS method is general platform knowledge, not extracted from a pinned skill.
+- The original CSS-only alternative to GSAP (ADR-0002) now uses the selected scroll timeline, progress and parallax guides. Keep the existing stack selection and no-JavaScript contract.
 - Source: motion-design (LottieFiles/motion-design-skill@d77a9fc8) — only the limits in Specifics: `patterns/ambient-continuous.md` (scroll-driven displacement, mobile, text parallax), `director/context-adaptation.md` (parallax on mobile and under reduced motion) and `SKILL.md` Quality Rules (linear only for spinners and progress bars), packaged under `<package_root>/scripts/motion-design/`. It does not describe `animation-timeline` or any CSS method.
 - Changes for coexistence (ADR-0017):
   - The source allows linear "only for spinners, progress bars"; step 3 also allows it where progress must track the scroll position one to one. motion-design does not address timing on a scroll timeline, and the source of the other `scroll-code` variant (gsap-scrolltrigger) requires `ease: "none"` on a horizontal-scroll tween because any other ease "breaks the 1:1 scroll-to-position mapping": this method follows the one-to-one mapping there and the motion-design rule everywhere else.
@@ -68,11 +73,14 @@ Expected JSON shapes: `code-patch` `{"files_changed": ["..."], "timelines": ["..
   - Check scope (2026-11-20): `pin_stable_css` is conditional on the requested behavior actually using sticky pinning; no pin is added merely to satisfy a check.
 - Runtime dependency: none.
 - Hooks: none.
-- Open gap: a maintained upstream source for CSS scroll-driven animation would replace this Muro-authored method; choosing one is the owner's decision.
 - Harmonized by: prompts/harmonizer.md (2026-11-10 re-harmonization) — no prerequisite, as for the GSAP variant. The earlier browser version list and easing curves were not source-grounded and are replaced by a live support check and the motion specification.
 - Relations:
   - `gsap-scrolltrigger` (symmetric, stack variants of one outcome): `conflicts`.
   - `scroll-storytelling` (symmetric, exclusive engine): declared in that capability's `conflicts`.
   - `scroll-checkpoint-audit` (complementary, downstream): it reads `code-patch` and `scroll-verified`.
-  - `motion-principles` (complementary, upstream): `reads`. No upstream source of its own (Muro-authored).
+  - `motion-principles` (complementary, upstream): `reads`.
   - Evidence: the `Source:` and `Harmonized by:` records of this section and of each neighbour named here, with the bodies' boundary lines; the study of 2026-11-29 read every pair of sources from those records and reopened source files only where Antigravity or a new link touched them.
+
+- Source: modern-web-guidance (GoogleChrome/modern-web-guidance@583b65a74d801452949eee62242c1e432b804b1e, release v1.0.4). [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance/tree/583b65a74d801452949eee62242c1e432b804b1e/skills/modern-web-guidance/guides) by GoogleChrome and contributors. Local guides reproduced under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), code under Apache-2.0. Original credits including MDN and standards bodies in `<package_root>/scripts/modern-web-guidance/README.md`, License. This workflow adapts the method and keeps the original guide files intact.
+- Relations: The three guides supply the CSS-only implementation of ui.scroll-animation. Keep GSAP as the other stack variant and pass browser results on to scroll-checkpoint-audit.
+- Changes for coexistence (ADR-0017): these references supplement the named step on demand. Existing modes, tokens, visual hierarchy and motion constraints win. No new trigger, CLI, external requests for guide content or session policy.

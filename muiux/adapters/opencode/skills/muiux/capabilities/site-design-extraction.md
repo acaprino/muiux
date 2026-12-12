@@ -11,6 +11,7 @@ tools: [{"name": "designlang-cli", "purpose": "Run npx designlang@13.4.1 <url> o
 hooks: []
 conflicts: []
 ---
+<!-- Modified by Muro; see LICENSES and NOTICE.md. -->
 
 # Site Design Extraction (designlang)
 

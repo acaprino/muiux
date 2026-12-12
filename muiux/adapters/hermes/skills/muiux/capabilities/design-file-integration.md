@@ -14,6 +14,7 @@ hooks: []
 conflicts: []
 reads: ["design_file"]
 ---
+<!-- Modified by Muro; see LICENSES and NOTICE.md. -->
 
 # Design File Integration (token export and code checks)
 

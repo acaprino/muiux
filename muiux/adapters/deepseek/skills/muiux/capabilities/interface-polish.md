@@ -14,6 +14,7 @@ hooks: []
 conflicts: []
 reads: ["motion-spec", "reduced-motion", "design_file", "design_tokens", "palette", "typography", "aesthetic_direction", "constraints"]
 ---
+<!-- Modified by Muro; see LICENSES and NOTICE.md. -->
 
 # Interface Polish (score, fix, verify frame by frame)
 

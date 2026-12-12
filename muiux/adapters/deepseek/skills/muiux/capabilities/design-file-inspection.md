@@ -12,6 +12,7 @@ hooks: []
 conflicts: []
 reads: ["design_file", "design_brief", "design_application"]
 ---
+<!-- Modified by Muro; see LICENSES and NOTICE.md. -->
 
 # Design File Inspection (file review, interface drift, accessibility)
 

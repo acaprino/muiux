@@ -13,6 +13,7 @@ hooks: []
 conflicts: []
 reads: ["site_design_language"]
 ---
+<!-- Modified by Muro; see LICENSES and NOTICE.md. -->
 
 # Design Fidelity (designlang verify, fidelity, gallery)
 

@@ -12,6 +12,7 @@ hooks: []
 conflicts: ["visual-direction"]
 reads: ["design_candidates"]
 ---
+<!-- Modified by Muro; see LICENSES and NOTICE.md. -->
 
 # Aesthetic Direction (no brand, any HTML design)
 

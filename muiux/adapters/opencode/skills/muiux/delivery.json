@@ -725,6 +725,26 @@
       "form": "dropped",
       "targets": [],
       "reason": "packages/color-intelligence/LICENSE alters Apache-2.0 Section 8 ('consequential damages' replaced with 'exemplary damages'), failing Muro's verbatim license-terms gate (ADR-0002, ADR-0005 INV-001); capabilities use the source's packaged Node Wada/contrast route or an externally installed color-intelligence CLI on PATH, registering zero session-wide MCP servers. Studio (OFL fonts + write-capable MCP server) is omitted by owner choice; Rust audit ships as prebuilt MIT unparalleled_audit.wasm; installer/maintainer files are intake-only or omitted."
+    },
+    {
+      "source": "modern-web-guidance",
+      "form": "capability",
+      "targets": [
+        "interaction-motion",
+        "css-scroll",
+        "layout-structure",
+        "ui-prototype",
+        "design-review"
+      ],
+      "content": "Enrich existing layout, interaction, CSS scroll, prototype and accessibility work with native browser techniques and verification. Keep the project's visual system, motion rules and the current boundaries between advising, reviewing and editing. Runtime references in scripts/modern-web-guidance/guides/. Modern Web Guidance by GoogleChrome and contributors. Code under Apache-2.0. Guides under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). See README.md, License, for MDN and standards credits.",
+      "reason": "Use local Modern Web Guidance v1.0.4 references for native interaction motion, CSS scroll timelines, container-aware layouts, prototype forms and accessibility checks. Keep review and implementation modes separate. Only the selected step opens relevant originals. Source support tables describe a snapshot. Recheck compatibility for the actual targets."
+    },
+    {
+      "source": "modern-web-guidance",
+      "form": "dropped",
+      "targets": [],
+      "content": "Global first-task trigger, dynamic CLI installation and telemetry, automatic approvals, agent setup, version reporting, extension workflows and embedded retrieval commands.",
+      "reason": "Use the portable coordinator and pinned local reference paths. SKILL.md serves as intake evidence only. Standalone Chrome extension development is outside this intake. No new hooks, servers, background requests or session instructions."
     }
   ],
   "credentials": [

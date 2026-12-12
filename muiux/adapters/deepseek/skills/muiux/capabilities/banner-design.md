@@ -12,6 +12,7 @@ conflicts: []
 reads: ["brand_guidelines", "brand_tokens", "design_file", "palette", "typography"]
 ---
 <!-- Modified by Muro; see LICENSES and NOTICE.md. -->
+<!-- Modified by Muro; see LICENSES and NOTICE.md. -->
 
 # Banner Design (multi-format social, ads, hero and print banners)
 

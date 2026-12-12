@@ -13,6 +13,7 @@ hooks: []
 conflicts: []
 reads: ["aesthetic_direction", "palette", "typography", "constraints", "design_tokens", "prototype_file", "design_file"]
 ---
+<!-- Modified by Muro; see LICENSES and NOTICE.md. -->
 
 # Design Options (hi-fi variations and tweak controls)
 

@@ -13,6 +13,7 @@ hooks: []
 conflicts: []
 reads: ["design_file", "design_tokens", "palette", "typography", "aesthetic_direction", "constraints", "design_candidates", "stack_guidance"]
 ---
+<!-- Modified by Muro; see LICENSES and NOTICE.md. -->
 
 # Design Tips (twenty practical checks, build and review)
 

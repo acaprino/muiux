@@ -12,6 +12,7 @@ hooks: []
 conflicts: []
 reads: ["design_file"]
 ---
+<!-- Modified by Muro; see LICENSES and NOTICE.md. -->
 
 # Design File Apply (interface changes from DESIGN.md)
 

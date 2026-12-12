@@ -13,12 +13,17 @@ hooks: []
 conflicts: []
 reads: ["design_file", "design_tokens", "layout", "constraints"]
 ---
+<!-- Modified by Muro; see LICENSES and NOTICE.md. -->
 
 # Layout Structure (build, repair and review)
 
 Sets how an interface is grouped, aligned, ordered and made to adapt, then stress-tests the result by resizing, translating and mirroring it. The method is `<package_root>/scripts/better-layout/SKILL.source.md`; recipes are in `grouping-and-alignment.md` and `spacing-and-adaptivity.md` beside it, the report format in `reporting.md`. Open a packaged original only at the section a step names. The original is the full version and wins where this body differs, except for the changes listed in the Sources section.
 
 ## Behavior
+
+Resolve `$MW` from the returned `package_root` as `<package_root>/scripts/modern-web-guidance/guides`. Open only the relevant local sections below. Ignore installation and retrieval commands in examples. Check dated support advice against project targets and current MDN or Baseline data. Keep a working base path if support is uncertain. Use experimental APIs only by explicit opt-in.
+
+For an adaptive component consult `$MW/css/size-aware-styling.md` and `$MW/css/css-layout.md`. Place inline-size containment on an appropriate ancestor, query a descendant and vary the parent width independently of the viewport. For page-wide breakpoints open `$MW/css/responsive-design.md`. For data tables use `$MW/ui-atoms/responsive-table.md`, preserve programmatic header associations and full cell values, and test the scroll region and sticky headers at zoom. Keep generated labels supplementary. During review, describe failures and proposed repairs without edits.
 
 1. **Read the surface.** Take the file or component the user names; failing that, the most recently modified interface file; if unclear, ask. Read it with the styles, tokens and components it references. Write every fix in the project's own styling system, never a second one beside it. The numbers below apply only where the project has no spacing scale or density system; where it has one, use its tokens, and a recorded `design_tokens`, `design_file` or `layout` governs.
 2. **Set the structure** (`ui.layout-structure`), by the principles of the method (`SKILL.source.md`, one section each; open the section and its recipe when the case needs it):
@@ -56,7 +61,7 @@ Expected JSON shapes: `layout_changes` `{"files_changed": ["..."], "rules_applie
 - **detection_patterns_checked**: every row of the detection table was checked against the code; those found are fixed (structure) or reported (review).
 - **failures_shown**: every finding rests on a failure that can be shown (clip, overlap, broken mirror or misread group), not on a value that differs from a starting point.
 - **project_tokens_used**: fixes use the project's spacing scale, density system and tokens; the source's starting numbers appear only where the project has none.
-- **stress_verification_stated**: the checks run (widths, 320px, 200% zoom, RTL mirror, or the static equivalents) and every check not run reported as `Not verified`.
+- **stress_verification_stated**: the checks run (widths, 320px, 200% zoom, RTL mirror, or the static equivalents) and every check not run reported as `Not verified`. For container-dependent layout include the tested parent widths and base layout, or the remaining verification gap.
 - **report_in_source_format**: the report has severity, location, before, after and why, grouped under the violated principle, with a `Block` or `Approve` verdict, or "No actionable layout findings".
 
 ## Sources
@@ -79,3 +84,7 @@ Expected JSON shapes: `layout_changes` `{"files_changed": ["..."], "rules_applie
   - `design-file-apply` (beside): it implements the recorded file; this holds a layout when resized, translated or mirrored.
   - `design-review` (beside): accessibility and visual hierarchy stay there.
   - Evidence: the `Source:` and `Harmonized by:` records of this section and of each neighbour named here, with the bodies' boundary lines; updated 2026-11-30 when `better-ui` (`surface-polish`) was imported from the same repository.
+
+- Source: modern-web-guidance (GoogleChrome/modern-web-guidance@583b65a74d801452949eee62242c1e432b804b1e, release v1.0.4). [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance/tree/583b65a74d801452949eee62242c1e432b804b1e/skills/modern-web-guidance/guides) by GoogleChrome and contributors. Local guides reproduced under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), code under Apache-2.0. Original credits including MDN and standards bodies in `<package_root>/scripts/modern-web-guidance/README.md`, License. This workflow adapts the method and keeps the original guide files intact.
+- Relations: These guides refine ui.layout-structure and ui.layout-review. Better Layout owns spacing and breakpoints. Native CSS implements those choices and design-review checks accessibility.
+- Changes for coexistence (ADR-0017): these references supplement the named step on demand. Existing modes, tokens, visual hierarchy and motion constraints win. No new trigger, CLI, external requests for guide content or session policy.

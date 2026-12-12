@@ -15,6 +15,7 @@ conflicts: ["aesthetic-direction", "gsap-scrolltrigger", "css-scroll"]
 reads: ["design_file", "offer", "page_outline", "motion-spec", "reduced-motion"]
 ---
 <!-- Modified by Muro; see LICENSES and NOTICE.md. -->
+<!-- Modified by Muro; see LICENSES and NOTICE.md. -->
 
 # Scroll Storytelling (scroll-driven pages, heroes and handoff prompts)
 

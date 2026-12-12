@@ -12,6 +12,7 @@ hooks: []
 conflicts: []
 reads: ["brand_guidelines","brand_tokens","app_icon_artwork"]
 ---
+<!-- Modified by Muro; see LICENSES and NOTICE.md. -->
 
 # Google Play feature graphic
 

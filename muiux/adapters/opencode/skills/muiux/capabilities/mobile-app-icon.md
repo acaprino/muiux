@@ -12,6 +12,7 @@ hooks: []
 conflicts: []
 reads: ["brand_guidelines","brand_tokens"]
 ---
+<!-- Modified by Muro; see LICENSES and NOTICE.md. -->
 
 # Mobile app icon artwork
 

@@ -14,6 +14,7 @@ conflicts: []
 reads: ["design_file", "design_tokens", "palette", "typography", "aesthetic_direction", "constraints", "motion-spec", "reduced-motion", "design_reasoning_kit"]
 ---
 <!-- Modified by Muro; see LICENSES and NOTICE.md. -->
+<!-- Modified by Muro; see LICENSES and NOTICE.md. -->
 
 # Deterministic Design Audit & Measured Polish (Rust/WASM audit, motion telemetry and system-snapped polish)
 

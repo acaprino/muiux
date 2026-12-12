@@ -12,6 +12,7 @@ hooks: []
 conflicts: []
 reads: ["site_design_language"]
 ---
+<!-- Modified by Muro; see LICENSES and NOTICE.md. -->
 
 # Site Design Assessment (designlang grade, battle, dna, diff)
 

@@ -13,6 +13,7 @@ hooks: []
 conflicts: []
 reads: ["design_file", "design_tokens", "palette", "typography", "aesthetic_direction", "constraints", "motion-spec"]
 ---
+<!-- Modified by Muro; see LICENSES and NOTICE.md. -->
 
 # Surface Polish (radii, optical alignment, shadows, icons)
 

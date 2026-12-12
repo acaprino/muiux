@@ -1,4 +1,4 @@
-MUIUX v0.0.12 — Aggregated NOTICE
+MUIUX v0.0.13 — Aggregated NOTICE
 
 The following upstream works are adapted and merged into MUIUX:
 
@@ -63,6 +63,10 @@ The following upstream works are adapted and merged into MUIUX:
   Copyright (c) 2026 Subhradeep Sarkar
   Modified and merged into MUIUX.
   Third-party notices for material included in this source: scripts/unparalleled/.agents/skills/unparalleled/engine/palettes/SOURCES.md
+
+- modern-web-guidance — Apache-2.0 (see LICENSES/modern-web-guidance.txt)
+  Modified and merged into MUIUX.
+  Third-party notices for material included in this source: scripts/modern-web-guidance/README.md
 
 Runtime Dependencies (Not Bundled):
   - gsap (3): GSAP Standard License (target project dependency, not bundled by Muro)

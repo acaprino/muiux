@@ -14,6 +14,7 @@ hooks: []
 conflicts: []
 reads: ["aesthetic_direction", "palette", "typography", "layout", "constraints", "design_tokens", "component_inventory", "site_design_language", "reference_design", "intent_read", "design_reasoning_kit"]
 ---
+<!-- Modified by Muro; see LICENSES and NOTICE.md. -->
 
 # Design File (brief and DESIGN.md)
 

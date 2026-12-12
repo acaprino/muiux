@@ -12,6 +12,7 @@ hooks: []
 conflicts: []
 reads: ["palette", "aesthetic_direction", "design_file", "design_tokens"]
 ---
+<!-- Modified by Muro; see LICENSES and NOTICE.md. -->
 
 # Colour Critique (measure, judge, preview)
 

@@ -11,6 +11,7 @@ after: []
 outputs: ["motion-spec", "reduced-motion"]
 checks: ["purpose_per_animation", "durations_in_source_ranges", "easing_directional", "choreography_within_budget", "reduced_motion_respected", "no_orphan_animations"]
 ---
+<!-- Modified by Muro; see LICENSES and NOTICE.md. -->
 
 # Motion Principles
 

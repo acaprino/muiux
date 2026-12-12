@@ -13,6 +13,7 @@ conflicts: []
 reads: ["scroll_page", "page", "code-patch", "scroll-verified", "motion-spec", "reduced-motion", "design_file", "palette", "typography", "constraints"]
 ---
 <!-- Modified by Muro; see LICENSES and NOTICE.md. -->
+<!-- Modified by Muro; see LICENSES and NOTICE.md. -->
 
 # Scroll Checkpoint Audit (desktop, mobile and reduced-motion scroll QA)
 

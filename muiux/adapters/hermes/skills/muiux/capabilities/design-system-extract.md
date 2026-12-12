@@ -12,6 +12,7 @@ hooks: []
 conflicts: []
 reads: ["aesthetic_direction", "prototype_file"]
 ---
+<!-- Modified by Muro; see LICENSES and NOTICE.md. -->
 
 # Design System Extract (tokens and component inventory)
 

@@ -11,6 +11,7 @@ hooks: []
 conflicts: []
 reads: ["offer", "page_outline"]
 ---
+<!-- Modified by Muro; see LICENSES and NOTICE.md. -->
 
 # Wireframe (low-fidelity exploration)
 

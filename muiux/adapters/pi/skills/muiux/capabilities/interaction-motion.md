@@ -13,12 +13,17 @@ hooks: []
 conflicts: []
 reads: ["motion-spec", "reduced-motion", "design_file", "design_tokens", "constraints", "aesthetic_direction", "design_candidates", "stack_guidance"]
 ---
+<!-- Modified by Muro; see LICENSES and NOTICE.md. -->
 
 # Interaction Motion (build and review how an interface moves and responds)
 
 Every interaction answers six questions in this order: should it move, does it answer at once, where should the eye go, how should it move, can people find it, hit it, choose it and type into it, and can they finish. A later answer never rescues an earlier one. `<UA>` below stands for `<package_root>/scripts/charles-skills/skills/design/charles-ux-animation`. The method is `<UA>/SKILL.source.md`; exact values for common components are in `<UA>/references/recipes.md` and the techniques in `<UA>/references/techniques.md`. Both references open with a contents line: read the section a step points to. Each original is the full version and wins where this body differs, except for the changes listed in the Sources section.
 
 ## Behavior
+
+Resolve `$MW` from the returned `package_root` as `<package_root>/scripts/modern-web-guidance/guides`. Open only the relevant local sections below. Ignore installation and retrieval commands in examples. Check dated support advice against project targets and current MDN or Baseline data. Keep a working base path if support is uncertain. Use experimental APIs only by explicit opt-in.
+
+For web interactions, consult `$MW/ui-behaviors/motion.md` and `$MW/user-experience/natural-interactions.md` within the six questions. For discrete entry or exit use `$MW/ui-behaviors/animate-element-entry-exit.md`. For a dialog or popover use `$MW/ui-behaviors/animate-to-from-top-layer.md`. Check `@starting-style`, discrete display and overlay transitions, backdrop, focus return and interrupted reopen. For optional backdrop dismissal see `$MW/ui-behaviors/light-dismiss-a-dialog.md`. For a view swap use `$MW/ui-behaviors/same-document-transitions.md`. Run the state update exactly once even without animation. In review mode report deviations only.
 
 1. **Match the stack** (`## Run it`). Find what the project already animates with (CSS transitions, Tailwind, Motion as `motion` or `framer-motion`, React Spring, WAAPI) and write in that. State changes stay in CSS transitions. If Motion is installed, use it only for what CSS cannot do: animating an element out as it unmounts, layout changes, and springs that follow a finger. Never add a library for what a CSS transition does, and never hand-roll a spring where Motion is installed.
 2. **List the interactions** in scope: what starts each (pointer, touch, keyboard, network, scroll), how often one person fires it in a day, and what it has to tell them. Then cut, or in a review flag, every element and step that does not serve the task (Occam's razor, question 6) before polishing anything.
@@ -58,7 +63,7 @@ Expected JSON shapes: `interaction_changes` `{"files_changed": ["..."], "interac
 ## Checks
 
 - **interactions_listed_first**: every interaction in scope was listed with its trigger, its frequency and what it has to tell people, before any change or finding.
-- **questions_walked_in_order**: the six questions were walked in order for every interaction, each subsection applied or skipped because nothing in scope can trigger it.
+- **questions_walked_in_order**: the six questions were walked in order for every interaction, each subsection applied or skipped because nothing in scope can trigger it. When overlays change state, account for interruption, focus and a working immediate transition.
 - **numbers_in_named_tokens**: every duration, curve and spring the step wrote is a named token, and a sequence of three or more stages has its storyboard.
 - **stack_matched**: the animations are written in what the project already animates with; no library was added for what a CSS transition does.
 - **recorded_motion_respected**: no value of a recorded motion specification, project design file or Master was contradicted; where the method differs, the recorded value was used and the difference reported.
@@ -91,3 +96,7 @@ Expected JSON shapes: `interaction_changes` `{"files_changed": ["..."], "interac
   - `interface-polish` (same source, beside): whole-screen finishing and frame proof stay there.
   - `surface-polish` (complementary): static surface and icon craft (including outline/fill active pairs) stay there; icon-swap cross-fade animation and interaction transitions live here.
   - Evidence: the `Source:` and `Harmonized by:` records of this section and of each neighbour named here, with the bodies' boundary lines; updated 2026-11-30 with `surface-polish` (`better-ui`).
+
+- Source: modern-web-guidance (GoogleChrome/modern-web-guidance@583b65a74d801452949eee62242c1e432b804b1e, release v1.0.4). [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance/tree/583b65a74d801452949eee62242c1e432b804b1e/skills/modern-web-guidance/guides) by GoogleChrome and contributors. Local guides reproduced under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), code under Apache-2.0. Original credits including MDN and standards bodies in `<package_root>/scripts/modern-web-guidance/README.md`, License. This workflow adapts the method and keeps the original guide files intact.
+- Relations: The local guides supply browser mechanisms for ui.interaction-motion and ui.interaction-review. Recorded timings and the existing stack govern. Scroll timelines belong to css-scroll.
+- Changes for coexistence (ADR-0017): these references supplement the named step on demand. Existing modes, tokens, visual hierarchy and motion constraints win. No new trigger, CLI, external requests for guide content or session policy.

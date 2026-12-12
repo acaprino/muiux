@@ -14,6 +14,7 @@ conflicts: ["visual-direction", "scroll-storytelling"]
 reads: ["design_file", "design_tokens", "component_inventory", "aesthetic_direction", "intent_read", "design_reasoning_kit", "ux_handoff", "screen_map", "wireframe_decision", "motion-spec", "reduced-motion"]
 ---
 <!-- Modified by Muro; see LICENSES and NOTICE.md. -->
+<!-- Modified by Muro; see LICENSES and NOTICE.md. -->
 
 # Bespoke Application UI (data-dense interfaces, tables, charts and workflows)
 

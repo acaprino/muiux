@@ -10,6 +10,7 @@ tools: [{"name":"snapai-cli","purpose":"Read masked local configuration or save 
 hooks: []
 conflicts: []
 ---
+<!-- Modified by Muro; see LICENSES and NOTICE.md. -->
 
 # SnapAI provider configuration
 
