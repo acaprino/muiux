@@ -1,7 +1,7 @@
 ---
 name: "muiux-extract"
 description: "Extract a live website's design language with designlang: tokens, themes and exports, with its palette, type, spacing, WCAG score and components."
-argument-hint: "<url> [designlang flags]"
+argument-hint: "URL [designlang flags]"
 ---
 
 # muiux-extract

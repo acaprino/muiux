@@ -2,7 +2,7 @@
 name: "muiux-fidelity"
 description: "Score how faithfully a clone reproduces a live site with designlang: pixel and motion fidelity, a grade and a ranked correction plan."
 disable-model-invocation: true
-argument-hint: "<original-url> --clone <clone-url> [--min <score>]"
+argument-hint: "ORIGINAL-URL --clone CLONE-URL [--min SCORE]"
 ---
 
 # muiux-fidelity

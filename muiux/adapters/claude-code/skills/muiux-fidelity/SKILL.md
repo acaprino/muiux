@@ -2,7 +2,7 @@
 name: "muiux-fidelity"
 description: "Score how faithfully a clone reproduces a live site with designlang: pixel and motion fidelity, a grade and a ranked correction plan."
 disable-model-invocation: true
-argument-hint: "<original-url> --clone <clone-url> [--min <score>]"
+argument-hint: "ORIGINAL-URL --clone CLONE-URL [--min SCORE]"
 allowed-tools: Bash(python ${CLAUDE_PLUGIN_ROOT}/skills/muiux/muro.py *) Bash(python "${CLAUDE_PLUGIN_ROOT}/skills/muiux/muro.py" *) PowerShell(python ${CLAUDE_PLUGIN_ROOT}/skills/muiux/muro.py *) PowerShell(python "${CLAUDE_PLUGIN_ROOT}/skills/muiux/muro.py" *) Read(${CLAUDE_PLUGIN_ROOT}/**) Read(/${CLAUDE_PLUGIN_ROOT}/**)
 ---
 

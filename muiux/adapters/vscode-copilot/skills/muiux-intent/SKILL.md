@@ -2,7 +2,7 @@
 name: "muiux-intent"
 description: "Read a design brief into 11 design axes, anti-cliche warnings, starting typography/spacing/motion parameters and font candidates, and detect any existing design system."
 disable-model-invocation: true
-argument-hint: "<brief> [--kind website|ui]"
+argument-hint: "BRIEF [--kind website|ui]"
 ---
 
 # muiux-intent
