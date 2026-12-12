@@ -16,6 +16,7 @@ import sys
 import pytest
 
 from store_project import CAPABILITIES, RELEASE, ROUTING_CASES, SLUG
+from muro.evals import _expected_route
 
 # host: the MCP file of its adapter, and the variable the host sets to the adapter's folder.
 HOSTS = {"claude-code": (".mcp.json", "CLAUDE_PLUGIN_ROOT"), "codex": ("mcp.json", "PLUGIN_ROOT"),
@@ -93,22 +94,8 @@ def start(tmp_path):
 
 
 def decide(request, case):
-    """The decision an AI would return for the case, built from its expected answer. A conditional prerequisite
-    applies exactly when the case also expects the capability it names."""
-    ids = case["expect"]["capabilities"]
-    catalog = {item["id"]: item for item in request["catalog"] if "id" in item}
-    chosen = {selection["capability"]: selection["intent"] for selection in case["expect"].get("selections", [])}
-    selections = []
-    for name in ids:
-        selection = {"capability": name, "intent": chosen.get(name, catalog[name]["intents"][0]["id"]),
-                     "reason": "The case expects this capability."}
-        if catalog[name].get("needs"):
-            selection["needs"] = [{"requires": need["capability"], "applies": need["capability"] in ids,
-                                   "reason": "The case expects it." if need["capability"] in ids else "The case does not."}
-                                  for need in catalog[name]["needs"]]
-        selections.append(selection)
-    return {**request["context"], "status": "selected", "selections": selections,
-            "reason": "Fixture decision built from the eval case.", "questions": []}
+    """Replay only the authored intent, occurrence and prerequisite decisions."""
+    return _expected_route(case, request["context"], CAPABILITIES)
 
 
 def plan(host, case):
@@ -204,3 +191,23 @@ def test_resume_returns_the_step_the_map_stopped_at(start):
     resumed = host.coordinate(action="resume")
     assert (resumed["mode"], resumed["capability"], resumed["map_id"]) == ("step", second["capability"], first["map_id"])
     assert set(first["required_outputs"]) <= set(resumed["recorded_outputs"])
+
+
+@pytest.mark.parametrize("status", ["pass", "not-tested"])
+def test_mapped_reading_supersedes_the_prior_direct_brief(start, status):
+    host = start("codex")
+    old = {"intent_read": "brief-v1", "design_reasoning_kit": '{"mode":"not-requested"}'}
+    host.coordinate(action="record", direct=True, capability="design-reasoning", payload=old)
+    case = {"task": "Read the revised brief, then implement the orders view", "stack_tokens": [],
+            "expect": {"status": "selected", "capabilities": ["design-reasoning", "bespoke-app-ui"], "selections": [
+                {"capability": "design-reasoning", "intent": "unparalleled.intent"},
+                {"capability": "bespoke-app-ui", "intent": "unparalleled.app-ui"}]}}
+    step = plan(host, case)
+    next_step = host.coordinate(action="step", map_id=step["map_id"], capability=step["step_id"],
+                                payload={"outputs": {**old, "intent_read": "brief-v2"}, "checks": [
+                                    {"name": name, "status": status, "evidence": "Fixture."} for name in step["checks"]]})
+    assert next_step["recorded_outputs"]["intent_read"] == "brief-v2"
+    assert host.coordinate(action="resume")["recorded_outputs"]["intent_read"] == "brief-v2"
+    assert submit(host, next_step)["mode"] == "completed"
+    saved = host.coordinate(action="inputs", capability="bespoke-app-ui")["recorded_outputs"]
+    assert saved.get("intent_read") == ("brief-v2" if status == "pass" else None)

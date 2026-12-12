@@ -30,3 +30,14 @@ def pytest_terminal_summary(terminalreporter):
             "No test was collected: set MURO_ROOT to the path of a checkout of Muro "
             "(https://github.com/acaprino/muro) and MURO_PROJECT to the folder that "
             "`muro project unpack muiux.mp` wrote.", yellow=True)
+
+
+@pytest.fixture(scope="session")
+def release(tmp_path_factory):
+    """Reuse the verified build in CI. A standalone test run builds once."""
+    if built := os.environ.get("MURO_BUILD"):
+        return Path(built)
+    from muro import build_release
+    from project_dir import PACKAGE
+
+    return build_release(PACKAGE / "sources.json", PACKAGE, tmp_path_factory.mktemp("release") / "out")

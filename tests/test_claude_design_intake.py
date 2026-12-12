@@ -16,7 +16,7 @@ from pathlib import Path
 
 import pytest
 
-from muro import build_release, parse_capabilities, parse_router
+from muro import parse_capabilities, parse_router
 from muro.delivery import validate_delivery
 from muro.runtime import Coordinator
 from routing_helpers import ROOT, copy_delivery, decision
@@ -231,12 +231,6 @@ def test_discovery_entries_examples_and_eval_cases_cover_the_design_capabilities
     assert expected["prototype-on-existing-system"] == ["ui-prototype"]
     assert expected["settings-page-in-product"] == []                        # near-miss: production code (outside MUIUX)
     assert set(DESIGN) <= {name for names in expected.values() for name in names}
-
-
-@pytest.fixture(scope="module")
-def release(tmp_path_factory):
-    """One real build for the module: it verifies every pinned remote, so it is slow."""
-    return build_release(PACKAGE / "sources.json", PACKAGE, tmp_path_factory.mktemp("release") / "out")
 
 
 def test_release_packages_the_source_as_reference_and_registers_nothing(release):

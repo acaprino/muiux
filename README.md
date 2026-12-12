@@ -4,13 +4,13 @@ MUIUX is a standalone Design, UX, UI, motion and `DESIGN.md` skill package built
 [Muro](https://github.com/acaprino/muro), split out from
 [MPilot](https://github.com/acaprino/mpilot).
 
-It carries 41 on-demand capabilities across 11 entries from 15 pinned sources and **no session-wide policy**,
-so it composes cleanly alongside MPilot without duplicating session rules.
+It carries 41 on-demand capabilities across 11 entries from 15 pinned sources and has no
+package-specific session policy. Muro supplies discovery instructions.
 
 This repository is a plugin store. Its only source is one file, **`muiux.mp`**,
 MUIUX's Muro project: the package, its inputs at their pinned commits, the
-records, the history and the built plugin. Everything else is generated from that
-file at each release.
+records, the history and the built plugin. The plugin and marketplaces are generated
+from that file at each release.
 
 ## Changing MUIUX
 
@@ -22,10 +22,37 @@ muro project release muiux.mp
 
 ## The tests
 
-`tests/` holds this repository's own tests of the package. They run on the unpacked
-file against a checkout of Muro (`MURO` below is its path):
+After running the [local lab](AGENTS.md), use the same shell and unpacked
+project for a focused test of the exported plugin.
 
 ```sh
-PYTHONPATH=$MURO python -m muro project unpack muiux.mp --out <folder>
-MURO_ROOT=$MURO MURO_PROJECT=<folder> python -m pytest -q tests
+python -m pytest -q tests/test_host_route.py
 ```
+
+## Unparalleled and design checks
+
+The pinned [Unparalleled Skillset](https://github.com/Phantom-Con-Artist/unparalleled-skillset)
+supplies the brief and audit tools. Use `/muiux-intent` for the eleven-axis brief
+and `/muiux-audit` for a report. Request a measured repair explicitly to get edits
+and before/after evidence. The separate designlang commands `/muiux-extract` and
+`/muiux-fidelity` extract a site's design language and compare it with a clone.
+Hosts without commands can use the equivalent task in the plugin guide.
+
+The routing cases travel with the project. Four additional Italian cases live in
+`.github/store-lab.json`. To test the Codex export from a directory with Playwright
+and Chromium available, set `MUIUX_STORE` to this repository and run
+
+```sh
+node "$MUIUX_STORE/tests/live/unparalleled.mjs" "$MURO_PROJECT/release/muiux/adapters/codex/skills/muiux"
+```
+
+The browser probe checks role conversion, a rendered palette, overflow and clipped
+controls. A clean WASM result alone cannot certify interaction or accessibility.
+
+## Store lab
+
+For each new version, the [release workflow](.github/workflows/release.yml) checks
+the project, rebuilds from packaged inputs, replays the carried plugin and runs the
+store tests before publication. The [local procedure](AGENTS.md) explains how to
+inspect missing intents and ambiguous alternatives. Replay uses declared answers.
+Evaluate model routing and activation separately.
