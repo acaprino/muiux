@@ -10,6 +10,6 @@ allowed-tools: Bash(python ${CLAUDE_PLUGIN_ROOT}/skills/muiux/muro.py *) Bash(py
 
 Invoke the `muiux:muiux` skill now and follow it from its step 1, with `--focus deterministic-design-audit`. Classify the request below with the user's refinements. The request and refinements are inputs to that handoff.
 
-Request (JSON string): "Run a report-only deterministic Unparalleled WASM audit (and Playwright viewport captures when a browser is available) against the target path or URL, respecting any detected codebase design system, and report the verdict, blocker/major/minor counts and top three visitor-impacting findings without modifying project files."
+Request (JSON string): "Run a report-only deterministic Unparalleled WASM audit (and Playwright viewport captures when a browser is available) against the target path or URL, respecting any detected codebase design system, and report the combined layout verdict, primary action visibility, original WASM counts and top three visitor-impacting findings without modifying project files."
 
 What the user typed after the command, if anything, refines it: $ARGUMENTS

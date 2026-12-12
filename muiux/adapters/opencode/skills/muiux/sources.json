@@ -3,7 +3,7 @@
     "slug": "muiux",
     "name": "MUIUX",
     "command": "muiux",
-    "version": "0.0.11",
+    "version": "0.0.12",
     "language": "it",
     "description": "Use when designing UX flows, screen maps, and wireframes; building websites, landing, bespoke 2D/3D, reference-led or scrollytelling pages, or data-dense app UIs; 11-axis brief intent reads, Sanzo Wada palettes, UI/UX laws, layout, accessibility, prototypes, or design options; brand guidelines, banners, app icons or Google Play feature graphics; measuring, grading or remixing live websites' design language with designlang; deterministic WASM audits, polishing, colour critique, DESIGN.md, Figma/FigCraft, interaction feedback, perceived latency, motion, GSAP, CSS scroll, or scroll QA; or when an interface feels off, card-heavy, confusing, cluttered, unresponsive, hard to read, generic, broken on small screens or unlike its design.",
     "replaces": [

@@ -896,7 +896,7 @@
     {
       "name": "muiux-audit",
       "description": "Run a report-only deterministic Rust/WASM and Playwright design audit across CSS, HTML, scripts and rendered viewports without changing any files.",
-      "task": "Run a report-only deterministic Unparalleled WASM audit (and Playwright viewport captures when a browser is available) against the target path or URL, respecting any detected codebase design system, and report the verdict, blocker/major/minor counts and top three visitor-impacting findings without modifying project files.",
+      "task": "Run a report-only deterministic Unparalleled WASM audit (and Playwright viewport captures when a browser is available) against the target path or URL, respecting any detected codebase design system, and report the combined layout verdict, primary action visibility, original WASM counts and top three visitor-impacting findings without modifying project files.",
       "capabilities": [
         "deterministic-design-audit"
       ],
