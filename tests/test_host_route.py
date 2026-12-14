@@ -104,7 +104,8 @@ def plan(host, case):
     assert request["mode"] == "classification-required"
     decision = decide(request, case)
     proposal = host.coordinate(action="plan", task=case["task"], stack=case["stack_tokens"], payload=decision)
-    assert (proposal["mode"], proposal["plan"]) == ("confirm", case["expect"]["capabilities"])
+    expected = [s.get("step_id", s["capability"]) for s in decision["selections"]]
+    assert (proposal["mode"], proposal["plan"]) == ("confirm", expected)
     return host.coordinate(action="plan", task=case["task"], stack=case["stack_tokens"], payload=decision, confirm=True)
 
 
@@ -271,3 +272,35 @@ def test_a_required_kit_cannot_be_omitted_from_the_webgpu_plan(start):
     decision["selections"] = decision["selections"][1:]
     error = host.refused(action="plan", task=task, stack=[], payload=decision)
     assert "tactile-visual-assets" in error
+
+
+@pytest.mark.parametrize(("case_id", "checks"), [
+    ("bundle-dependency-it", ["dependency_tradeoff"]),
+    ("bundle-compare-en", ["build_measured", "comparison_grounded", "findings_actionable"]),
+])
+def test_bundle_review_and_measurement_run_independently(start, case_id, checks):
+    case = next(c for c in ROUTING_CASES if c["id"] == case_id)
+    host = start("codex")
+    task = case["task"]
+    request = host.coordinate(action="plan", task=task, focus=["muiux-bundle-analysis"])
+    step = host.coordinate(action="plan", task=task, payload=decide(request, case))
+    assert (step["mode"], step["capability"]) == ("direct", "bundle-size-sentinel")
+    assert step["checks"] == checks
+
+
+def test_bundle_baseline_survives_the_intervening_edit_and_resume(start):
+    case = next(c for c in ROUTING_CASES if c["id"] == "bundle-shader-before-after")
+    host = start("codex")
+    before = plan(host, case)
+    baseline = {"bundle_report": "Production dist, saved to before.json, 42800 bytes gzip"}
+    checks = [{"name": check, "status": "not-applicable" if check == "comparison_grounded" else "pass",
+               "evidence": "First build only."} for check in before["checks"]]
+    edit = host.coordinate(action="step", map_id=before["map_id"], capability=before["step_id"],
+                           payload={"outputs": baseline, "checks": checks})
+    assert edit["capability"] == "shader-effects"
+    compare = submit(host, edit)
+    assert compare["step_id"] == "bundle-size-sentinel#2"
+    resumed = host.coordinate(action="resume")
+    assert resumed["recorded_outputs"]["bundle-size-sentinel#1.bundle_report"] == baseline["bundle_report"]
+    assert "shader_effect" in resumed["recorded_outputs"]
+    assert submit(host, resumed)["mode"] == "completed"

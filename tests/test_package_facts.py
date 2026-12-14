@@ -119,6 +119,7 @@ def test_manifest_declares_a_mode_for_every_source():
         "designlang": ("release", "v13.4.1"),
         "modern-web-guidance": ("release", "v1.0.4"),
         "shaders": ("release", "v5.0.1"),
+        "bundle-size-sentinel": ("static", None),
         "motion-design": ("static", None),
         "gsap-scrolltrigger": ("static", None),
         "ai-design-skills": ("static", None),

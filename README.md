@@ -4,9 +4,16 @@ MUIUX is a standalone Design, UX, UI, motion and `DESIGN.md` skill package built
 [Muro](https://github.com/acaprino/muro), split out from
 [MPilot](https://github.com/acaprino/mpilot).
 
-It carries 43 on-demand capabilities across 11 entries, with 17 pinned sources
+It carries 44 on-demand capabilities across 12 entries, with 18 pinned sources
 and owner-supplied instructions. Muro supplies discovery instructions. MUIUX
 adds no package-specific session policy.
+
+[Bundle Size Sentinel](https://github.com/petrovicistefan/claude-code-plugins/tree/0b19c0dd919c2b5e0b992fb1610ef2ca427a357f/bundle-size-sentinel)
+by Stefan Petrovici is available through `muiux-bundle-analysis`. Ask whether
+a new npm dependency is worth its cost in the browser, or run
+`/muiux-bundle-size dist` on hosts with commands. The local Python 3 reporter
+shows raw and gzip totals for JavaScript and CSS and ranks the largest files.
+Ask it to save a JSON baseline outside the build folder to compare the next build.
 
 The `muiux-bespoke-craft` entry covers tactile artwork and optional
 [Shaders v5.0.1](https://github.com/shader-effects-inc/shaders/tree/v5.0.1)
