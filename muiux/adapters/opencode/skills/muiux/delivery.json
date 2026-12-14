@@ -772,6 +772,25 @@
       ],
       "content": "MUIUX companion reconstructed from the supplied format and material matrix. Seven starting combinations, literal prompt boundaries, medium-specific checks and a worked example.",
       "reason": "The pasted instructions reference a missing companion. Keep it adjacent to the unmodified original, label the reconstruction and load it only for the chosen asset."
+    },
+    {
+      "source": "bundle-size-sentinel",
+      "form": "capability",
+      "targets": [
+        "bundle-size-sentinel"
+      ],
+      "content": "Bundle Size Sentinel 1.3.2. Dependency trade-offs, build measurement, JSON comparisons, import diagnosis and the local Python reporter.",
+      "reason": "Keep a pre-install review independent of the build. Measure only when requested, using the target project’s own output."
+    },
+    {
+      "source": "bundle-size-sentinel",
+      "form": "command",
+      "command": "muiux-bundle-size",
+      "targets": [
+        "bundle-size-sentinel"
+      ],
+      "content": "commands/bundle-size.md with optional build directory.",
+      "reason": "A repeated build check needs a short command on hosts with command support. Keep the upstream manifest and original shortcut as intake evidence only."
     }
   ],
   "credentials": [
@@ -949,6 +968,16 @@
       ],
       "reason": "Carries /unparalleled audit (commands/audit.md), run repeatedly to verify contrast, type scale, spacing rhythm, motion safety, WCAG 2.2 and copy.",
       "argument_hint": "[path or url]"
+    },
+    {
+      "name": "muiux-bundle-size",
+      "description": "Measure JavaScript and CSS build output, report raw and gzip totals and identify the largest files.",
+      "argument_hint": "[build-dir]",
+      "task": "Measure this frontend’s JS and CSS bundle sizes. Treat the optional argument as the build directory, otherwise detect it. Report raw and gzip totals, up to three largest files by gzip and concrete savings opportunities. Leave source and dependencies unchanged.",
+      "capabilities": [
+        "bundle-size-sentinel"
+      ],
+      "reason": "Repeat the upstream bundle-size check on each build with an optional output directory."
     }
   ],
   "custom_instructions": {

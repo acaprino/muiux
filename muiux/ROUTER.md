@@ -49,6 +49,7 @@ Merges and edges need source-grounded reasons. GUIDE.html illustrates, never cla
 | site-design-assessment | site-design-assessment | — | — | site_design_assessment | designlang.grade, designlang.battle, designlang.dna, designlang.diff |
 | site-design-derivation | site-design-derivation | — | — | derived_site_design | designlang.remix, designlang.theme-swap, designlang.pair |
 | design-fidelity | reproduction-fidelity | — | — | fidelity_report | designlang.verify, designlang.clone-fidelity, designlang.fidelity-gallery |
+| bundle-size-sentinel | bundle-analysis | — | — | bundle_report | bundle.dependency, bundle.measure |
 
 ## Runtime contract
 
@@ -111,3 +112,8 @@ Merges and edges need source-grounded reasons. GUIDE.html illustrates, never cla
 - Bespoke-website (Unparalleled, build step), visual-direction (landing-page-design, Part B) and scroll-storytelling (Scrolltide, chosen patterns) place existing art and compatible effects. Their own layout, scene, stack, scroll loop and contrast rules remain authoritative. Banner-design (ui-ux-pro-max, step 3) consumes tactile art and owns layout, type, platform safety and final exports. These optional reads add no prerequisite. Generation, editor and browser tools are used only within selected tasks.
 - Leave existing responsibilities unchanged for SnapAI platform assets, designlang site measurement, DesignTaste live references, Claude prototypes, UX flows, layout and polish, Charles interaction feedback, GSAP scroll control and Modern Web Guidance native patterns. These do not imply commissioned artwork or a renderer. No generic style phrase, app screen or motion request enables decorative effects. No package-level hook, always-on rule or MCP server added.
 - Discovery budget. The focused catalog summarizes the six bespoke procedures and the neighboring motion and campaign boundaries. Full methods, checks and the component list stay in their respective steps.
+
+### Bundle Size Sentinel, 2026-12-14
+
+- Before adding a dependency covers the cost of a proposed browser import. Measure the build handles existing or requested JS/CSS output. File size and gzip evidence live here. Layout and WASM design review, interaction timing and renderer frame rate stay with their owners.
+- A page, app screen, scroll page or shader implementation can identify the changed code for a requested measurement. For an explicit before/after request, capture a baseline first and compare the rebuilt output after the change. Evidence of a new dependency alone cannot prove how much it added. No automatic build step for routine design.

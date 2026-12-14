@@ -18,5 +18,10 @@
     "name": "muiux-audit",
     "description": "Run a report-only deterministic Rust/WASM and Playwright design audit across CSS, HTML, scripts and rendered viewports without changing any files.",
     "text": "# muiux-audit\n\nInvoke the `muiux` skill now and follow it from its step 1, with `--focus deterministic-design-audit`. Classify the request below with the user's refinements. The request and refinements are inputs to that handoff.\n\nRequest (JSON string): \"Run a report-only deterministic Unparalleled WASM audit (and Playwright viewport captures when a browser is available) against the target path or URL, respecting any detected codebase design system, and report the combined layout verdict, primary action visibility, original WASM counts and top three visitor-impacting findings without modifying project files.\"\n\nWhat the user typed after the command, if anything, refines it: $ARGUMENTS\n"
+  },
+  {
+    "name": "muiux-bundle-size",
+    "description": "Measure JavaScript and CSS build output, report raw and gzip totals and identify the largest files.",
+    "text": "# muiux-bundle-size\n\nInvoke the `muiux` skill now and follow it from its step 1, with `--focus bundle-size-sentinel`. Classify the request below with the user's refinements. The request and refinements are inputs to that handoff.\n\nRequest (JSON string): \"Measure this frontend’s JS and CSS bundle sizes. Treat the optional argument as the build directory, otherwise detect it. Report raw and gzip totals, up to three largest files by gzip and concrete savings opportunities. Leave source and dependencies unchanged.\"\n\nWhat the user typed after the command, if anything, refines it: $ARGUMENTS\n"
   }
 ]

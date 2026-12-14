@@ -1,4 +1,4 @@
-MUIUX v0.0.14 — Aggregated NOTICE
+MUIUX v0.0.15 — Aggregated NOTICE
 
 The following upstream works are adapted and merged into MUIUX:
 
@@ -70,6 +70,10 @@ The following upstream works are adapted and merged into MUIUX:
 
 - shaders — MIT (see LICENSES/shaders.txt)
   Copyright (c) 2026 Shader Effects Inc.
+  Modified and merged into MUIUX.
+
+- bundle-size-sentinel — MIT (see LICENSES/bundle-size-sentinel.txt)
+  Copyright (c) 2026 Stefan Petrovici
   Modified and merged into MUIUX.
 
 Runtime Dependencies (Not Bundled):

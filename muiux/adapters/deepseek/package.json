@@ -1,6 +1,6 @@
 {
   "name": "muiux",
-  "version": "0.0.14",
+  "version": "0.0.15",
   "type": "module",
   "main": "./deepseek.mjs",
   "dsh": {
@@ -25,7 +25,8 @@
       "muiux-extract",
       "muiux-fidelity",
       "muiux-intent",
-      "muiux-audit"
+      "muiux-audit",
+      "muiux-bundle-size"
     ]
   }
 }

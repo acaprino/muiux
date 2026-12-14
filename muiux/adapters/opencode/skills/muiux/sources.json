@@ -3,9 +3,9 @@
     "slug": "muiux",
     "name": "MUIUX",
     "command": "muiux",
-    "version": "0.0.14",
+    "version": "0.0.15",
     "language": "it",
-    "description": "Use when designing UX flows, screen maps, and wireframes; building websites, landing, bespoke 2D/3D, reference-led or scrollytelling pages, or data-dense app UIs; 11-axis brief intent reads, Sanzo Wada palettes, UI/UX laws, layout, accessibility, prototypes, or design options; tactile visual assets, material loops, Shaders WebGPU effects, brand guidelines, banners, app icons or Google Play feature graphics; measuring, grading or remixing live websites' design language with designlang; deterministic WASM audits, polishing, colour critique, DESIGN.md, Figma/FigCraft, interaction feedback, perceived latency, motion, GSAP, CSS scroll, or scroll QA; or when an interface feels off, card-heavy, confusing, cluttered, unresponsive, hard to read, generic, broken on small screens or unlike its design.",
+    "description": "Use when designing UX flows, screen maps, and wireframes; building websites, landing, bespoke 2D/3D, reference-led or scrollytelling pages, or data-dense app UIs; 11-axis briefs, Sanzo Wada palettes, UI/UX laws, layout, accessibility, prototypes, or design options; tactile visual assets, material loops, Shaders WebGPU effects, brand guidelines, banners, app icons or Google Play feature graphics; measuring, grading or remixing site design with designlang; JS/CSS bundle sizes, npm dependency cost, deterministic WASM audits, polishing, colour critique, DESIGN.md, Figma/FigCraft, interaction feedback, perceived latency, motion, GSAP, CSS scroll, or scroll QA; or when an interface feels off, card-heavy, confusing, cluttered, unresponsive, hard to read, generic, broken on small screens or unlike its design.",
     "replaces": [
       "landing-page-design",
       "figma-designer",
@@ -60,7 +60,8 @@
       "unparalleled-ui",
       "unparalleled-website",
       "tactile-visual-assets",
-      "shaders"
+      "shaders",
+      "bundle-size-sentinel"
     ]
   },
   "stack": {
@@ -1400,6 +1401,33 @@
           "reason": "The comment in components.md credits the monorepo build-time generator. Both generated reference files are already selected at v5.0.1. No target project calls this generator."
         }
       ]
+    },
+    {
+      "id": "bundle-size-sentinel",
+      "repo_url": "https://github.com/petrovicistefan/claude-code-plugins",
+      "commit": "0b19c0dd919c2b5e0b992fb1610ef2ca427a357f",
+      "pin": "static",
+      "license": "MIT",
+      "license_path": "bundle-size-sentinel/LICENSE",
+      "copyright": "Copyright (c) 2026 Stefan Petrovici",
+      "selected_paths": [
+        "bundle-size-sentinel/skills/bundle-size-sentinel/SKILL.md",
+        "bundle-size-sentinel/skills/bundle-size-sentinel/scripts/bundle_report.py",
+        "bundle-size-sentinel/commands/bundle-size.md",
+        "bundle-size-sentinel/.claude-plugin/plugin.json"
+      ],
+      "intake_only_paths": [
+        "bundle-size-sentinel/commands/bundle-size.md",
+        "bundle-size-sentinel/.claude-plugin/plugin.json"
+      ],
+      "excluded_paths": [
+        "bundle-size-sentinel/.claude-plugin/icon.png",
+        "bundle-size-sentinel/README.md"
+      ],
+      "runtime_deps": [],
+      "intake": {
+        "goal": "Review the browser cost of proposed npm imports and measure raw and gzip sizes of JavaScript and CSS builds locally. Preserve JSON baselines and comparisons, with a shortcut for repeat measurements."
+      }
     }
   ]
 }

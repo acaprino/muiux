@@ -778,6 +778,36 @@
       ],
       "questions": [],
       "reason": "La composizione richiede nuovi materiali prima della rifrazione in tempo reale."
+    },
+    {
+      "title": "Prima di aggiungere una libreria",
+      "task": "Prima di aggiungere moment al checkout per mostrare la data in italiano, valuta il peso sul client e le alternative. Non installare nulla.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "bundle-size-sentinel",
+          "intent": "bundle.dependency",
+          "reason": "Confronta le opzioni native e gli import senza installare nulla."
+        }
+      ],
+      "questions": [],
+      "reason": "Basta una valutazione prima della scelta."
+    },
+    {
+      "title": "Quanto pesa il frontend",
+      "task": "Usa Bundle Size Sentinel su .next/static e salva il rapporto JSON con i pesi JS e CSS.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "bundle-size-sentinel",
+          "intent": "bundle.measure",
+          "reason": "Misura gli asset emessi e conserva il JSON per il prossimo confronto."
+        }
+      ],
+      "questions": [],
+      "reason": "Misura gli asset client e salva il riferimento."
     }
   ]
 }

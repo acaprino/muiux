@@ -184,6 +184,16 @@
         "tactile-visual-assets",
         "shaders"
       ]
+    },
+    {
+      "name": "muiux-bundle-analysis",
+      "description": "Use when checking the browser cost of an npm dependency before adding it, finding lighter imports, or measuring and comparing JS/CSS bundles, gzip totals or oversized chunks. Exclude server-only packages, build failures and visual audits.",
+      "capabilities": [
+        "bundle-size-sentinel"
+      ],
+      "absorbs": [
+        "bundle-size-sentinel"
+      ]
     }
   ]
 }
