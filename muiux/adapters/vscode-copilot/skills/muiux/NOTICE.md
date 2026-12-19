@@ -1,4 +1,4 @@
-MUIUX v0.0.15 — Aggregated NOTICE
+MUIUX v0.0.16 — Aggregated NOTICE
 
 The following upstream works are adapted and merged into MUIUX:
 

@@ -18,8 +18,9 @@ Use it also for a proposal, a continuation of mapped work or a request to resume
 
 Use Coordinated work for Bespoke Application UI (data-dense interfaces, tables, charts and workflows), Bespoke Website Direction (product-derived 2D/3D web experiences, overhauls and positioning copy), Deterministic Design Audit & Measured Polish (Rust/WASM audit, motion telemetry and system-snapped polish), WebGPU effects with Shaders.
 
-1. For a link marked **load saved inputs first**, call `coordinate` on `muiux-coordinator`
-   with action `inputs`, absolute project and capability ID (the filename without .md) before opening it.
+1. For a link marked **load saved inputs first**, or to revise a result the same procedure saved before,
+   call `coordinate` on `muiux` with action `inputs`, absolute project and
+   capability ID (the filename without .md) before opening it.
    CLI: `python "${CLAUDE_PLUGIN_ROOT}/skills/muiux/muro.py" inputs --project "<project>" --capability <id>`. Also use this check before
    changing files, sending data or saving a handoff, or if you need `<state_dir>`. For an active map,
    continue under Coordinated work.

@@ -1,6 +1,6 @@
 {
   "servers": {
-    "muiux-coordinator": {
+    "muiux": {
       "type": "stdio",
       "command": "python",
       "args": [

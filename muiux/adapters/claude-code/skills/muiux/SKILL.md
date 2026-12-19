@@ -1,6 +1,6 @@
 ---
 name: muiux
-description: Use when work spans multiple MUIUX areas (designing UX flows, screen maps, and wireframes; building websites, landing, bespoke 2D/3D, reference-led or scrollytelling pages, or data-dense app UIs; 11-axis briefs, Sanzo Wada palettes, UI/UX laws, layout, accessibility, prototypes, or design options; tactile visual assets, material loops, Shaders WebGPU effects, brand guidelines, banners, app icons or Google Play feature graphics; measuring, grading or remixing site design with designlang; JS/CSS bundle sizes, npm dependency cost, deterministic WASM audits, polishing, colour critique, DESIGN.md, Figma/FigCraft, interaction feedback, perceived latency, motion, GSAP, CSS scroll, or scroll QA; or when an interface feels off, card-heavy, confusing, cluttered, unresponsive, hard to read, generic, broken on small screens or unlike its design) or fits no single muiux-* skill. MUIUX multi-area coordinator; for one area invoke that muiux-* skill instead. Never invoke a skill it absorbs; its entries name them.
+description: Use when work spans multiple MUIUX areas (designing UX flows, screen maps, and wireframes; building websites, landing, bespoke 2D/3D, reference-led or scrollytelling pages, or data-dense app UIs; 11-axis briefs, Sanzo Wada palettes, UI/UX laws, layout, accessibility, prototypes, or design options; tactile visual assets, material loops, Shaders WebGPU effects, brand guidelines, banners, app icons or Google Play feature graphics; measuring, grading or remixing site design with designlang; JS/CSS bundle sizes, npm dependency cost, deterministic WASM audits, polishing, colour critique, DESIGN.md, Figma/FigCraft, interaction feedback, perceived latency, motion, GSAP, CSS scroll, or scroll QA; or when an interface feels off, card-heavy, confusing, cluttered, unresponsive, hard to read, generic, broken on small screens or unlike its design) or fits no single muiux-* skill. For one area of MUIUX, invoke the matching muiux-* skill. Never invoke a skill it absorbs; its entries name them.
 allowed-tools: Bash(python ${CLAUDE_PLUGIN_ROOT}/skills/muiux/muro.py *) Bash(python "${CLAUDE_PLUGIN_ROOT}/skills/muiux/muro.py" *) PowerShell(python ${CLAUDE_PLUGIN_ROOT}/skills/muiux/muro.py *) PowerShell(python "${CLAUDE_PLUGIN_ROOT}/skills/muiux/muro.py" *) Read(${CLAUDE_PLUGIN_ROOT}/**) Read(/${CLAUDE_PLUGIN_ROOT}/**)
 ---
 
@@ -24,7 +24,7 @@ by hand, however small the task and however short the file: size is no reason to
 capability takes two calls to reach its instructions (the catalog, then your decision), with no map and no
 approval, and one to hand its result over.
 
-Use the `coordinate` tool of the `muiux-coordinator` server for the actions below. Its
+Use the `coordinate` tool of the `muiux` server for the actions below. Its
 arguments, with `project` the absolute project directory in every call:
 
 - read the catalog: `{"action": "plan", "project": "<project>", "task": "<user task>", "focus": ["<muiux- skill>", "<another muiux- skill>"]}`

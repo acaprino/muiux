@@ -84,7 +84,7 @@ const serverRoot = fileURLToPath(new URL("./skills/muiux", import.meta.url));
 const place = (value) => value.replaceAll("<package_root>", () => serverRoot);
 const servers = [
   {
-    "name": "muiux-coordinator",
+    "name": "muiux",
     "command": "python",
     "args": [
       "<package_root>/muro.py",
