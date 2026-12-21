@@ -1,0 +1,13 @@
+{
+  "servers": {
+    "muiux": {
+      "type": "stdio",
+      "command": "python",
+      "args": [
+        "<path of this folder>/skills/muiux/mukade.py",
+        "coordinator-server"
+      ],
+      "env": {}
+    }
+  }
+}

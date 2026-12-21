@@ -1,0 +1,44 @@
+{
+  "cases": [
+    {
+      "id": "store-brief-only",
+      "task": "Leggi il brief per il nuovo pannello ordini di una cooperativa. Verifica prima il sistema visivo esistente, poi restituisci gli 11 assi, i rischi di cliché e i font candidati. Fermati prima di progettare la pagina.",
+      "stack_tokens": [],
+      "expect": {
+        "status": "selected",
+        "capabilities": ["design-reasoning"],
+        "selections": [{"capability": "design-reasoning", "intent": "unparalleled.intent"}]
+      }
+    },
+    {
+      "id": "store-brand-kit",
+      "task": "Parti dalle decisioni approvate per il laboratorio di ceramica. Documenta i nove passaggi numerici e consegna brandkit.json, tokens.css e un provino HTML verificato.",
+      "stack_tokens": [],
+      "expect": {
+        "status": "selected",
+        "capabilities": ["design-reasoning"],
+        "selections": [{"capability": "design-reasoning", "intent": "unparalleled.reasoning-kit"}]
+      }
+    },
+    {
+      "id": "store-copy-only",
+      "task": "Rivedi solo il testo della pagina di prenotazione dei corsi di ceramica. Controlla nome, titolo, proposta di valore, azione primaria e prova concreta con le regole copy. Conserva il layout e i prezzi.",
+      "stack_tokens": [],
+      "expect": {
+        "status": "selected",
+        "capabilities": ["bespoke-website"],
+        "selections": [{"capability": "bespoke-website", "intent": "unparalleled.site-copy"}]
+      }
+    },
+    {
+      "id": "store-polish-before-after",
+      "task": "Correggi gli scostamenti di spaziatura e tipografia dell'elenco ordini esistente, mantenendo l'identità visiva. Confronta le catture Playwright e i conteggi WASM prima e dopo.",
+      "stack_tokens": [],
+      "expect": {
+        "status": "selected",
+        "capabilities": ["deterministic-design-audit"],
+        "selections": [{"capability": "deterministic-design-audit", "intent": "unparalleled.measured-polish"}]
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+<!-- Structural fragment only. Supply product-derived tokens, complete control
+     states, real data, and filter/sort/action behavior. Do not ship placeholders. -->
+<section aria-labelledby="records-heading">
+  <h2 id="records-heading">[Record collection]</h2>
+  <label for="record-filter">Filter records</label>
+  <input type="search" id="record-filter" name="record-filter">
+  <div role="region" aria-label="Records" tabindex="0">
+    <table>
+      <caption>[What these records describe]</caption>
+      <thead>
+        <tr>
+          <th scope="col">[Record name]</th>
+          <th scope="col">[Status]</th>
+          <th scope="col">[Measurement and units]</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Render real rows, textual statuses, aligned tabular numbers, and
+             named actions. Sorting needs a real button and updated aria-sort. -->
+      </tbody>
+    </table>
+  </div>
+  <p role="status">[Current result count or loading state]</p>
+</section>

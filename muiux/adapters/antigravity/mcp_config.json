@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "muiux": {
+      "command": "python",
+      "args": [
+        "${PLUGIN_ROOT}/skills/muiux/mukade.py",
+        "coordinator-server"
+      ],
+      "env": {}
+    }
+  }
+}

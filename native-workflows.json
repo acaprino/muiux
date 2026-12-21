@@ -1,0 +1,145 @@
+{
+  "policies": [],
+  "intents": [
+    {
+      "id": "ui-flusso",
+      "goal": "Ridisegnare un percorso in cui le persone si perdono, per esempio prima di pagare.",
+      "exclude": "Solo colori o spiegazione di una ricevuta.",
+      "command": "ui-flusso",
+      "steps": [
+        "charles-skills/skills/charles-design-laws",
+        "ux-flow-designer/skills/ux-flow-designer"
+      ]
+    },
+    {
+      "id": "ui-wireframe",
+      "goal": "Rappresentare schermate, decisioni e percorsi in wireframe o diagrammi.",
+      "exclude": "Implementazione grafica definitiva.",
+      "command": "ui-wireframe",
+      "steps": [
+        "ux-flow-designer/skills/ux-flow-designer"
+      ]
+    },
+    {
+      "id": "ui-app",
+      "goal": "Creare o riprogettare dashboard, tabelle e interfacce operative.",
+      "exclude": "Pagina promozionale o sola struttura del flusso.",
+      "command": "ui-app",
+      "steps": [
+        "unparalleled/skills/unparalleled-ui"
+      ]
+    },
+    {
+      "id": "ui-landing",
+      "goal": "Progettare una pagina di presentazione con gerarchia e invito all'azione.",
+      "exclude": "Dashboard o diagnosi di campagne pubblicitarie.",
+      "command": "ui-landing",
+      "steps": [
+        "ai-design-skills/skills/landing-page-design"
+      ]
+    },
+    {
+      "id": "ui-brand",
+      "goal": "Definire identità, voce, palette e regole visive di un marchio.",
+      "exclude": "Valutare il solo contrasto di una schermata.",
+      "command": "ui-brand",
+      "steps": [
+        "ui-ux-pro-max/skills/brand"
+      ]
+    },
+    {
+      "id": "ui-banner",
+      "goal": "Creare banner nei formati richiesti a partire dal marchio esistente.",
+      "exclude": "Ideazione della campagna o dello spot video.",
+      "command": "ui-banner",
+      "steps": [
+        "ui-ux-pro-max/skills/banner-design"
+      ]
+    },
+    {
+      "id": "ui-sistema",
+      "goal": "Ricavare DESIGN.md da un'interfaccia o dal codice e rivederne le regole.",
+      "exclude": "Sola estrazione dello stile da un sito esterno.",
+      "command": "ui-sistema",
+      "steps": [
+        "zero-slop-design/skills/extract-design",
+        "zero-slop-design/skills/review-design-md"
+      ]
+    },
+    {
+      "id": "ui-riferimento",
+      "goal": "Estrarre tipografia, colori e componenti dal sito indicato come riferimento.",
+      "exclude": "Applicare direttamente cambiamenti al progetto locale.",
+      "command": "ui-riferimento",
+      "steps": [
+        "designlang/skills/extract-design"
+      ]
+    },
+    {
+      "id": "ui-applica",
+      "goal": "Applicare un DESIGN.md approvato e verificare gli scostamenti residui.",
+      "exclude": "Controllo senza modifiche o definizione del marchio.",
+      "command": "ui-applica",
+      "steps": [
+        "zero-slop-design/skills/apply-design",
+        "zero-slop-design/skills/review-design-drift"
+      ]
+    },
+    {
+      "id": "ui-accessibilita",
+      "goal": "Controllare leggibilità, navigazione da tastiera e accessibilità degli stati.",
+      "exclude": "Redesign completo o sola scelta estetica della palette.",
+      "command": "ui-accessibilita",
+      "steps": [
+        "zero-slop-design/skills/review-accessibility"
+      ]
+    },
+    {
+      "id": "ui-layout",
+      "goal": "Correggere allineamenti, spazio e gerarchia quando una schermata risulta confusa o affollata.",
+      "exclude": "Cambiare i passaggi del flusso.",
+      "command": "ui-layout",
+      "steps": [
+        "better-layout/skills/better-layout"
+      ]
+    },
+    {
+      "id": "ui-colore",
+      "goal": "Misurare e valutare una palette e suggerire alternative motivate.",
+      "exclude": "Rifare l'intera identità del prodotto.",
+      "command": "ui-colore",
+      "steps": [
+        "charles-skills/skills/charles-color-analysis"
+      ]
+    },
+    {
+      "id": "ui-rifinitura",
+      "goal": "Rifinire una schermata funzionante curando superfici, icone e stati.",
+      "exclude": "Revisione senza modifiche o ristrutturazione del percorso.",
+      "command": "ui-rifinitura",
+      "steps": [
+        "better-ui/skills/better-ui",
+        "charles-skills/skills/charles-polish"
+      ]
+    },
+    {
+      "id": "ui-movimento",
+      "goal": "Progettare microinterazioni, transizioni e feedback di risposta ai gesti.",
+      "exclude": "Animazioni legate allo scorrimento della pagina.",
+      "command": "ui-movimento",
+      "steps": [
+        "charles-skills/skills/charles-ux-animation"
+      ]
+    },
+    {
+      "id": "ui-scroll",
+      "goal": "Realizzare una sequenza animata allo scorrimento con GSAP e ScrollTrigger.",
+      "exclude": "Soluzione solo CSS o verifica senza interventi.",
+      "command": "ui-scroll",
+      "steps": [
+        "motion-design/skills/motion-design",
+        "gsap-scrolltrigger/skills/gsap-scrolltrigger"
+      ]
+    }
+  ]
+}

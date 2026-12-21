@@ -1,0 +1,110 @@
+{
+  "motion-design": {
+    "repository": "https://github.com/LottieFiles/motion-design-skill",
+    "commit": "d77a9fc8cb371cab1ba5420df5bfd232cd14c9bb",
+    "skills": {
+      "motion-design": "skills/motion-design/SKILL.md"
+    }
+  },
+  "gsap-scrolltrigger": {
+    "repository": "https://github.com/greensock/gsap-skills",
+    "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+    "skills": {
+      "gsap-scrolltrigger": "skills/gsap-scrolltrigger/SKILL.md"
+    }
+  },
+  "ai-design-skills": {
+    "repository": "https://github.com/elayadesign/ai-design-skills",
+    "commit": "456d9e0d3e2d84c748bb143c6ca3d90c45e16213",
+    "skills": {
+      "landing-page-design": "skills/landing-page-design/SKILL.md"
+    }
+  },
+  "ui-ux-pro-max": {
+    "repository": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+    "commit": "6bebbb93e759b849b259e86804f1b281aacd3ddc",
+    "skills": {
+      "banner-design": ".claude/skills/banner-design/SKILL.md",
+      "brand": ".claude/skills/brand/SKILL.md"
+    }
+  },
+  "zero-slop-design": {
+    "repository": "https://github.com/zero-slop-design/zero-slop-design-plugin",
+    "commit": "c5cdc7ce499846c23d90732e4958b44f92823756",
+    "skills": {
+      "apply-design": "skills/apply-design/SKILL.md",
+      "extract-design": "skills/extract-design/SKILL.md",
+      "review-accessibility": "skills/review-accessibility/SKILL.md",
+      "review-design-drift": "skills/review-design-drift/SKILL.md",
+      "review-design-md": "skills/review-design-md/SKILL.md"
+    }
+  },
+  "better-layout": {
+    "repository": "https://github.com/jakubkrehel/skills",
+    "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
+    "skills": {
+      "better-layout": "skills/better-layout/SKILL.md"
+    }
+  },
+  "charles-skills": {
+    "repository": "https://github.com/LemonFace0309/charles-skills",
+    "commit": "6f9071b6c37cc73011b8ed3c459bec61afdba680",
+    "skills": {
+      "charles-color-analysis": "skills/design/charles-color-analysis/SKILL.md",
+      "charles-design-laws": "skills/drops/charles-design-laws/SKILL.md",
+      "charles-polish": "skills/design/charles-polish/SKILL.md",
+      "charles-ux-animation": "skills/design/charles-ux-animation/SKILL.md"
+    }
+  },
+  "ux-flow-designer": {
+    "repository": "https://github.com/thomaspraun/ux-flow-designer",
+    "commit": "4d2052b3cb69884758a8f1f823ed9ecbb571c60a",
+    "skills": {
+      "ux-flow-designer": "SKILL.md"
+    }
+  },
+  "better-ui": {
+    "repository": "https://github.com/jakubkrehel/skills",
+    "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
+    "skills": {
+      "better-ui": "skills/better-ui/SKILL.md"
+    }
+  },
+  "designlang": {
+    "repository": "https://github.com/Manavarya09/design-extract",
+    "commit": "189d5ea0aed63977f4e6d9495b9d9cf4524fae49",
+    "skills": {
+      "extract-design": "skills/extract-design/SKILL.md"
+    },
+    "commands": [
+      "commands/battle.md",
+      "commands/brand.md",
+      "commands/dna.md",
+      "commands/extract.md",
+      "commands/fidelity.md",
+      "commands/gallery.md",
+      "commands/grade.md",
+      "commands/pack.md",
+      "commands/pair.md",
+      "commands/remix.md",
+      "commands/site.md",
+      "commands/studio.md",
+      "commands/theme-swap.md",
+      "commands/verify.md"
+    ]
+  },
+  "unparalleled": {
+    "repository": "https://github.com/Phantom-Con-Artist/unparalleled-skillset",
+    "commit": "48caf5d8e6766fb1799e4c2dca9cd0c50a671840",
+    "skills": {
+      "unparalleled-ui": ".agents/skills/unparalleled-ui/SKILL.md"
+    }
+  },
+  "bundle-size-sentinel": {
+    "repository": "https://github.com/petrovicistefan/claude-code-plugins",
+    "commit": "0b19c0dd919c2b5e0b992fb1610ef2ca427a357f",
+    "commands": [
+      "bundle-size-sentinel/commands/bundle-size.md"
+    ]
+  }
+}

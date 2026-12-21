@@ -1,0 +1,13 @@
+{
+ "jobs": [
+  {
+   "id": "muiux-landing-architect",
+   "task": "Crea una landing page per il mio studio di architettura a Torino. Voglio qualcosa di elegante, non il solito template.",
+   "files": {},
+   "persona": "You are Paolo Ferraris, owner of 'Studio Ferraris Architetti' in Turin: 6 people, residential renovations of historic buildings and small public works, founded 2009. Contact: info@studioferraris.example, via Po 18, Torino. Projects to show: Casa Vanchiglia (2023), Biblioteca di Chieri (2021), Loft San Salvario (2024). You want an elegant single-page site as plain HTML and CSS that you can open in the browser, in Italian, with a contact section. No photos available yet: placeholders are fine. Taste: quiet, editorial, lots of white space, serif titles. You approve reasonable proposals quickly and pick the recommended option.",
+   "max_user_turns": 6,
+   "max_turns": 90,
+   "timeout": 2400
+  }
+ ]
+}
